@@ -1,0 +1,72 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function matchesUserUidField() {
+      return isSignedIn() && (
+        (resource != null && resource.data.uid == request.auth.uid) ||
+        (request.resource != null && request.resource.data.uid == request.auth.uid)
+      );
+    }
+
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /developerProfiles/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /developer_profiles/{uid} {
+      allow read, write: if isOwner(uid);
+    }
+
+    match /github_repositories/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /recommendations/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /recommended_issues/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /agent_conversations/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /repository_indexes/{repoId} {
+      allow read: if isSignedIn();
+      allow write: if false; // Managed exclusively by backend RAG indexer
+    }
+
+    match /savedRepositories/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /savedIssues/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /contributions/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /learningPaths/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+
+    match /notifications/{docId} {
+      allow read, write: if matchesUserUidField();
+    }
+  }
+}

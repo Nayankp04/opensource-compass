@@ -1,0 +1,105 @@
+export const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8081/api';
+
+export const PROGRAMMING_LANGUAGES = [
+  'Python',
+  'TypeScript',
+  'JavaScript',
+  'Go',
+  'Rust',
+  'Java',
+  'Kotlin',
+  'C',
+  'C++',
+  'C#',
+  'Swift',
+  'Dart',
+  'Ruby',
+  'PHP',
+  'Scala',
+  'Elixir',
+  'Shell',
+];
+
+export const FRAMEWORKS_LIST = [
+  'React',
+  'Next.js',
+  'Vue',
+  'Svelte',
+  'Angular',
+  'Node.js',
+  'Express',
+  'NestJS',
+  'FastAPI',
+  'Django',
+  'Flask',
+  'Spring Boot',
+  'ASP.NET Core',
+  'Ruby on Rails',
+  'Laravel',
+  'Flutter',
+  'Android SDK',
+  'Tokio / Actix',
+  'Gin / Echo',
+  'PyTorch',
+  'TensorFlow',
+  'Apache Spark',
+  'Tailwind CSS',
+];
+
+export const DATABASES_LIST = [
+  'PostgreSQL',
+  'MySQL',
+  'SQLite',
+  'MongoDB',
+  'Redis',
+  'Firestore',
+  'ClickHouse',
+  'Elasticsearch',
+];
+
+export const INTEREST_TOPICS = [
+  'Backend & APIs',
+  'Systems & Embedded',
+  'AI, ML & RAG',
+  'Cloud & DevOps',
+  'Frontend & UI',
+  'Mobile & Cross-Platform',
+  'CLI & Developer Tools',
+  'Data Engineering',
+  'Security & Auth',
+  'Testing & Quality',
+  'Accessibility',
+  'Documentation',
+];
+
+export const CONTRIBUTION_STATUSES = [
+  'Saved',
+  'Planned',
+  'In Progress',
+  'PR Submitted',
+  'Merged',
+  'Closed',
+  'Abandoned',
+] as const;
+
+export const LANGUAGE_COLORS: Record<string, string> = {
+  TypeScript: '#3B82F6',
+  JavaScript: '#F59E0B',
+  Python: '#22D3EE',
+  Go: '#06B6D4',
+  Rust: '#F97316',
+  Java: '#EF4444',
+  Kotlin: '#8B5CF6',
+  'C++': '#EC4899',
+  'C#': '#6366F1',
+  C: '#64748B',
+  Swift: '#FB7185',
+  Dart: '#0EA5E9',
+  Ruby: '#E11D48',
+  PHP: '#7C3AED',
+  Scala: '#DC2626',
+  Elixir: '#9333EA',
+  CSS: '#8B5CF6',
+  HTML: '#10B981',
+};

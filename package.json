@@ -1,0 +1,16 @@
+{
+  "name": "opensource-compass",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-Powered Personalized Open-Source Contribution and Development Assistant",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "dev:all": "node -e \"const {spawn}=require('child_process'); spawn('npm',['--prefix','backend','run','dev'],{stdio:'inherit',shell:true}); spawn('npm',['--prefix','frontend','run','dev'],{stdio:'inherit',shell:true});\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend",
+    "test:backend": "npm --prefix backend test"
+  }
+}

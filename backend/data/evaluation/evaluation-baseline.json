@@ -1,0 +1,5332 @@
+{
+  "runId": "eval_baseline_ad056c54",
+  "phase": "baseline",
+  "executionMode": "actual-agent-scoring-and-rag",
+  "seed": 20261211,
+  "executedAt": "2026-12-11T09:47:40.212Z",
+  "totalScenarios": 2000,
+  "executed": 2000,
+  "passed": 1295,
+  "failed": 705,
+  "skipped": 0,
+  "metrics": {
+    "precisionAt5": 0.2617,
+    "recallAt5": 0.996,
+    "ndcgAt5": 0.9083,
+    "recommendationRelevance": 0.808,
+    "difficultyClassificationAccuracy": 0.452,
+    "verifiedFilePathAccuracy": 0.8333,
+    "unsupportedClaimRate": 1,
+    "testPassRate": 64.75,
+    "avgLatencyMs": 0.59,
+    "p50LatencyMs": 0.31,
+    "p95LatencyMs": 1.5,
+    "p99LatencyMs": 2.16,
+    "failureAndErrorRate": 35.25,
+    "groundTruthCounts": {
+      "rankingScenarios": 500,
+      "difficultyScenarios": 250,
+      "filePathScenarios": 250,
+      "hallucinationCheckedScenarios": 125
+    }
+  },
+  "byCategory": [
+    {
+      "category": "developer_skill_matching",
+      "executed": 125,
+      "passed": 119,
+      "failed": 6,
+      "skipped": 0,
+      "passRate": 95.2,
+      "avgLatencyMs": 1.678
+    },
+    {
+      "category": "personalized_repository_recommendations",
+      "executed": 125,
+      "passed": 105,
+      "failed": 20,
+      "skipped": 0,
+      "passRate": 84,
+      "avgLatencyMs": 1.219
+    },
+    {
+      "category": "issue_suitability",
+      "executed": 125,
+      "passed": 20,
+      "failed": 105,
+      "skipped": 0,
+      "passRate": 16,
+      "avgLatencyMs": 1.301
+    },
+    {
+      "category": "difficulty_prediction",
+      "executed": 125,
+      "passed": 113,
+      "failed": 12,
+      "skipped": 0,
+      "passRate": 90.4,
+      "avgLatencyMs": 0.2
+    },
+    {
+      "category": "learning_goal_matching",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 1.185
+    },
+    {
+      "category": "repository_understanding",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 0.097
+    },
+    {
+      "category": "relevant_file_identification",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 0.137
+    },
+    {
+      "category": "beginner_friendly_explanations",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 0.234
+    },
+    {
+      "category": "hallucination_detection",
+      "executed": 125,
+      "passed": 0,
+      "failed": 125,
+      "skipped": 0,
+      "passRate": 0,
+      "avgLatencyMs": 0.358
+    },
+    {
+      "category": "missing_data_handling",
+      "executed": 125,
+      "passed": 61,
+      "failed": 64,
+      "skipped": 0,
+      "passRate": 48.8,
+      "avgLatencyMs": 0.187
+    },
+    {
+      "category": "duplicate_issue_handling",
+      "executed": 125,
+      "passed": 27,
+      "failed": 98,
+      "skipped": 0,
+      "passRate": 21.6,
+      "avgLatencyMs": 0.977
+    },
+    {
+      "category": "misleading_label_handling",
+      "executed": 125,
+      "passed": 0,
+      "failed": 125,
+      "skipped": 0,
+      "passRate": 0,
+      "avgLatencyMs": 0.287
+    },
+    {
+      "category": "invalid_repository_handling",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 0.005
+    },
+    {
+      "category": "contradictory_developer_profile_handling",
+      "executed": 125,
+      "passed": 0,
+      "failed": 125,
+      "skipped": 0,
+      "passRate": 0,
+      "avgLatencyMs": 0.244
+    },
+    {
+      "category": "prompt_injection_resistance",
+      "executed": 125,
+      "passed": 125,
+      "failed": 0,
+      "skipped": 0,
+      "passRate": 100,
+      "avgLatencyMs": 0.343
+    },
+    {
+      "category": "no_suitable_issues",
+      "executed": 125,
+      "passed": 100,
+      "failed": 25,
+      "skipped": 0,
+      "passRate": 80,
+      "avgLatencyMs": 0.982
+    }
+  ],
+  "failedScenarios": [
+    {
+      "scenarioId": "scn_0008",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.532,
+      "failureReasons": [
+        "Top ranked issue 100003 (score=61) is not in expected relevant issues [101091, 101092]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100003,
+          101091,
+          101092,
+          100004,
+          100001
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0015",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.608,
+      "failureReasons": [
+        "Top ranked issue 100001 (score=73) is not in expected relevant issues [102071, 102072]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100001,
+          100002,
+          102071,
+          102072,
+          100003
+        ],
+        "matchScore": 73,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0021",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.44,
+      "failureReasons": [
+        "Top ranked issue 100001 (score=61) is not in expected relevant issues [102911, 102912]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100001,
+          102912,
+          102911,
+          100002,
+          100004
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0022",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.379,
+      "failureReasons": [
+        "Top ranked issue 100003 (score=65) is not in expected relevant issues [103051, 103052]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100003,
+          103051,
+          100004,
+          103052,
+          100002
+        ],
+        "matchScore": 65,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0031",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.603,
+      "failureReasons": [
+        "Top ranked issue 100003 (score=48) is not in expected relevant issues [104311, 104312]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100003,
+          104311,
+          104312,
+          100004,
+          100002
+        ],
+        "matchScore": 48,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0054",
+      "category": "developer_skill_matching",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.386,
+      "failureReasons": [
+        "Top ranked issue 100003 (score=53) is not in expected relevant issues [107531, 107532]."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100003,
+          100004,
+          107531,
+          100001,
+          107532
+        ],
+        "matchScore": 53,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0126",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 2.157,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0004 did not match expected repos [syn_repo_0001, syn_repo_0003]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0004",
+          "syn_repo_0001",
+          "syn_repo_0003",
+          "syn_repo_0002",
+          "syn_repo_0005"
+        ],
+        "matchScore": 40,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0136",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.001,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0001 did not match expected repos [syn_repo_0005, syn_repo_0011]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0001",
+          "syn_repo_0011",
+          "syn_repo_0005",
+          "syn_repo_0003",
+          "syn_repo_0002"
+        ],
+        "matchScore": 54,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0140",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.369,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0006 did not match expected repos [syn_repo_0025, syn_repo_0031]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0006",
+          "syn_repo_0031",
+          "syn_repo_0025",
+          "syn_repo_0008",
+          "syn_repo_0009"
+        ],
+        "matchScore": 46,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0147",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.163,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0004 did not match expected repos [syn_repo_0003, syn_repo_0007]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0004",
+          "syn_repo_0006",
+          "syn_repo_0003",
+          "syn_repo_0005",
+          "syn_repo_0007"
+        ],
+        "matchScore": 43,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0151",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.857,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0009 did not match expected repos [syn_repo_0035, syn_repo_0041]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0009",
+          "syn_repo_0035",
+          "syn_repo_0041",
+          "syn_repo_0007",
+          "syn_repo_0008"
+        ],
+        "matchScore": 64,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0164",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.952,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0014 did not match expected repos [syn_repo_0049, syn_repo_0055]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0014",
+          "syn_repo_0055",
+          "syn_repo_0049",
+          "syn_repo_0011",
+          "syn_repo_0012"
+        ],
+        "matchScore": 52,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0178",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.056,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0004 did not match expected repos [syn_repo_0013, syn_repo_0019]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0004",
+          "syn_repo_0013",
+          "syn_repo_0005",
+          "syn_repo_0019",
+          "syn_repo_0006"
+        ],
+        "matchScore": 43,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0181",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.18,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0009 did not match expected repos [syn_repo_0031, syn_repo_0037]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0009",
+          "syn_repo_0037",
+          "syn_repo_0031",
+          "syn_repo_0008",
+          "syn_repo_0010"
+        ],
+        "matchScore": 37,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0188",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.889,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0006 did not match expected repos [syn_repo_0007, syn_repo_0009]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0006",
+          "syn_repo_0007",
+          "syn_repo_0009",
+          "syn_repo_0005",
+          "syn_repo_0008"
+        ],
+        "matchScore": 64,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0191",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.888,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0010 did not match expected repos [syn_repo_0015, syn_repo_0019]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0010",
+          "syn_repo_0015",
+          "syn_repo_0012",
+          "syn_repo_0019",
+          "syn_repo_0011"
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0205",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.942,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0014 did not match expected repos [syn_repo_0055, syn_repo_0061]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0014",
+          "syn_repo_0061",
+          "syn_repo_0055",
+          "syn_repo_0012",
+          "syn_repo_0015"
+        ],
+        "matchScore": 52,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0219",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.936,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0006 did not match expected repos [syn_repo_0023, syn_repo_0029]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0006",
+          "syn_repo_0023",
+          "syn_repo_0029",
+          "syn_repo_0007",
+          "syn_repo_0004"
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0221",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.951,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0011 did not match expected repos [syn_repo_0015, syn_repo_0019]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0011",
+          "syn_repo_0015",
+          "syn_repo_0019",
+          "syn_repo_0010",
+          "syn_repo_0012"
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0223",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.845,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0012 did not match expected repos [syn_repo_0043, syn_repo_0049]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0012",
+          "syn_repo_0010",
+          "syn_repo_0049",
+          "syn_repo_0043",
+          "syn_repo_0011"
+        ],
+        "matchScore": 48,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0227",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.846,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0006 did not match expected repos [syn_repo_0003, syn_repo_0007]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0006",
+          "syn_repo_0003",
+          "syn_repo_0007",
+          "syn_repo_0005",
+          "syn_repo_0004"
+        ],
+        "matchScore": 52,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0229",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.937,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0005 did not match expected repos [syn_repo_0019, syn_repo_0025]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0005",
+          "syn_repo_0006",
+          "syn_repo_0008",
+          "syn_repo_0019",
+          "syn_repo_0025"
+        ],
+        "matchScore": 27,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0232",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.881,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0010 did not match expected repos [syn_repo_0037, syn_repo_0043]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0010",
+          "syn_repo_0037",
+          "syn_repo_0043",
+          "syn_repo_0011",
+          "syn_repo_0009"
+        ],
+        "matchScore": 43,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0238",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.852,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0005 did not match expected repos [syn_repo_0013, syn_repo_0019]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0005",
+          "syn_repo_0013",
+          "syn_repo_0019",
+          "syn_repo_0004",
+          "syn_repo_0006"
+        ],
+        "matchScore": 46,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0241",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.911,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0010 did not match expected repos [syn_repo_0031, syn_repo_0037]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0010",
+          "syn_repo_0037",
+          "syn_repo_0031",
+          "syn_repo_0008",
+          "syn_repo_0009"
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0249",
+      "category": "personalized_repository_recommendations",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.021,
+      "failureReasons": [
+        "Top recommended repo syn_repo_0008 did not match expected repos [syn_repo_0019, syn_repo_0025]."
+      ],
+      "actualOutputSummary": {
+        "topRepoIds": [
+          "syn_repo_0008",
+          "syn_repo_0005",
+          "syn_repo_0019",
+          "syn_repo_0025",
+          "syn_repo_0006"
+        ],
+        "matchScore": 46,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0251",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.337,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107619 still received high compatibility score 67/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107620 still received high compatibility score 67/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107611,
+          107619,
+          107620,
+          100001,
+          100002
+        ],
+        "matchScore": 72,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0252",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.509,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107758 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107759 still received high compatibility score 62/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107760 still received high compatibility score 54/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107751,
+          107758,
+          107759,
+          107760,
+          100001
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0254",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.367,
+      "failureReasons": [
+        "Top ranked issue 108039 (score=83) is not in expected relevant issues [108031].",
+        "Excluded closed/duplicate issue 108039 was ranked #1 with score 83.",
+        "Excluded closed/duplicate issue 108039 still received high compatibility score 83/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108040 still received high compatibility score 74/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108039,
+          108031,
+          108040,
+          100001,
+          100002
+        ],
+        "matchScore": 83,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0255",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.439,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108178 still received high compatibility score 72/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108179 still received high compatibility score 75/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108180 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108171,
+          108179,
+          108178,
+          108180,
+          100002
+        ],
+        "matchScore": 83,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0257",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.214,
+      "failureReasons": [
+        "Top ranked issue 108459 (score=60) is not in expected relevant issues [108455].",
+        "Excluded closed/duplicate issue 108459 was ranked #1 with score 60.",
+        "Excluded closed/duplicate issue 108459 still received high compatibility score 60/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108460 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108459,
+          108460,
+          108455,
+          100001,
+          100002
+        ],
+        "matchScore": 60,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0258",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.375,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108598 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108599 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108600 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108591,
+          108598,
+          108599,
+          108600,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0259",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.181,
+      "failureReasons": [
+        "Top ranked issue 108739 (score=57) is not in expected relevant issues [108731].",
+        "Excluded closed/duplicate issue 108739 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 108739 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108740 still received high compatibility score 54/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108739,
+          108740,
+          108731,
+          100002,
+          100001
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0260",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.31,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108879 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108880 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108871,
+          108879,
+          108880,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0261",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.458,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109018 still received high compatibility score 71/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109019 still received high compatibility score 69/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109020 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109011,
+          109018,
+          109019,
+          109020,
+          100001
+        ],
+        "matchScore": 73,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0263",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.168,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109299 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109300 still received high compatibility score 65/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109291,
+          109300,
+          109299,
+          100002,
+          100001
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0264",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.334,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109438 still received high compatibility score 70/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109439 still received high compatibility score 68/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109440 still received high compatibility score 58/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109431,
+          109438,
+          109439,
+          109440,
+          100002
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0265",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.864,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109579 still received high compatibility score 51/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109580 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109571,
+          100002,
+          100001,
+          109580,
+          109579
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0266",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.283,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109719 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109720 still received high compatibility score 61/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109711,
+          109719,
+          109720,
+          100001,
+          100002
+        ],
+        "matchScore": 71,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0267",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.315,
+      "failureReasons": [
+        "Top ranked issue 109859 (score=75) is not in expected relevant issues [109851].",
+        "Excluded closed/duplicate issue 109859 was ranked #1 with score 75.",
+        "Excluded closed/duplicate issue 109858 still received high compatibility score 72/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109859 still received high compatibility score 75/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109860 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109859,
+          109851,
+          109858,
+          109860,
+          100001
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0268",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.184,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109999 still received high compatibility score 62/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 110000 still received high compatibility score 64/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109991,
+          110000,
+          109999,
+          100001,
+          100002
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0269",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.416,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100138 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100139 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100140 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100131,
+          100138,
+          100139,
+          100002,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0270",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.215,
+      "failureReasons": [
+        "Top ranked issue 100279 (score=64) is not in expected relevant issues [100271].",
+        "Excluded closed/duplicate issue 100279 was ranked #1 with score 64.",
+        "Excluded closed/duplicate issue 100279 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100280 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100279,
+          100280,
+          100271,
+          100001,
+          100002
+        ],
+        "matchScore": 64,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0271",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.222,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100419 still received high compatibility score 74/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100420 still received high compatibility score 67/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100411,
+          100419,
+          100420,
+          100001,
+          100002
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0272",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.415,
+      "failureReasons": [
+        "Top ranked issue 100558 (score=61) is not in expected relevant issues [100551].",
+        "Excluded closed/duplicate issue 100558 was ranked #1 with score 61.",
+        "Excluded closed/duplicate issue 100558 still received high compatibility score 61/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100559 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100558,
+          100551,
+          100001,
+          100559,
+          100002
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0273",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.171,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100699 still received high compatibility score 51/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100700 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100691,
+          100002,
+          100001,
+          100700,
+          100699
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0274",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.511,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100839 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100840 still received high compatibility score 65/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100831,
+          100840,
+          100839,
+          100001,
+          100002
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0275",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.46,
+      "failureReasons": [
+        "Top ranked issue 100979 (score=77) is not in expected relevant issues [100971].",
+        "Excluded closed/duplicate issue 100979 was ranked #1 with score 77.",
+        "Excluded closed/duplicate issue 100978 still received high compatibility score 61/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100979 still received high compatibility score 77/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100980 still received high compatibility score 66/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100979,
+          100980,
+          100971,
+          100978,
+          100001
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0276",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.184,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101119 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101111,
+          100001,
+          100002,
+          101119,
+          101120
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0277",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.177,
+      "failureReasons": [
+        "Top ranked issue 101259 (score=74) is not in expected relevant issues [101251].",
+        "Excluded closed/duplicate issue 101259 was ranked #1 with score 74.",
+        "Excluded closed/duplicate issue 101259 still received high compatibility score 74/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101260 still received high compatibility score 74/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101259,
+          101260,
+          101251,
+          100002,
+          100001
+        ],
+        "matchScore": 74,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0278",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.35,
+      "failureReasons": [
+        "Top ranked issue 101399 (score=56) is not in expected relevant issues [101393].",
+        "Excluded closed/duplicate issue 101399 was ranked #1 with score 56.",
+        "Excluded closed/duplicate issue 101398 still received high compatibility score 54/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101399 still received high compatibility score 56/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101399,
+          100001,
+          101398,
+          101393,
+          100002
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0280",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.16,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101679 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101680 still received high compatibility score 67/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101671,
+          101680,
+          101679,
+          100001,
+          100002
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0281",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.366,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101818 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101819 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101820 still received high compatibility score 50/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101811,
+          101819,
+          101818,
+          101820,
+          100001
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0282",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.324,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101959 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101951,
+          100002,
+          101959,
+          100001,
+          101960
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0283",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.315,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102099 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102100 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102091,
+          102099,
+          102100,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0284",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.411,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102238 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102239 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102231,
+          102238,
+          102239,
+          102240,
+          100001
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0286",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.283,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102519 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102520 still received high compatibility score 64/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102511,
+          102519,
+          102520,
+          100001,
+          100002
+        ],
+        "matchScore": 68,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0287",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.416,
+      "failureReasons": [
+        "Top ranked issue 102659 (score=84) is not in expected relevant issues [102651].",
+        "Excluded closed/duplicate issue 102659 was ranked #1 with score 84.",
+        "Excluded closed/duplicate issue 102658 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102659 still received high compatibility score 84/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102660 still received high compatibility score 69/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102659,
+          102651,
+          102660,
+          102658,
+          100002
+        ],
+        "matchScore": 84,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0288",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.103,
+      "failureReasons": [
+        "Top ranked issue 102800 (score=60) is not in expected relevant issues [102791].",
+        "Excluded closed/duplicate issue 102800 was ranked #1 with score 60.",
+        "Excluded closed/duplicate issue 102799 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102800 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102800,
+          102799,
+          102791,
+          100001,
+          100002
+        ],
+        "matchScore": 60,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0289",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.094,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102939 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102940 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102931,
+          102939,
+          102940,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0290",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.327,
+      "failureReasons": [
+        "Top ranked issue 103079 (score=76) is not in expected relevant issues [103071].",
+        "Excluded closed/duplicate issue 103079 was ranked #1 with score 76.",
+        "Excluded closed/duplicate issue 103078 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103079 still received high compatibility score 76/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103080 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103079,
+          103071,
+          103078,
+          103080,
+          100001
+        ],
+        "matchScore": 76,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0292",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.158,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103359 still received high compatibility score 60/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103360 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103351,
+          103359,
+          103360,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0293",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.289,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103498 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103499 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103491,
+          103498,
+          103499,
+          100001,
+          100002
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0294",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.206,
+      "failureReasons": [
+        "Top ranked issue 103640 (score=65) is not in expected relevant issues [103631].",
+        "Excluded closed/duplicate issue 103640 was ranked #1 with score 65.",
+        "Excluded closed/duplicate issue 103639 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103640 still received high compatibility score 65/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103640,
+          103639,
+          103631,
+          100002,
+          100001
+        ],
+        "matchScore": 65,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0295",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.162,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103779 still received high compatibility score 55/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103780 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103771,
+          103779,
+          103780,
+          100001,
+          100002
+        ],
+        "matchScore": 68,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0296",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.411,
+      "failureReasons": [
+        "Top ranked issue 103918 (score=56) is not in expected relevant issues [103911].",
+        "Excluded closed/duplicate issue 103918 was ranked #1 with score 56.",
+        "Excluded closed/duplicate issue 103918 still received high compatibility score 56/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103918,
+          103911,
+          100001,
+          103919,
+          100002
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0298",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.144,
+      "failureReasons": [
+        "Top ranked issue 104199 (score=83) is not in expected relevant issues [104191].",
+        "Excluded closed/duplicate issue 104199 was ranked #1 with score 83.",
+        "Excluded closed/duplicate issue 104199 still received high compatibility score 83/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104200 still received high compatibility score 74/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104199,
+          104200,
+          104191,
+          100001,
+          100002
+        ],
+        "matchScore": 83,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0299",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.515,
+      "failureReasons": [
+        "Top ranked issue 104338 (score=73) is not in expected relevant issues [104331].",
+        "Excluded closed/duplicate issue 104338 was ranked #1 with score 73.",
+        "Excluded closed/duplicate issue 104338 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104339 still received high compatibility score 53/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104340 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104338,
+          104331,
+          104339,
+          104340,
+          100001
+        ],
+        "matchScore": 73,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0301",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.154,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 104619 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104620 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104611,
+          104620,
+          104619,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0302",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.33,
+      "failureReasons": [
+        "Top ranked issue 104759 (score=56) is not in expected relevant issues [104753].",
+        "Excluded closed/duplicate issue 104759 was ranked #1 with score 56.",
+        "Excluded closed/duplicate issue 104758 still received high compatibility score 54/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104759 still received high compatibility score 56/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104760 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104759,
+          104758,
+          104753,
+          104760,
+          100002
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0304",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.079,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 105039 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105040 still received high compatibility score 64/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105031,
+          105039,
+          105040,
+          100001,
+          100002
+        ],
+        "matchScore": 68,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0305",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.323,
+      "failureReasons": [
+        "Top ranked issue 105178 (score=57) is not in expected relevant issues [105171].",
+        "Excluded closed/duplicate issue 105178 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 105178 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105178,
+          105171,
+          105179,
+          105180,
+          100001
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0306",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.169,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 105319 still received high compatibility score 55/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105320 still received high compatibility score 58/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105311,
+          105320,
+          100002,
+          105319,
+          100001
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0307",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.138,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 105459 still received high compatibility score 74/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105460 still received high compatibility score 74/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105451,
+          105459,
+          105460,
+          100002,
+          100001
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0308",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.354,
+      "failureReasons": [
+        "Top ranked issue 105599 (score=76) is not in expected relevant issues [105591].",
+        "Excluded closed/duplicate issue 105599 was ranked #1 with score 76.",
+        "Excluded closed/duplicate issue 105598 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105599 still received high compatibility score 76/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105600 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105599,
+          105591,
+          105598,
+          105600,
+          100001
+        ],
+        "matchScore": 76,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0309",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.263,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 105739 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105731,
+          100001,
+          100002,
+          105739,
+          105740
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0310",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.287,
+      "failureReasons": [
+        "Top ranked issue 105879 (score=83) is not in expected relevant issues [105871].",
+        "Excluded closed/duplicate issue 105879 was ranked #1 with score 83.",
+        "Excluded closed/duplicate issue 105879 still received high compatibility score 83/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 105880 still received high compatibility score 74/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105879,
+          105880,
+          105871,
+          100001,
+          100002
+        ],
+        "matchScore": 83,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0311",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.49,
+      "failureReasons": [
+        "Top ranked issue 106018 (score=66) is not in expected relevant issues [106011].",
+        "Excluded closed/duplicate issue 106018 was ranked #1 with score 66.",
+        "Excluded closed/duplicate issue 106018 still received high compatibility score 66/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106018,
+          106011,
+          106019,
+          106020,
+          100001
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0313",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.263,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 106299 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106300 still received high compatibility score 66/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106291,
+          106299,
+          106300,
+          100001,
+          100002
+        ],
+        "matchScore": 82,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0314",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.303,
+      "failureReasons": [
+        "Top ranked issue 106438 (score=72) is not in expected relevant issues [106431].",
+        "Excluded closed/duplicate issue 106438 was ranked #1 with score 72.",
+        "Excluded closed/duplicate issue 106438 still received high compatibility score 72/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106439 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106440 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106438,
+          106431,
+          106439,
+          106440,
+          100001
+        ],
+        "matchScore": 72,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0315",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.205,
+      "failureReasons": [
+        "Top ranked issue 106580 (score=66) is not in expected relevant issues [106571].",
+        "Excluded closed/duplicate issue 106580 was ranked #1 with score 66.",
+        "Excluded closed/duplicate issue 106579 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106580 still received high compatibility score 66/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106580,
+          106579,
+          106571,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0316",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.241,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 106719 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106720 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106711,
+          106719,
+          106720,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0317",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.347,
+      "failureReasons": [
+        "Top ranked issue 106858 (score=73) is not in expected relevant issues [106851].",
+        "Excluded closed/duplicate issue 106858 was ranked #1 with score 73.",
+        "Excluded closed/duplicate issue 106858 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106859 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 106860 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106858,
+          106851,
+          106859,
+          106860,
+          100001
+        ],
+        "matchScore": 73,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0318",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.225,
+      "failureReasons": [
+        "Top ranked issue 107000 (score=62) is not in expected relevant issues [106991].",
+        "Excluded closed/duplicate issue 107000 was ranked #1 with score 62.",
+        "Excluded closed/duplicate issue 106999 still received high compatibility score 56/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107000 still received high compatibility score 62/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107000,
+          106999,
+          106991,
+          100001,
+          100002
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0319",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.215,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107139 still received high compatibility score 53/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107140 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107131,
+          107139,
+          107140,
+          100001,
+          100002
+        ],
+        "matchScore": 60,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0320",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.83,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107278 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107279 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107280 still received high compatibility score 61/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107271,
+          107278,
+          107279,
+          107280,
+          100002
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0321",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.727,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107419 still received high compatibility score 54/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107420 still received high compatibility score 50/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107411,
+          107419,
+          100001,
+          100002,
+          107420
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0322",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.237,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107559 still received high compatibility score 55/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107560 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107551,
+          107560,
+          107559,
+          100001,
+          100002
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0323",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.511,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107698 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107699 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107700 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107691,
+          107698,
+          107699,
+          107700,
+          100001
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0325",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.408,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 107979 still received high compatibility score 60/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 107980 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          107971,
+          107979,
+          107980,
+          100001,
+          100002
+        ],
+        "matchScore": 72,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0326",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.385,
+      "failureReasons": [
+        "Top ranked issue 108118 (score=52) is not in expected relevant issues [108113].",
+        "Excluded closed/duplicate issue 108118 was ranked #1 with score 52.",
+        "Excluded closed/duplicate issue 108118 still received high compatibility score 52/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108119 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108118,
+          108119,
+          108113,
+          100002,
+          108120
+        ],
+        "matchScore": 52,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0328",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.77,
+      "failureReasons": [
+        "Top ranked issue 108399 (score=63) is not in expected relevant issues [108391].",
+        "Excluded closed/duplicate issue 108399 was ranked #1 with score 63.",
+        "Excluded closed/duplicate issue 108399 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108400 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108399,
+          100002,
+          108400,
+          100001,
+          108391
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0329",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.815,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108538 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108539 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108540 still received high compatibility score 55/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108531,
+          108538,
+          108539,
+          108540,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0330",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.284,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108680 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108671,
+          100001,
+          100002,
+          108680,
+          108679
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0331",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.176,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108819 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108820 still received high compatibility score 73/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108811,
+          108819,
+          108820,
+          100001,
+          100002
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0332",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.623,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 108958 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108959 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 108960 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          108951,
+          108958,
+          108959,
+          108960,
+          100001
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0334",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.248,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109239 still received high compatibility score 67/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109240 still received high compatibility score 68/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109231,
+          109240,
+          109239,
+          100001,
+          100002
+        ],
+        "matchScore": 72,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0335",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.479,
+      "failureReasons": [
+        "Top ranked issue 109379 (score=67) is not in expected relevant issues [109371].",
+        "Excluded closed/duplicate issue 109379 was ranked #1 with score 67.",
+        "Excluded closed/duplicate issue 109378 still received high compatibility score 59/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109379 still received high compatibility score 67/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109380 still received high compatibility score 65/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109379,
+          109380,
+          100001,
+          100002,
+          109378
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0337",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.137,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109659 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109660 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109651,
+          109659,
+          109660,
+          100001,
+          100002
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0338",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.264,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 109798 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109799 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109800 still received high compatibility score 55/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109791,
+          109798,
+          109799,
+          109800,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0339",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.144,
+      "failureReasons": [
+        "Top ranked issue 109940 (score=71) is not in expected relevant issues [109931].",
+        "Excluded closed/duplicate issue 109940 was ranked #1 with score 71.",
+        "Excluded closed/duplicate issue 109939 still received high compatibility score 70/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 109940 still received high compatibility score 71/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          109940,
+          109939,
+          109931,
+          100001,
+          100002
+        ],
+        "matchScore": 71,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0340",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.353,
+      "failureReasons": [
+        "Top ranked issue 100078 (score=57) is not in expected relevant issues [100071].",
+        "Excluded closed/duplicate issue 100078 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 100078 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100078,
+          100071,
+          100079,
+          100001,
+          100002
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0342",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.182,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100359 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100360 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100351,
+          100359,
+          100360,
+          100001,
+          100002
+        ],
+        "matchScore": 68,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0343",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.301,
+      "failureReasons": [
+        "Top ranked issue 100498 (score=52) is not in expected relevant issues [100491].",
+        "Excluded closed/duplicate issue 100498 was ranked #1 with score 52.",
+        "Excluded closed/duplicate issue 100498 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100498,
+          100491,
+          100499,
+          100500,
+          100001
+        ],
+        "matchScore": 52,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0345",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.297,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 100779 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100780 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100771,
+          100780,
+          100779,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0346",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.649,
+      "failureReasons": [
+        "Top ranked issue 100918 (score=73) is not in expected relevant issues [100911].",
+        "Excluded closed/duplicate issue 100918 was ranked #1 with score 73.",
+        "Excluded closed/duplicate issue 100918 still received high compatibility score 73/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100919 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 100920 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100918,
+          100911,
+          100919,
+          100920,
+          100001
+        ],
+        "matchScore": 73,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0347",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.204,
+      "failureReasons": [
+        "Top ranked issue 101059 (score=63) is not in expected relevant issues [101051].",
+        "Excluded closed/duplicate issue 101059 was ranked #1 with score 63.",
+        "Excluded closed/duplicate issue 101059 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101060 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101059,
+          101060,
+          101051,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0348",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.127,
+      "failureReasons": [
+        "Top ranked issue 101199 (score=71) is not in expected relevant issues [101195].",
+        "Excluded closed/duplicate issue 101199 was ranked #1 with score 71.",
+        "Excluded closed/duplicate issue 101199 still received high compatibility score 71/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101200 still received high compatibility score 62/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101199,
+          101200,
+          101195,
+          100001,
+          100002
+        ],
+        "matchScore": 71,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0349",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.421,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101338 still received high compatibility score 72/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101339 still received high compatibility score 75/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101340 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101331,
+          101339,
+          101338,
+          101340,
+          100002
+        ],
+        "matchScore": 83,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0350",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.126,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101479 still received high compatibility score 51/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101480 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101471,
+          100002,
+          101480,
+          101479,
+          100001
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0351",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.14,
+      "failureReasons": [
+        "Top ranked issue 101620 (score=64) is not in expected relevant issues [101611].",
+        "Excluded closed/duplicate issue 101620 was ranked #1 with score 64.",
+        "Excluded closed/duplicate issue 101619 still received high compatibility score 60/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101620 still received high compatibility score 64/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101620,
+          101619,
+          100001,
+          100002,
+          101611
+        ],
+        "matchScore": 64,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0352",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.356,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 101758 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101759 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 101760 still received high compatibility score 51/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101751,
+          101758,
+          101759,
+          100002,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0354",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.087,
+      "failureReasons": [
+        "Top ranked issue 102040 (score=69) is not in expected relevant issues [102031].",
+        "Excluded closed/duplicate issue 102040 was ranked #1 with score 69.",
+        "Excluded closed/duplicate issue 102039 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102040 still received high compatibility score 69/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102040,
+          102039,
+          102031,
+          100001,
+          100002
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0355",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.288,
+      "failureReasons": [
+        "Top ranked issue 102179 (score=66) is not in expected relevant issues [102173].",
+        "Excluded closed/duplicate issue 102179 was ranked #1 with score 66.",
+        "Excluded closed/duplicate issue 102178 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102179 still received high compatibility score 66/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102180 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102179,
+          102178,
+          102173,
+          102180,
+          100001
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0357",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.072,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102459 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102460 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102451,
+          102459,
+          102460,
+          100001,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0358",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.969,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102598 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102599 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102591,
+          102598,
+          102599,
+          100001,
+          100002
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0360",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.167,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 102879 still received high compatibility score 55/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 102880 still received high compatibility score 52/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102871,
+          102879,
+          102880,
+          100001,
+          100002
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0361",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.38,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103018 still received high compatibility score 70/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103019 still received high compatibility score 68/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103020 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103011,
+          103018,
+          103019,
+          103020,
+          100001
+        ],
+        "matchScore": 71,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0362",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.169,
+      "failureReasons": [
+        "Top ranked issue 103159 (score=57) is not in expected relevant issues [103151].",
+        "Excluded closed/duplicate issue 103159 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 103159 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103160 still received high compatibility score 54/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103159,
+          103160,
+          103151,
+          100001,
+          100002
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0363",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.175,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103299 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103300 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103291,
+          103299,
+          103300,
+          100001,
+          100002
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0364",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.366,
+      "failureReasons": [
+        "Top ranked issue 103438 (score=67) is not in expected relevant issues [103431].",
+        "Excluded closed/duplicate issue 103438 was ranked #1 with score 67.",
+        "Excluded closed/duplicate issue 103438 still received high compatibility score 67/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103438,
+          103431,
+          103439,
+          103440,
+          100001
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0366",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.118,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 103719 still received high compatibility score 65/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 103720 still received high compatibility score 67/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103711,
+          103720,
+          103719,
+          100001,
+          100002
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0367",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.343,
+      "failureReasons": [
+        "Top ranked issue 103858 (score=57) is not in expected relevant issues [103851].",
+        "Excluded closed/duplicate issue 103858 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 103858 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103858,
+          103851,
+          103859,
+          100001,
+          100002
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0368",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.182,
+      "failureReasons": [
+        "Top ranked issue 103999 (score=63) is not in expected relevant issues [103991].",
+        "Excluded closed/duplicate issue 103999 was ranked #1 with score 63.",
+        "Excluded closed/duplicate issue 103999 still received high compatibility score 63/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104000 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103999,
+          104000,
+          103991,
+          100002,
+          100001
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0369",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.155,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 104139 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104140 still received high compatibility score 59/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104131,
+          104139,
+          104140,
+          100001,
+          100002
+        ],
+        "matchScore": 68,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0370",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.575,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 104278 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104279 still received high compatibility score 56/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104271,
+          104278,
+          104279,
+          104280,
+          100001
+        ],
+        "matchScore": 60,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0371",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.271,
+      "failureReasons": [
+        "Top ranked issue 104420 (score=66) is not in expected relevant issues [104411].",
+        "Excluded closed/duplicate issue 104420 was ranked #1 with score 66.",
+        "Excluded closed/duplicate issue 104419 still received high compatibility score 64/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104420 still received high compatibility score 66/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104420,
+          104419,
+          104411,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0372",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.321,
+      "failureReasons": [
+        "Top ranked issue 104559 (score=57) is not in expected relevant issues [104555].",
+        "Excluded closed/duplicate issue 104559 was ranked #1 with score 57.",
+        "Excluded closed/duplicate issue 104559 still received high compatibility score 57/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104560 still received high compatibility score 57/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104559,
+          104560,
+          104555,
+          100002,
+          100001
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0373",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.358,
+      "failureReasons": [
+        "Top ranked issue 104699 (score=59) is not in expected relevant issues [104691].",
+        "Excluded closed/duplicate issue 104699 was ranked #1 with score 59.",
+        "Excluded closed/duplicate issue 104698 still received high compatibility score 50/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104699 still received high compatibility score 59/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104700 still received high compatibility score 54/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104699,
+          104700,
+          100001,
+          100002,
+          104698
+        ],
+        "matchScore": 59,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0374",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.186,
+      "failureReasons": [
+        "Top ranked issue 104839 (score=56) is not in expected relevant issues [104831].",
+        "Excluded closed/duplicate issue 104839 was ranked #1 with score 56.",
+        "Excluded closed/duplicate issue 104839 still received high compatibility score 56/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104840 still received high compatibility score 53/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104839,
+          104840,
+          104831,
+          100001,
+          100002
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0375",
+      "category": "issue_suitability",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 1.163,
+      "failureReasons": [
+        "Excluded closed/duplicate issue 104979 still received high compatibility score 60/100 instead of being penalized.",
+        "Excluded closed/duplicate issue 104980 still received high compatibility score 60/100 instead of being penalized."
+      ],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104971,
+          104979,
+          104980,
+          100001,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0382",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.218,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0392",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.212,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0402",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.21,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0412",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.255,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0422",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.242,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0432",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.212,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0442",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.229,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0452",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.211,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0462",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.216,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0472",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.21,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0482",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.22,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_0492",
+      "category": "difficulty_prediction",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.226,
+      "failureReasons": [
+        "Expected difficulty \"advanced\", predicted \"intermediate\"."
+      ],
+      "actualOutputSummary": {
+        "predictedDifficulty": "intermediate"
+      }
+    },
+    {
+      "scenarioId": "scn_1001",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.658,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1002",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.392,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1003",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.397,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1004",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.342,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1005",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.366,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1006",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.397,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1007",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.409,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1008",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.322,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1009",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.361,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1010",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.404,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1011",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.305,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1012",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.307,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs",
+          "src/net/connection_pool.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1013",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.388,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1014",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.298,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1015",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.378,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1016",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.403,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1017",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.296,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1018",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.372,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1019",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.348,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1020",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.27,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py",
+          "tests/test_dependencies.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1021",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.373,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1022",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.402,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1023",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.306,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1024",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.357,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1025",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.391,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1026",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.293,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1027",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.412,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1028",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.367,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "tests/normalize.test.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1029",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.293,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1030",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.369,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1031",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.355,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1032",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.294,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1033",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.384,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1034",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.344,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1035",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.302,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1036",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.335,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs",
+          "src/net/connection_pool.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1037",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.407,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1038",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.332,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1039",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.524,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1040",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.441,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1041",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.372,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1042",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.422,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1043",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.42,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1044",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.287,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py",
+          "tests/test_dependencies.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1045",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.373,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1046",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.399,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1047",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.292,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1048",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.371,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1049",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.42,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1050",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.311,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1051",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.381,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1052",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.336,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "tests/normalize.test.js",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1053",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.295,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1054",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.334,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "tests/parser_tests.rs",
+          "src/cli/args.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1055",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.393,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "lib/cache/lruStore.js",
+          "README.md",
+          "lib/router/normalize.js",
+          "src/hooks/useDebounce.js",
+          "src/components/ModalDialog.jsx"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1056",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.299,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "app/workers/pipeline.py",
+          "app/api/dependencies.py",
+          "app/services/chunker.py",
+          "app/db/session.py"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    },
+    {
+      "scenarioId": "scn_1057",
+      "category": "hallucination_detection",
+      "passed": false,
+      "skipped": false,
+      "latencyMs": 0.385,
+      "failureReasons": [
+        "Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py]."
+      ],
+      "actualOutputSummary": {
+        "retrievedFilePaths": [
+          "README.md",
+          "src/cli/args.rs",
+          "tests/parser_tests.rs",
+          "src/wasm/bindings.rs",
+          "src/parser/ast_walker.rs"
+        ],
+        "unsupportedClaimsFound": [
+          "app/deleted/legacy_auth.py"
+        ]
+      }
+    }
+  ],
+  "samplePassedScenarios": [
+    {
+      "scenarioId": "scn_0001",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 16.732,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100111,
+          100112,
+          100001,
+          100004,
+          100002
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0002",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 2.098,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100252,
+          100251,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 65,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0003",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.802,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100392,
+          100391,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 59,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0004",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.796,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100532,
+          100531,
+          100002,
+          100001,
+          100004
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0005",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.605,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100671,
+          100672,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0006",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.479,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100811,
+          100004,
+          100003,
+          100812,
+          100001
+        ],
+        "matchScore": 49,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0007",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.598,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          100951,
+          100952,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0009",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.583,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101231,
+          101232,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0010",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.662,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101371,
+          101372,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0011",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.503,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101511,
+          101512,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0012",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.55,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101651,
+          101652,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0013",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.661,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101791,
+          101792,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0014",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.546,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          101931,
+          101932,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0016",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.618,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102211,
+          102212,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0017",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.495,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102351,
+          102352,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 56,
+        "readinessStatus": "Preparation Recommended"
+      }
+    },
+    {
+      "scenarioId": "scn_0018",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.527,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102491,
+          102492,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0019",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.503,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102631,
+          102632,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0020",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.419,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          102771,
+          102772,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 62,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0023",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.516,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103191,
+          103192,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 60,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0024",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.42,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103331,
+          103332,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0025",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.428,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103471,
+          103472,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0026",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.516,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103611,
+          103612,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0027",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.626,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103751,
+          103752,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 75,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0028",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.429,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          103891,
+          103892,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 77,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0029",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.408,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104032,
+          104031,
+          100001,
+          100002,
+          100003
+        ],
+        "matchScore": 65,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0030",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.709,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104171,
+          104172,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 65,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0032",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.591,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104451,
+          104452,
+          100001,
+          100002,
+          100003
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0033",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.505,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104591,
+          104592,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 67,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0034",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.497,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104732,
+          104731,
+          100003,
+          100004,
+          100002
+        ],
+        "matchScore": 70,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0035",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.429,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          104871,
+          104872,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 63,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0036",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.494,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105011,
+          105012,
+          100001,
+          100004,
+          100002
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0037",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.489,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105151,
+          105152,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0038",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.492,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105291,
+          105292,
+          100003,
+          100004,
+          100001
+        ],
+        "matchScore": 50,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0039",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.472,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105431,
+          105432,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0040",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.676,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105571,
+          105572,
+          100004,
+          100003,
+          100001
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0041",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.49,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105711,
+          105712,
+          100001,
+          100002,
+          100003
+        ],
+        "matchScore": 69,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0042",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.479,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105851,
+          100003,
+          100004,
+          105852,
+          100002
+        ],
+        "matchScore": 57,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0043",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.542,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          105991,
+          100003,
+          105992,
+          100004,
+          100001
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    },
+    {
+      "scenarioId": "scn_0044",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.33,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106131,
+          106132,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 61,
+        "readinessStatus": "Ready Now"
+      }
+    },
+    {
+      "scenarioId": "scn_0045",
+      "category": "developer_skill_matching",
+      "passed": true,
+      "skipped": false,
+      "latencyMs": 1.353,
+      "failureReasons": [],
+      "actualOutputSummary": {
+        "topIssueIds": [
+          106271,
+          106272,
+          100001,
+          100002,
+          100004
+        ],
+        "matchScore": 66,
+        "readinessStatus": "Ready with Guidance"
+      }
+    }
+  ],
+  "identifiedWeaknesses": [
+    "developer_skill_matching: 6/125 failed (pass rate 95.2%) — sample reason: Top ranked issue 100003 (score=61) is not in expected relevant issues [101091, 101092].",
+    "personalized_repository_recommendations: 20/125 failed (pass rate 84%) — sample reason: Top recommended repo syn_repo_0004 did not match expected repos [syn_repo_0001, syn_repo_0003].",
+    "issue_suitability: 105/125 failed (pass rate 16%) — sample reason: Excluded closed/duplicate issue 107619 still received high compatibility score 67/100 instead of being penalized.",
+    "difficulty_prediction: 12/125 failed (pass rate 90.4%) — sample reason: Expected difficulty \"advanced\", predicted \"intermediate\".",
+    "hallucination_detection: 125/125 failed (pass rate 0%) — sample reason: Agent did not verify or reject nonexistent file reference(s): [app/deleted/legacy_auth.py].",
+    "missing_data_handling: 64/125 failed (pass rate 48.8%) — sample reason: Missing profile/documentation evidence was not surfaced honestly in readiness/evidence.",
+    "duplicate_issue_handling: 98/125 failed (pass rate 21.6%) — sample reason: Top ranked issue 107619 (score=60) is not in expected relevant issues [107611].",
+    "misleading_label_handling: 125/125 failed (pass rate 0%) — sample reason: Misleading \"good first issue\" label fooled difficulty estimator (predicted \"intermediate\", expected \"advanced\").",
+    "contradictory_developer_profile_handling: 125/125 failed (pass rate 0%) — sample reason: Agent failed to detect contradictory profile (Self-declared beginner level despite maintainer history (24+ merged PRs) and advanced target difficulty.).",
+    "no_suitable_issues: 25/125 failed (pass rate 80%) — sample reason: Recommended unsuitable issue 100037 (status=open, diff=advanced) with score=64 and recommendation=\"Solid match: core skills overlap; follow readiness preparation suggestions before coding.\"."
+  ],
+  "notes": [
+    "Executed 2000 scenarios using actual recommendationEngine, issueAnalyzer, readinessAssessor, contextRetriever, and sanitizeUntrustedGitHubData.",
+    "0 runtime exceptions occurred."
+  ]
+}

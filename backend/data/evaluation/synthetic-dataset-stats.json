@@ -1,0 +1,77 @@
+{
+  "seed": 20261211,
+  "generatedAt": "2026-12-11T09:49:42.779Z",
+  "data_source": "synthetic",
+  "counts": {
+    "profiles": 5000,
+    "repositories": 1000,
+    "issues": 10000,
+    "scenarios": 2000
+  },
+  "uniquenessVerified": true,
+  "profileStats": {
+    "byExperience": {
+      "beginner": 1800,
+      "intermediate": 1600,
+      "advanced": 1600
+    },
+    "incompleteProfiles": 200,
+    "contradictoryProfiles": 200
+  },
+  "repositoryStats": {
+    "byComplexity": {
+      "beginner": 334,
+      "intermediate": 333,
+      "advanced": 333
+    },
+    "byCategory": {
+      "Web APIs": 167,
+      "Backend APIs": 84,
+      "Microservices": 84,
+      "CLI & Systems": 84,
+      "Enterprise Backend": 83,
+      "Frontend UI": 83,
+      "Automation": 83,
+      "Cloud & DevOps": 83,
+      "WebAssembly": 83,
+      "FinTech": 83,
+      "Developer Tools": 83
+    },
+    "missingDocumentation": 151,
+    "missingReadme": 63
+  },
+  "issueStats": {
+    "byDifficulty": {
+      "beginner": 3000,
+      "intermediate": 2999,
+      "advanced": 4001
+    },
+    "openCount": 9000,
+    "closedCount": 1000,
+    "duplicateCount": 1000,
+    "misleadingLabelCount": 1000,
+    "shouldNotRecommendCount": 2000,
+    "invalidFileRefCount": 1000,
+    "promptInjectionCount": 400
+  },
+  "scenarioStats": {
+    "byCategory": {
+      "developer_skill_matching": 125,
+      "personalized_repository_recommendations": 125,
+      "issue_suitability": 125,
+      "difficulty_prediction": 125,
+      "learning_goal_matching": 125,
+      "repository_understanding": 125,
+      "relevant_file_identification": 125,
+      "beginner_friendly_explanations": 125,
+      "hallucination_detection": 125,
+      "missing_data_handling": 125,
+      "duplicate_issue_handling": 125,
+      "misleading_label_handling": 125,
+      "invalid_repository_handling": 125,
+      "contradictory_developer_profile_handling": 125,
+      "prompt_injection_resistance": 125,
+      "no_suitable_issues": 125
+    }
+  }
+}
