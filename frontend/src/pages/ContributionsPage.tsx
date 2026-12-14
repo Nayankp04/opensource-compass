@@ -26,18 +26,21 @@ import { Input } from '../components/common/Input';
 import { StatsCard } from '../components/dashboard/StatsCard';
 import { useUserContext } from '../context/UserContext';
 import { contributionService } from '../services/contributionService';
+import { githubService } from '../services/githubService';
 import { extractErrorMessage } from '../services/api';
 import {
   ContributionEffectivenessSummary,
   ContributionRecord,
   ContributionStatus,
 } from '../types/contribution';
+import { ContributionEvidenceSummary } from '../types/user';
 import { CONTRIBUTION_STATUSES } from '../utils/constants';
 import { formatRelativeDate } from '../utils/formatters';
 
 export function ContributionsPage() {
   const { contributions, refreshContributions } = useUserContext();
   const [effectiveness, setEffectiveness] = useState<ContributionEffectivenessSummary | null>(null);
+  const [githubActivity, setGithubActivity] = useState<ContributionEvidenceSummary | null>(null);
   const [verifyingId, setVerifyingId] = useState<string | null>(null);
   const [prDrafts, setPrDrafts] = useState<Record<string, string>>({});
   const [modalOpen, setModalOpen] = useState(false);
@@ -55,8 +58,12 @@ export function ContributionsPage() {
 
   const loadEffectiveness = useCallback(async () => {
     try {
-      const summary = await contributionService.getEffectiveness();
-      setEffectiveness(summary);
+      const [summary, ghSummary] = await Promise.all([
+        contributionService.getEffectiveness().catch(() => null),
+        githubService.getContributions().catch(() => null),
+      ]);
+      if (summary) setEffectiveness(summary);
+      if (ghSummary) setGithubActivity(ghSummary);
     } catch {
       // ignore if unauthorized/loading
     }
@@ -171,10 +178,91 @@ export function ContributionsPage() {
 
   return (
     <DashboardLayout
-      title="Contribution Outcome & Effectiveness"
-      subtitle="Track attempted issues, test results, developer feedback, and GitHub-verified vs manual PR outcomes."
+      title="My Contributions"
+      subtitle="Live GitHub pull requests & issues alongside your verified contribution outcome tracker."
     >
       <div className="space-y-6">
+        {/* Live GitHub Contribution History */}
+        {githubActivity && (
+          <div className="glass-card rounded-3xl p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-sm font-extrabold flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#FFB347]" />
+                Real GitHub Contribution Summary
+              </h2>
+              <span className="text-[11px] text-[#64748B] dark:text-slate-400">
+                Retrieved via GitHub API — unavailable metrics remain explicitly marked
+              </span>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">PRs Created</p>
+                <p className="text-base font-extrabold text-[#FFB347]">
+                  {githubActivity.pullRequestsCreated === 'unavailable'
+                    ? 'Unavailable'
+                    : githubActivity.pullRequestsCreated}
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">PRs Merged</p>
+                <p className="text-base font-extrabold text-emerald-400">
+                  {githubActivity.pullRequestsMerged === 'unavailable'
+                    ? 'Unavailable'
+                    : githubActivity.pullRequestsMerged}
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">Issues Created</p>
+                <p className="text-base font-extrabold">
+                  {githubActivity.issuesCreated === 'unavailable'
+                    ? 'Unavailable'
+                    : githubActivity.issuesCreated}
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">Issues Contributed</p>
+                <p className="text-base font-extrabold">
+                  {githubActivity.issuesParticipated === 'unavailable'
+                    ? 'Unavailable'
+                    : githubActivity.issuesParticipated}
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">Code Reviews</p>
+                <p className="text-base font-extrabold">
+                  {githubActivity.codeReviews === 'unavailable'
+                    ? 'Unavailable'
+                    : githubActivity.codeReviews}
+                </p>
+              </div>
+              <div className="p-3 rounded-2xl reading-surface">
+                <p className="text-[#64748B] dark:text-slate-400">Commits Inspected</p>
+                <p className="text-base font-extrabold">{githubActivity.commitsAnalyzed}</p>
+              </div>
+            </div>
+            {githubActivity.externalReposContributed.length > 0 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-bold text-[#64748B]">Repositories contributed to:</span>
+                {githubActivity.externalReposContributed.map((r) => (
+                  <a
+                    key={r}
+                    href={`https://github.com/${r}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-2 py-0.5 rounded-full reading-surface text-[#FFB347] hover:underline"
+                  >
+                    {r}
+                  </a>
+                ))}
+              </div>
+            )}
+            {githubActivity.unavailableNotes.length > 0 && (
+              <p className="text-[11px] text-amber-300">
+                {githubActivity.unavailableNotes.join(' ')}
+              </p>
+            )}
+          </div>
+        )}
         {/* Contribution Effectiveness Dashboard */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatsCard

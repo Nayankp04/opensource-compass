@@ -77,6 +77,7 @@ export interface DeveloperProfile {
   unknownSkills?: string[];
   skillGaps?: string[];
   interests: string[];
+  learningGoals?: string[];
   preferredCategories: string[];
   preferredDifficulty: DifficultyLevel;
   experienceLevel: ExperienceLevel;

@@ -11,4 +11,8 @@ router.get('/recommendations', asyncHandler(learningController.getRecommendation
 router.post('/generate', asyncHandler(learningController.generate));
 router.put('/:id/progress', asyncHandler(learningController.updateProgress));
 
+router.get('/roadmap', asyncHandler(learningController.getRoadmap));
+router.post('/roadmap', asyncHandler(learningController.generateRoadmap));
+router.patch('/roadmap/stage/:stageNumber', asyncHandler(learningController.toggleRoadmapStage));
+
 export default router;

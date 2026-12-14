@@ -23,6 +23,8 @@ export function ProfileIntelligencePage() {
 
   const [languages, setLanguages] = useState<string[]>(profile?.programmingLanguages || []);
   const [interests, setInterests] = useState<string[]>(profile?.interests || []);
+  const [learningGoals, setLearningGoals] = useState<string[]>(profile?.learningGoals || []);
+  const [newGoal, setNewGoal] = useState('');
   const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>(
     profile?.experienceLevel || 'intermediate'
   );
@@ -66,6 +68,7 @@ export function ProfileIntelligencePage() {
         githubUsername: username.trim(),
         programmingLanguages: languages,
         interests,
+        learningGoals,
         experienceLevel,
         preferredDifficulty,
         declaredSkills,
@@ -73,7 +76,7 @@ export function ProfileIntelligencePage() {
         skills: merged,
       });
       await refreshProfile();
-      toast.success('Saved developer profile & skills!');
+      toast.success('Saved developer profile & learning goals!');
     } catch (err) {
       toast.error(extractErrorMessage(err, 'Failed to save profile'));
     } finally {
@@ -92,6 +95,15 @@ export function ProfileIntelligencePage() {
       setDeclaredSkills([...declaredSkills, trimmed]);
     }
     setNewSkill('');
+  };
+
+  const addLearningGoal = () => {
+    const trimmed = newGoal.trim();
+    if (!trimmed) return;
+    if (!learningGoals.includes(trimmed)) {
+      setLearningGoals([...learningGoals, trimmed]);
+    }
+    setNewGoal('');
   };
 
   const chartData = analysis
@@ -271,13 +283,57 @@ export function ProfileIntelligencePage() {
                     className={`px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                       active
                         ? 'bg-[#22D3EE]/20 text-cyan-800 dark:text-[#22D3EE] border border-[#22D3EE]/50'
-                        : 'reading-surface text-[#64748B] hover:border-[#8B5CF6]'
+                        : 'reading-surface text-[#64748B] hover:border-[#FFB347]'
                     }`}
                   >
                     {topic}
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-white/10 space-y-2.5">
+            <div>
+              <p className="text-xs font-bold uppercase text-[#64748B]">Learning Goals</p>
+              <p className="text-[11px] text-[#64748B] dark:text-slate-400">
+                Customize what you want to learn next without modifying GitHub-observed evidence.
+              </p>
+            </div>
+            <div className="flex gap-2">
+              <input
+                value={newGoal}
+                onChange={(e) => setNewGoal(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), addLearningGoal())}
+                placeholder="Add learning goal (e.g. FastAPI, Kubernetes, React Testing)"
+                className="flex-1 px-3 py-2 text-sm rounded-xl reading-surface outline-none"
+              />
+              <Button type="button" size="sm" onClick={addLearningGoal} icon={<Plus className="w-4 h-4" />}>
+                Add Goal
+              </Button>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {learningGoals.map((goal) => (
+                <span
+                  key={goal}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#F07D24]/15 text-[#FFB347]"
+                >
+                  {goal}
+                  <button
+                    type="button"
+                    onClick={() => setLearningGoals(learningGoals.filter((g) => g !== goal))}
+                    className="hover:text-rose-500"
+                    aria-label={`Remove goal ${goal}`}
+                  >
+                    <X className="w-3 h-3" />
+                  </button>
+                </span>
+              ))}
+              {learningGoals.length === 0 && (
+                <span className="text-xs text-[#64748B] dark:text-slate-400">
+                  No custom learning goals saved yet.
+                </span>
+              )}
             </div>
           </div>
         </div>

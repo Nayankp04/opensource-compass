@@ -15,10 +15,11 @@ function parseGitHubPrUrl(url: string): { owner: string; repo: string; prNumber:
 export const contributionController = {
   async list(req: Request, res: Response) {
     if (!req.user) throw ApiError.unauthorized();
-    const [contributions, savedRepositories, savedIssues] = await Promise.all([
+    const [contributions, savedRepositories, savedIssues, savedResources] = await Promise.all([
       contributionRepository.listContributions(req.user.uid),
       contributionRepository.listSavedRepositories(req.user.uid),
       contributionRepository.listSavedIssues(req.user.uid),
+      contributionRepository.listSavedResources(req.user.uid),
     ]);
     res.json({
       success: true,
@@ -26,6 +27,7 @@ export const contributionController = {
         contributions,
         savedRepositories,
         savedIssues,
+        savedResources,
       },
     });
   },
@@ -234,6 +236,55 @@ export const contributionController = {
     if (!req.user) throw ApiError.unauthorized();
     const removed = await contributionRepository.removeSavedIssue(req.user.uid, String(req.params.id));
     if (!removed) throw ApiError.notFound('Saved issue not found');
+    res.json({ success: true, data: { deleted: true } });
+  },
+
+  async updateSavedRepository(req: Request, res: Response) {
+    if (!req.user) throw ApiError.unauthorized();
+    const updated = await contributionRepository.updateSavedRepository(
+      req.user.uid,
+      String(req.params.id),
+      req.body
+    );
+    if (!updated) throw ApiError.notFound('Saved repository not found');
+    res.json({ success: true, data: updated });
+  },
+
+  async updateSavedIssue(req: Request, res: Response) {
+    if (!req.user) throw ApiError.unauthorized();
+    const updated = await contributionRepository.updateSavedIssue(
+      req.user.uid,
+      String(req.params.id),
+      req.body
+    );
+    if (!updated) throw ApiError.notFound('Saved issue not found');
+    res.json({ success: true, data: updated });
+  },
+
+  async saveResource(req: Request, res: Response) {
+    if (!req.user) throw ApiError.unauthorized();
+    const saved = await contributionRepository.saveResource(req.user.uid, req.body);
+    res.status(201).json({ success: true, data: saved });
+  },
+
+  async updateSavedResource(req: Request, res: Response) {
+    if (!req.user) throw ApiError.unauthorized();
+    const updated = await contributionRepository.updateSavedResource(
+      req.user.uid,
+      String(req.params.id),
+      req.body
+    );
+    if (!updated) throw ApiError.notFound('Saved resource not found');
+    res.json({ success: true, data: updated });
+  },
+
+  async removeSavedResource(req: Request, res: Response) {
+    if (!req.user) throw ApiError.unauthorized();
+    const removed = await contributionRepository.removeSavedResource(
+      req.user.uid,
+      String(req.params.id)
+    );
+    if (!removed) throw ApiError.notFound('Saved resource not found');
     res.json({ success: true, data: { deleted: true } });
   },
 };

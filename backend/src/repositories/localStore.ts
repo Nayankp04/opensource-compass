@@ -7,6 +7,8 @@ import {
   NotificationItem,
   SavedIssueRecord,
   SavedRepositoryRecord,
+  SavedResourceRecord,
+  StructuredLearningRoadmap,
   UserRecord,
 } from '../types/models';
 
@@ -33,8 +35,10 @@ export const localMemoryStore = {
   profiles: new BoundedMap<string, DeveloperProfile>(50_000),
   savedRepositories: new BoundedMap<string, SavedRepositoryRecord>(50_000),
   savedIssues: new BoundedMap<string, SavedIssueRecord>(50_000),
+  savedResources: new BoundedMap<string, SavedResourceRecord>(50_000),
   contributions: new BoundedMap<string, ContributionRecord>(50_000),
   learningPaths: new BoundedMap<string, LearningPathItem>(50_000),
+  learningRoadmaps: new BoundedMap<string, StructuredLearningRoadmap>(50_000),
   notifications: new BoundedMap<string, NotificationItem>(50_000),
   agentConversations: new BoundedMap<string, AgentConversationRecord>(25_000),
   analysisJobs: new BoundedMap<string, DeveloperAnalysisJobStatus>(50_000),

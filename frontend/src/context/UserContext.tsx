@@ -2,17 +2,34 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { useAuth } from '../hooks/useAuth';
 import { contributionService } from '../services/contributionService';
 import { profileService } from '../services/profileService';
-import { ContributionRecord, SavedIssueRecord, SavedRepositoryRecord } from '../types/contribution';
+import {
+  ContributionRecord,
+  SavedIssueRecord,
+  SavedRepositoryRecord,
+  SavedResourceRecord,
+} from '../types/contribution';
 import { DeveloperProfile } from '../types/user';
+
+export interface RecentlyViewedIssueItem {
+  id: number;
+  number: number;
+  title: string;
+  repositoryFullName: string;
+  htmlUrl: string;
+  viewedAt: string;
+}
 
 interface UserContextValue {
   profile: DeveloperProfile | null;
   contributions: ContributionRecord[];
   savedRepositories: SavedRepositoryRecord[];
   savedIssues: SavedIssueRecord[];
+  savedResources: SavedResourceRecord[];
+  recentlyViewedIssues: RecentlyViewedIssueItem[];
   loadingProfile: boolean;
   refreshProfile: () => Promise<void>;
   refreshContributions: () => Promise<void>;
+  recordViewedIssue: (item: Omit<RecentlyViewedIssueItem, 'viewedAt'>) => void;
   setProfile: React.Dispatch<React.SetStateAction<DeveloperProfile | null>>;
 }
 
@@ -24,7 +41,38 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [contributions, setContributions] = useState<ContributionRecord[]>([]);
   const [savedRepositories, setSavedRepositories] = useState<SavedRepositoryRecord[]>([]);
   const [savedIssues, setSavedIssues] = useState<SavedIssueRecord[]>([]);
+  const [savedResources, setSavedResources] = useState<SavedResourceRecord[]>([]);
+  const [recentlyViewedIssues, setRecentlyViewedIssues] = useState<RecentlyViewedIssueItem[]>([]);
   const [loadingProfile, setLoadingProfile] = useState(false);
+
+  const storageKey = user?.uid ? `oc_recent_issues_${user.uid}` : 'oc_recent_issues_guest';
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      setRecentlyViewedIssues(raw ? (JSON.parse(raw) as RecentlyViewedIssueItem[]) : []);
+    } catch {
+      setRecentlyViewedIssues([]);
+    }
+  }, [storageKey]);
+
+  const recordViewedIssue = useCallback(
+    (item: Omit<RecentlyViewedIssueItem, 'viewedAt'>) => {
+      setRecentlyViewedIssues((prev) => {
+        const next: RecentlyViewedIssueItem[] = [
+          { ...item, viewedAt: new Date().toISOString() },
+          ...prev.filter((p) => p.htmlUrl !== item.htmlUrl),
+        ].slice(0, 6);
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(next));
+        } catch {
+          // ignore storage quota errors
+        }
+        return next;
+      });
+    },
+    [storageKey]
+  );
 
   const refreshProfile = useCallback(async () => {
     if (!user) {
@@ -47,6 +95,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       setContributions([]);
       setSavedRepositories([]);
       setSavedIssues([]);
+      setSavedResources([]);
       return;
     }
     try {
@@ -54,6 +103,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       setContributions(data.contributions);
       setSavedRepositories(data.savedRepositories);
       setSavedIssues(data.savedIssues);
+      setSavedResources(data.savedResources || []);
     } catch {
       // ignore gracefully
     }
@@ -64,6 +114,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     setContributions([]);
     setSavedRepositories([]);
     setSavedIssues([]);
+    setSavedResources([]);
     refreshProfile();
     refreshContributions();
   }, [user?.uid, refreshProfile, refreshContributions]);
@@ -75,9 +126,12 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
         contributions,
         savedRepositories,
         savedIssues,
+        savedResources,
+        recentlyViewedIssues,
         loadingProfile,
         refreshProfile,
         refreshContributions,
+        recordViewedIssue,
         setProfile,
       }}
     >

@@ -5,14 +5,19 @@ import {
   LearningPathItem,
   NotificationItem,
   SavedIssueRecord,
+  SavedItemStatus,
   SavedRepositoryRecord,
+  SavedResourceRecord,
+  StructuredLearningRoadmap,
 } from '../types/models';
 import { localMemoryStore } from './localStore';
 
 const CONTRIBUTION_COL = 'contributions';
 const SAVED_REPO_COL = 'savedRepositories';
 const SAVED_ISSUE_COL = 'savedIssues';
+const SAVED_RESOURCE_COL = 'savedResources';
 const LEARNING_COL = 'learningPaths';
+const ROADMAP_COL = 'learningRoadmaps';
 const NOTIF_COL = 'notifications';
 
 function newId(prefix: string): string {
@@ -305,5 +310,137 @@ export const contributionRepository = {
     return Array.from(localMemoryStore.notifications.values())
       .filter((n) => n.uid === uid)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  },
+
+  async updateSavedRepository(
+    uid: string,
+    documentId: string,
+    patch: { notes?: string; itemStatus?: SavedItemStatus }
+  ): Promise<SavedRepositoryRecord | null> {
+    if (isFirestoreAvailable() && db) {
+      const ref = db.collection(SAVED_REPO_COL).doc(documentId);
+      const snap = await ref.get();
+      if (!snap.exists) return null;
+      const current = snap.data() as SavedRepositoryRecord;
+      if (current.uid !== uid) return null;
+      const updated = { ...current, ...patch };
+      await ref.set(updated, { merge: true });
+      return updated;
+    }
+    const current = localMemoryStore.savedRepositories.get(documentId);
+    if (!current || current.uid !== uid) return null;
+    const updated = { ...current, ...patch };
+    localMemoryStore.savedRepositories.set(documentId, updated);
+    return updated;
+  },
+
+  async updateSavedIssue(
+    uid: string,
+    documentId: string,
+    patch: { notes?: string; itemStatus?: SavedItemStatus }
+  ): Promise<SavedIssueRecord | null> {
+    if (isFirestoreAvailable() && db) {
+      const ref = db.collection(SAVED_ISSUE_COL).doc(documentId);
+      const snap = await ref.get();
+      if (!snap.exists) return null;
+      const current = snap.data() as SavedIssueRecord;
+      if (current.uid !== uid) return null;
+      const updated = { ...current, ...patch };
+      await ref.set(updated, { merge: true });
+      return updated;
+    }
+    const current = localMemoryStore.savedIssues.get(documentId);
+    if (!current || current.uid !== uid) return null;
+    const updated = { ...current, ...patch };
+    localMemoryStore.savedIssues.set(documentId, updated);
+    return updated;
+  },
+
+  async listSavedResources(uid: string): Promise<SavedResourceRecord[]> {
+    if (isFirestoreAvailable() && db) {
+      const snap = await db.collection(SAVED_RESOURCE_COL).where('uid', '==', uid).get();
+      return snap.docs
+        .map((d) => d.data() as SavedResourceRecord)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+    }
+    return Array.from(localMemoryStore.savedResources.values())
+      .filter((r) => r.uid === uid)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  },
+
+  async saveResource(
+    uid: string,
+    payload: Omit<SavedResourceRecord, 'documentId' | 'uid' | 'createdAt'>
+  ): Promise<SavedResourceRecord> {
+    const record: SavedResourceRecord = {
+      documentId: newId('res'),
+      uid,
+      ...payload,
+      itemStatus: payload.itemStatus || 'Bookmarked',
+      createdAt: new Date().toISOString(),
+    };
+    if (isFirestoreAvailable() && db) {
+      await db.collection(SAVED_RESOURCE_COL).doc(record.documentId).set(record);
+      return record;
+    }
+    localMemoryStore.savedResources.set(record.documentId, record);
+    return record;
+  },
+
+  async updateSavedResource(
+    uid: string,
+    documentId: string,
+    patch: { notes?: string; itemStatus?: SavedItemStatus }
+  ): Promise<SavedResourceRecord | null> {
+    if (isFirestoreAvailable() && db) {
+      const ref = db.collection(SAVED_RESOURCE_COL).doc(documentId);
+      const snap = await ref.get();
+      if (!snap.exists) return null;
+      const current = snap.data() as SavedResourceRecord;
+      if (current.uid !== uid) return null;
+      const updated = { ...current, ...patch };
+      await ref.set(updated, { merge: true });
+      return updated;
+    }
+    const current = localMemoryStore.savedResources.get(documentId);
+    if (!current || current.uid !== uid) return null;
+    const updated = { ...current, ...patch };
+    localMemoryStore.savedResources.set(documentId, updated);
+    return updated;
+  },
+
+  async removeSavedResource(uid: string, documentId: string): Promise<boolean> {
+    if (isFirestoreAvailable() && db) {
+      const ref = db.collection(SAVED_RESOURCE_COL).doc(documentId);
+      const snap = await ref.get();
+      if (!snap.exists) return false;
+      if ((snap.data() as SavedResourceRecord).uid !== uid) return false;
+      await ref.delete();
+      return true;
+    }
+    const current = localMemoryStore.savedResources.get(documentId);
+    if (!current || current.uid !== uid) return false;
+    return localMemoryStore.savedResources.delete(documentId);
+  },
+
+  async getSavedRoadmap(uid: string): Promise<StructuredLearningRoadmap | null> {
+    if (isFirestoreAvailable() && db) {
+      const snap = await db.collection(ROADMAP_COL).doc(uid).get();
+      return snap.exists ? (snap.data() as StructuredLearningRoadmap) : null;
+    }
+    return localMemoryStore.learningRoadmaps.get(uid) || null;
+  },
+
+  async saveRoadmap(roadmap: StructuredLearningRoadmap): Promise<StructuredLearningRoadmap> {
+    const doc: StructuredLearningRoadmap = {
+      ...roadmap,
+      documentId: roadmap.uid,
+    };
+    if (isFirestoreAvailable() && db) {
+      await db.collection(ROADMAP_COL).doc(roadmap.uid).set(doc);
+      return doc;
+    }
+    localMemoryStore.learningRoadmaps.set(roadmap.uid, doc);
+    return doc;
   },
 };

@@ -232,4 +232,95 @@ export const aiService = {
     );
     return res.data.data;
   },
+
+  async solveIssueMode(payload: {
+    issueUrl?: string;
+    owner?: string;
+    repo?: string;
+    issueNumber?: number;
+    description?: string;
+  }) {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        mode: 'solve-issue';
+        hasRepositoryContext: boolean;
+        conversationId?: string;
+        repositoryFullName?: string;
+        issue?: GitHubIssueSummary;
+        readiness?: DeveloperReadinessAssessment;
+        retrievalMode?: 'semantic' | 'lexical';
+        freeformExplanation?: string;
+        providerUsed?: string;
+        sections?: {
+          issueUnderstanding: {
+            whatIsTheIssue: string;
+            whyItOccurs: string;
+            expectedBehavior: string;
+          };
+          requiredKnowledge: string[];
+          filesToInvestigate: Array<{ path: string; purpose: string; sourceUrl?: string }>;
+          implementationPlan: string[];
+          codeGuidance: {
+            approach: string;
+            suggestedSnippet: string;
+            belongsIn: string;
+            disclaimer: string;
+          };
+          testingInstructions: {
+            verifiedCommands: Array<{ command: string; purpose: string; verifiedInFile: string }>;
+            guidance: string;
+            edgeCases: string[];
+          };
+          pullRequestPreparation: {
+            title: string;
+            description: string;
+            checklist: string[];
+          };
+        };
+      };
+    }>('/ai/solve-issue', payload);
+    return res.data.data;
+  },
+
+  async understandRepositoryMode(url: string) {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        mode: 'understand-repository';
+        conversationId: string;
+        repository: import('../types/repository').GitHubRepositorySummary;
+        verifiedFacts: {
+          overview: string;
+          mainLanguage: string | null;
+          topics: string[];
+          topLevelFolders: string[];
+          importantFiles: string[];
+          dependencies: string[];
+          manifestDetected: string | null;
+          scripts: Record<string, string>;
+          openIssuesCount: number;
+          openIssues: GitHubIssueSummary[];
+        };
+        aiArchitectureAnalysis: {
+          architectureSummary: string;
+          setupPrerequisites: string[];
+          testingWorkflow: string;
+          contributionReadinessNotes: string;
+          providerUsed: string;
+          model: string;
+        };
+        contributionSuggestions: Array<{
+          title: string;
+          difficulty: string;
+          requiredKnowledge: string[];
+          origin: string;
+          reason: string;
+          issueUrl?: string;
+          issueNumber?: number;
+        }>;
+      };
+    }>('/ai/understand-repository', { url });
+    return res.data.data;
+  },
 };

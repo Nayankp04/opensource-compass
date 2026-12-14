@@ -40,12 +40,17 @@ const NAV_GROUPS = [
     ],
   },
   {
-    heading: 'Workspace',
+    heading: 'Learning & Contribution',
     items: [
-      { to: '/contributions', label: 'My Contributions', icon: GitPullRequest },
       { to: '/learning', label: 'Learning Roadmap', icon: BookOpen },
+      { to: '/contributions', label: 'My Contributions', icon: GitPullRequest },
       { to: '/saved', label: 'Saved Repositories', icon: Bookmark },
-      { to: '/research-evaluation', label: 'Research Evaluation', icon: FlaskConical },
+    ],
+  },
+  {
+    heading: 'Developer Tools',
+    items: [
+      { to: '/repository-intelligence', label: 'Repository Intelligence', icon: FlaskConical },
       { to: '/testing-lab', label: 'Testing Lab', icon: Code2 },
     ],
   },

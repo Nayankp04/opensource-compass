@@ -6,8 +6,10 @@ import { asyncHandler } from '../utils/asyncHandler';
 import {
   contributionCreateSchema,
   contributionUpdateSchema,
+  savedItemPatchSchema,
   saveIssueSchema,
   saveRepoSchema,
+  saveResourceSchema,
 } from '../validators/issueSchema';
 
 const router = Router();
@@ -22,9 +24,15 @@ router.post('/:id/verify-github', asyncHandler(contributionController.verifyGitH
 router.delete('/:id', asyncHandler(contributionController.remove));
 
 router.post('/saved-repositories', validateBody(saveRepoSchema), asyncHandler(contributionController.saveRepository));
+router.patch('/saved-repositories/:id', validateBody(savedItemPatchSchema), asyncHandler(contributionController.updateSavedRepository));
 router.delete('/saved-repositories/:id', asyncHandler(contributionController.removeSavedRepository));
 
 router.post('/saved-issues', validateBody(saveIssueSchema), asyncHandler(contributionController.saveIssue));
+router.patch('/saved-issues/:id', validateBody(savedItemPatchSchema), asyncHandler(contributionController.updateSavedIssue));
 router.delete('/saved-issues/:id', asyncHandler(contributionController.removeSavedIssue));
+
+router.post('/saved-resources', validateBody(saveResourceSchema), asyncHandler(contributionController.saveResource));
+router.patch('/saved-resources/:id', validateBody(savedItemPatchSchema), asyncHandler(contributionController.updateSavedResource));
+router.delete('/saved-resources/:id', asyncHandler(contributionController.removeSavedResource));
 
 export default router;

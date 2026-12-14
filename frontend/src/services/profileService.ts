@@ -53,6 +53,7 @@ export const profileService = {
       preferredLanguages: patch.programmingLanguages,
       experienceLevel: patch.experienceLevel,
       interests: patch.interests,
+      learningGoals: patch.learningGoals,
     });
     return res.data.data.profile;
   },

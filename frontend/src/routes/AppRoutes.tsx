@@ -17,7 +17,7 @@ import { OnboardingPage } from '../pages/OnboardingPage';
 import { ProfileIntelligencePage } from '../pages/ProfileIntelligencePage';
 import { RegisterPage } from '../pages/RegisterPage';
 import { RepositoryDetailsPage } from '../pages/RepositoryDetailsPage';
-import { ResearchEvaluationPage } from '../pages/ResearchEvaluationPage';
+import { RepositoryIntelligencePage } from '../pages/RepositoryIntelligencePage';
 import { SavedItemsPage } from '../pages/SavedItemsPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { TestingLabPage } from '../pages/TestingLabPage';
@@ -126,10 +126,18 @@ export function AppRoutes() {
           }
         />
         <Route
+          path="/repository-intelligence"
+          element={
+            <ProtectedRoute>
+              <PageTransition><RepositoryIntelligencePage /></PageTransition>
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/research-evaluation"
           element={
             <ProtectedRoute>
-              <PageTransition><ResearchEvaluationPage /></PageTransition>
+              <PageTransition><RepositoryIntelligencePage /></PageTransition>
             </ProtectedRoute>
           }
         />

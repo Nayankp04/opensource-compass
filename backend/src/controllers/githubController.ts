@@ -6,6 +6,10 @@ import { recommendationEngine } from '../services/intelligence/recommendationEng
 import { profileRepository } from '../repositories/profileRepository';
 import { isAllowedSourceFile } from '../services/rag/codeChunker';
 import { historicalIntelligenceService } from '../services/intelligence/historicalIntelligenceService';
+import {
+  parseGitHubRepoInput,
+  repoIntelligenceAnalyzer,
+} from '../services/github/repoIntelligenceAnalyzer';
 
 export const githubController = {
   async getProfile(req: Request, res: Response) {
@@ -224,5 +228,49 @@ export const githubController = {
     const repo = String(req.params.repo);
     const evidence = await historicalIntelligenceService.analyzeRepositoryHistory(owner, repo);
     res.json({ success: true, data: evidence });
+  },
+
+  async analyzeRepositoryUrl(req: Request, res: Response) {
+    const urlInput = String(req.body?.url || req.body?.repository || '');
+    const { owner, repo } = parseGitHubRepoInput(urlInput);
+
+    const [details, issues, devProfile] = await Promise.all([
+      repositoryService.getRepositoryDetails(owner, repo),
+      issueService.getRepositoryIssues(owner, repo, { state: 'open', perPage: 15 }).catch(() => []),
+      req.user ? profileRepository.getByUid(req.user.uid) : Promise.resolve(null),
+    ]);
+
+    const scoredRepository = recommendationEngine.scoreRepository(details.repository, devProfile);
+    const scoredIssues = issues
+      .map((iss) => ({
+        ...iss,
+        repositoryLanguage: scoredRepository.language,
+        repositoryTopics: scoredRepository.topics,
+        match: recommendationEngine.scoreIssue(
+          { ...iss, repositoryLanguage: scoredRepository.language, repositoryTopics: scoredRepository.topics },
+          devProfile
+        ),
+      }))
+      .sort((a, b) => (b.match?.overallScore || 0) - (a.match?.overallScore || 0));
+
+    res.json({
+      success: true,
+      data: {
+        repository: scoredRepository,
+        issues: scoredIssues,
+      },
+    });
+  },
+
+  async getRepositoryQualityIntelligence(req: Request, res: Response) {
+    const urlInput = String(req.body?.url || req.body?.repository || '');
+    const report = await repoIntelligenceAnalyzer.analyzeRepositoryQuality(urlInput);
+    res.json({ success: true, data: report });
+  },
+
+  async getRepositoryTestingGuide(req: Request, res: Response) {
+    const urlInput = String(req.body?.url || req.body?.repository || '');
+    const guide = await repoIntelligenceAnalyzer.extractTestingGuide(urlInput);
+    res.json({ success: true, data: guide });
   },
 };

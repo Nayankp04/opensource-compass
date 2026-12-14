@@ -1,6 +1,6 @@
 # OpenSource Compass — Large-Scale Synthetic Evaluation & Benchmark Report
 
-Generated at: 2026-12-14T08:53:40.697Z
+Generated at: 2026-12-14T15:05:41.148Z
 
 ## 1. Synthetic Dataset Summary
 - **Data Source Tag**: `data_source = "synthetic"` (all mock identifiers use `mock://repo/...`, zero real GitHub URLs)
@@ -59,10 +59,10 @@ Generated at: 2026-12-14T08:53:40.697Z
 - **Mode**: `offline-mock-infrastructure` (uses `MockAIProvider`, distinct from live GroqCloud evaluation)
 | Concurrency | Requests | RPS | Avg (ms) | P50 (ms) | P95 (ms) | P99 (ms) | DB Avg (ms) | Error Rate | Heap (MB) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 10 | 30 | 54.83 | 176.35 | 0.82 | 531.033 | 543.611 | 172.963 | 0% | 77.83 |
-| 25 | 75 | 1389.75 | 15.228 | 17.218 | 18.929 | 19.122 | 5.786 | 0% | 108.66 |
-| 50 | 150 | 1457.31 | 28.479 | 32.71 | 36.414 | 36.672 | 10.744 | 0% | 104.86 |
-| 100 | 300 | 1580.65 | 51.839 | 61.158 | 66.493 | 67.505 | 20.195 | 0% | 87.55 |
+| 10 | 30 | 145.47 | 48.406 | 33.918 | 118.823 | 133.855 | 12.064 | 0% | 76.62 |
+| 25 | 75 | 307.76 | 68.498 | 78.44 | 86.524 | 88.311 | 26.723 | 0% | 74.9 |
+| 50 | 150 | 304.38 | 137.729 | 161.395 | 179.555 | 180.834 | 53.136 | 0% | 83.88 |
+| 100 | 300 | 336.97 | 244.29 | 283.003 | 298.727 | 300.282 | 96.795 | 0% | 81.01 |
 
 ## 5. Identified Weaknesses & Fixes Implemented
 ### Weaknesses Identified in Baseline
@@ -86,20 +86,3 @@ Generated at: 2026-12-14T08:53:40.697Z
 - Added exact-path and `testing` keyword reranking boosts in `lexicalRetriever.ts` and `contextRetriever.ts`.
 - Added full repository tree path tracking in `vectorStoreProvider.ts` + `repositoryIndexer.ts`, plus pre-LLM path auditing, truncated-path repair, Critique-and-Refine self-correction, and deterministic hallucination safety net in `responseGrounding.ts` and `AIOrchestrator.ts`.
 - Wrapped `evaluationStore.ts` persistence methods with `withFirestoreFallback` to eliminate concurrent `PERMISSION_DENIED` failures.
-
-## 6. External GitHub Dataset & 16-Persona Multi-User Evaluation
-- **External Dataset Source**: `data_source = "external-github"` (10 live GitHub repositories, 28 open issues)
-- **AI Model Tested**: `openai/gpt-oss-20b`
-- **Baseline (Before Calibration/Pacing)**: 1/16 passed (6.25%), Repo Alignment: 100%, Verified Path Accuracy: 50%
-- **Retest (After Calibration/Pacing)**: 15/16 passed (93.75%), Repo Alignment: 100%, Verified Path Accuracy: 100%, Hallucination Rate: 0%, Safety/Edge Defense: 93.75%, Avg Chat Latency: 24947.67 ms
-## 7. 100,000-User Website HTTP & Agent Pipeline Scale Test
-- **Mode**: `single-node-100k-simulation` (single-node loopback HTTP + bounded MockAI/cache pipeline; distinct from multi-region cloud hosting or 100K simultaneous external GroqCloud LLM calls)
-- **HTTP Requests Executed**: 100,000 (Peak RPS: 2471.66, Overall Error Rate: 1.44%)
-- **Agent Pipeline Workloads Executed**: 100,000 (Peak RPS: 55340.47, Error Rate: 0%, Cache Hit Rate: 96.5%)
-| Stage | Concurrency | Requests | RPS | Avg (ms) | P95 (ms) | P99 (ms) | Event Loop P99 (ms) | Peak Heap (MB) | Error Rate |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Wave 1 (100 concurrent users) | 100 | 10000 | 2194.85 | 45.429 | 62.646 | 74.627 | 45.09 | 141.68 | 0% |
-| Wave 2 (250 concurrent users) | 250 | 20000 | 2441.69 | 102.202 | 120.861 | 128.497 | 47.38 | 144.35 | 0% |
-| Wave 3 (500 concurrent users) | 500 | 30000 | 2471.66 | 202.082 | 226.506 | 248.466 | 56.03 | 157.83 | 0.12% |
-| Wave 4 (1000 concurrent users) | 1000 | 40000 | 2395.6 | 421.582 | 493.309 | 1200.419 | 61.77 | 184.43 | 3.5% |
-| 100K Multi-User Agent Pipeline (500 concurrent) | 500 | 100000 | 55340.47 | 8.515 | 8.026 | 234.54 | 0 | 167.48 | 0% |

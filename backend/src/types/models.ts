@@ -432,6 +432,8 @@ export interface ContributionEffectivenessSummary {
   evidenceNote: string;
 }
 
+export type SavedItemStatus = 'Bookmarked' | 'Reading' | 'In Progress' | 'Completed';
+
 export interface SavedRepositoryRecord {
   documentId: string;
   uid: string;
@@ -441,6 +443,8 @@ export interface SavedRepositoryRecord {
   language?: string | null;
   stars?: number;
   repositoryUrl: string;
+  notes?: string;
+  itemStatus?: SavedItemStatus;
   createdAt: string;
 }
 
@@ -455,7 +459,62 @@ export interface SavedIssueRecord {
   requiredSkills: string[];
   matchScore: number;
   status: ContributionStatus;
+  notes?: string;
+  itemStatus?: SavedItemStatus;
   createdAt: string;
+}
+
+export interface SavedResourceRecord {
+  documentId: string;
+  uid: string;
+  kind: 'learning-resource' | 'implementation-plan';
+  title: string;
+  repositoryFullName?: string;
+  issueNumber?: number;
+  url?: string;
+  content: string;
+  notes?: string;
+  itemStatus: SavedItemStatus;
+  createdAt: string;
+}
+
+export interface LearningRoadmapStage {
+  stageNumber: 1 | 2 | 3 | 4;
+  levelLabel: string;
+  title: string;
+  summary: string;
+  completed: boolean;
+  concepts: string[];
+  recommendedRepositories: Array<{
+    fullName: string;
+    url: string;
+    description: string;
+    language: string | null;
+    usefulPaths: string[];
+    prerequisites: string[];
+    relationToGoal: string;
+  }>;
+  documentationLinks: Array<{ label: string; url: string }>;
+  youtubeResources: Array<{ title: string; channelOrSource: string; url: string; note: string }>;
+  practicalExercises: string[];
+  miniProject: string;
+  practiceIssues: Array<{
+    title: string;
+    repositoryName: string;
+    issueNumber: number;
+    issueUrl: string;
+    difficulty: DifficultyLevel;
+  }>;
+}
+
+export interface StructuredLearningRoadmap {
+  documentId?: string;
+  uid: string;
+  goal: string;
+  existingMatchedSkills: string[];
+  missingSkills: string[];
+  stages: LearningRoadmapStage[];
+  generatedAt: string;
 }
 
 export interface LearningPathItem {

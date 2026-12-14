@@ -20,6 +20,7 @@ const preferencesBodySchema = z.object({
   programmingLanguages: z.array(z.string().trim()).optional(),
   experienceLevel: z.enum(['beginner', 'intermediate', 'advanced']).optional(),
   interests: z.array(z.string().trim()).optional(),
+  learningGoals: z.array(z.string().trim()).optional(),
 });
 
 export const developerController = {
@@ -106,6 +107,7 @@ export const developerController = {
       experienceLevel: parsed.experienceLevel ?? existing?.experienceLevel ?? 'intermediate',
       developerLevel: existing?.developerLevel ?? parsed.experienceLevel ?? 'intermediate',
       interests: parsed.interests ?? existing?.interests ?? [],
+      learningGoals: parsed.learningGoals ?? existing?.learningGoals ?? [],
     });
 
     return res.json({ success: true, data: { profile: updated } });

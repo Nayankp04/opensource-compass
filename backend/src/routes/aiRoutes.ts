@@ -17,5 +17,7 @@ router.post('/implementation-plan', requireAuth, asyncHandler(agentExtendedContr
 router.post('/debug', requireAuth, asyncHandler(agentExtendedController.debugCode));
 router.post('/generate-tests', requireAuth, asyncHandler(agentExtendedController.generateTests));
 router.post('/generate-pr-description', requireAuth, asyncHandler(agentExtendedController.generatePrDescription));
+router.post('/solve-issue', requireAuth, asyncHandler(agentExtendedController.solveIssueMode));
+router.post('/understand-repository', requireAuth, asyncHandler(agentExtendedController.understandRepositoryMode));
 
 export default router;

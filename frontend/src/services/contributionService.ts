@@ -5,7 +5,10 @@ import {
   ContributionStatus,
   LearningPathItem,
   SavedIssueRecord,
+  SavedItemStatus,
   SavedRepositoryRecord,
+  SavedResourceRecord,
+  StructuredLearningRoadmap,
 } from '../types/contribution';
 
 export const contributionService = {
@@ -16,6 +19,7 @@ export const contributionService = {
         contributions: ContributionRecord[];
         savedRepositories: SavedRepositoryRecord[];
         savedIssues: SavedIssueRecord[];
+        savedResources?: SavedResourceRecord[];
       };
     }>('/contributions');
     return res.data.data;
@@ -126,6 +130,51 @@ export const contributionService = {
     await api.delete(`/contributions/saved-issues/${id}`);
   },
 
+  async updateSavedRepository(id: string, patch: { notes?: string; itemStatus?: SavedItemStatus }) {
+    const res = await api.patch<{ success: boolean; data: SavedRepositoryRecord }>(
+      `/contributions/saved-repositories/${id}`,
+      patch
+    );
+    return res.data.data;
+  },
+
+  async updateSavedIssue(id: string, patch: { notes?: string; itemStatus?: SavedItemStatus }) {
+    const res = await api.patch<{ success: boolean; data: SavedIssueRecord }>(
+      `/contributions/saved-issues/${id}`,
+      patch
+    );
+    return res.data.data;
+  },
+
+  async saveResource(payload: {
+    kind: 'learning-resource' | 'implementation-plan';
+    title: string;
+    repositoryFullName?: string;
+    issueNumber?: number;
+    url?: string;
+    content: string;
+    notes?: string;
+    itemStatus?: SavedItemStatus;
+  }) {
+    const res = await api.post<{ success: boolean; data: SavedResourceRecord }>(
+      '/contributions/saved-resources',
+      payload
+    );
+    return res.data.data;
+  },
+
+  async updateSavedResource(id: string, patch: { notes?: string; itemStatus?: SavedItemStatus }) {
+    const res = await api.patch<{ success: boolean; data: SavedResourceRecord }>(
+      `/contributions/saved-resources/${id}`,
+      patch
+    );
+    return res.data.data;
+  },
+
+  async removeSavedResource(id: string) {
+    await api.delete(`/contributions/saved-resources/${id}`);
+  },
+
   async getLearningRecommendations() {
     const res = await api.get<{ success: boolean; data: LearningPathItem[] }>(
       '/learning/recommendations'
@@ -144,6 +193,29 @@ export const contributionService = {
     const res = await api.put<{ success: boolean; data: LearningPathItem }>(
       `/learning/${id}/progress`,
       { progress }
+    );
+    return res.data.data;
+  },
+
+  async getLearningRoadmap() {
+    const res = await api.get<{ success: boolean; data: StructuredLearningRoadmap }>(
+      '/learning/roadmap'
+    );
+    return res.data.data;
+  },
+
+  async generateLearningRoadmap(goal: string) {
+    const res = await api.post<{ success: boolean; data: StructuredLearningRoadmap }>(
+      '/learning/roadmap',
+      { goal }
+    );
+    return res.data.data;
+  },
+
+  async toggleRoadmapStage(stageNumber: number, completed: boolean) {
+    const res = await api.patch<{ success: boolean; data: StructuredLearningRoadmap }>(
+      `/learning/roadmap/stage/${stageNumber}`,
+      { completed }
     );
     return res.data.data;
   },

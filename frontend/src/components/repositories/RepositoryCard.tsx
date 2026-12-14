@@ -35,7 +35,7 @@ export function RepositoryCard({
                 />
                 <h3
                   onClick={() => navigate(repoRoute, { state: { repo } })}
-                  className="font-bold text-base truncate text-[#17152D] dark:text-white hover:text-[#6D28D9] dark:hover:text-[#22D3EE] cursor-pointer transition"
+                  className="font-bold text-base truncate text-[#17152D] dark:text-white hover:text-[#F07D24] dark:hover:text-[#FFB347] cursor-pointer transition"
                 >
                   {repo.fullName}
                 </h3>
@@ -66,7 +66,7 @@ export function RepositoryCard({
             )}
             {details && (
               <>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize bg-[#8B5CF6]/12 text-[#6D28D9] dark:text-purple-300">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold capitalize bg-[#F07D24]/15 text-[#F07D24] dark:text-[#FFB347]">
                   {details.estimatedComplexity}
                 </span>
                 {details.readiness && (
@@ -92,6 +92,9 @@ export function RepositoryCard({
 
           {details && (
             <div className="p-3 rounded-2xl reading-surface space-y-1.5 text-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#FFB347]">
+                Why we recommend this repository
+              </p>
               <p className="text-[#17152D] dark:text-slate-200 line-clamp-2">
                 {details.explanation}
               </p>
@@ -117,7 +120,7 @@ export function RepositoryCard({
           )}
         </div>
 
-        <div className="space-y-3 pt-2 border-t border-purple-200/50 dark:border-white/10">
+        <div className="space-y-3 pt-2 border-t border-white/10">
           <div className="flex items-center justify-between text-xs text-[#64748B] dark:text-slate-400">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
@@ -125,11 +128,11 @@ export function RepositoryCard({
                 {formatCompactNumber(repo.stargazersCount)}
               </span>
               <span className="flex items-center gap-1">
-                <GitFork className="w-3.5 h-3.5 text-[#8B5CF6]" />
+                <GitFork className="w-3.5 h-3.5 text-[#D9BC85]" />
                 {formatCompactNumber(repo.forksCount)}
               </span>
               <span className="flex items-center gap-1">
-                <CircleDot className="w-3.5 h-3.5 text-[#22D3EE]" />
+                <CircleDot className="w-3.5 h-3.5 text-[#FFB347]" />
                 {repo.openIssuesCount} issues
               </span>
             </div>
@@ -143,7 +146,7 @@ export function RepositoryCard({
               onClick={() => navigate(repoRoute, { state: { repo } })}
               icon={<ArrowRight className="w-3.5 h-3.5" />}
             >
-              View Repository
+              Inspect &amp; Issues
             </Button>
 
             <a href={repo.htmlUrl} target="_blank" rel="noreferrer">
@@ -157,8 +160,8 @@ export function RepositoryCard({
                 onClick={() => onSave(repo)}
                 className={`p-2 rounded-xl border transition cursor-pointer ${
                   isSaved
-                    ? 'bg-[#8B5CF6] text-white border-[#8B5CF6]'
-                    : 'reading-surface text-[#64748B] hover:text-[#8B5CF6]'
+                    ? 'bg-[#F07D24] text-[#120C08] border-[#FFB347]'
+                    : 'reading-surface text-[#64748B] hover:text-[#FFB347]'
                 }`}
                 title={isSaved ? 'Saved' : 'Save Repository'}
                 aria-label="Save Repository"

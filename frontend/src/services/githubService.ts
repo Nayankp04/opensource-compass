@@ -2,6 +2,7 @@ import { api } from './api';
 import { GitHubUserSummary } from '../types/github';
 import { GitHubRepositorySummary } from '../types/repository';
 import { GitHubIssueSummary } from '../types/issue';
+import { ContributionEvidenceSummary } from '../types/user';
 
 export const githubService = {
   async getProfile(username: string) {
@@ -138,6 +139,96 @@ export const githubService = {
       `/github/file/${owner}/${repo}`,
       { params: { path, ...(branch ? { branch } : {}) } }
     );
+    return res.data.data;
+  },
+
+  async getContributions() {
+    const res = await api.get<{ success: boolean; data: ContributionEvidenceSummary }>(
+      '/github/contributions'
+    );
+    return res.data.data;
+  },
+
+  async analyzeRepositoryUrl(url: string) {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        repository: GitHubRepositorySummary;
+        issues: GitHubIssueSummary[];
+      };
+    }>('/github/analyze-url', { url });
+    return res.data.data;
+  },
+
+  async getRepositoryIntelligence(url: string) {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        repository: GitHubRepositorySummary;
+        observedFacts: {
+          daysSinceLastPush: number;
+          archived: boolean;
+          hasReadme: boolean;
+          readmeLengthChars: number;
+          hasContributingGuide: boolean;
+          hasCodeOfConduct: boolean;
+          hasIssueTemplates: boolean;
+          hasCiWorkflows: boolean;
+          ciWorkflowFiles: string[];
+          hasTestsDirectoryOrFiles: boolean;
+          testFilesDetectedCount: number;
+          sampleTestFiles: string[];
+          hasDocsDirectory: boolean;
+          totalTreeFilesSampled: number;
+          topLevelFolders: string[];
+          manifestDetected: string | null;
+          detectedScripts: Record<string, string>;
+          topDependencies: string[];
+          openIssuesSampled: number;
+          openIssuesWithDetailedBody: number;
+          openIssuesWithGoodFirstOrHelpWanted: number;
+        };
+        estimatedAssessments: {
+          complexity: 'beginner' | 'intermediate' | 'advanced';
+          contributorFriendliness: 'High' | 'Moderate' | 'Needs Onboarding Docs';
+          transparentRubric: {
+            totalPoints: number;
+            maxPoints: number;
+            criteria: Array<{ label: string; points: number; maxPoints: number; basis: string }>;
+          };
+          strengths: string[];
+          weaknesses: string[];
+          maintenanceConcerns: string[];
+          documentationGaps: string[];
+          contributionOpportunities: Array<{
+            title: string;
+            difficulty: 'beginner' | 'intermediate' | 'advanced';
+            reason: string;
+          }>;
+        };
+      };
+    }>('/github/repository-intelligence', { url });
+    return res.data.data;
+  },
+
+  async getTestingGuide(url: string) {
+    const res = await api.post<{
+      success: boolean;
+      data: {
+        repositoryFullName: string;
+        detectedEcosystem: string;
+        verifiedManifests: string[];
+        ciWorkflowsDetected: string[];
+        verifiedCommands: Array<{
+          command: string;
+          purpose: string;
+          verifiedInFile: string;
+        }>;
+        testFilesSample: string[];
+        environmentPrerequisites: string[];
+        executionSafetyNotice: string;
+      };
+    }>('/github/testing-guide', { url });
     return res.data.data;
   },
 };

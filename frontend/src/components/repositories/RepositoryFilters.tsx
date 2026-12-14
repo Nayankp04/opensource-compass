@@ -5,11 +5,13 @@ import { PROGRAMMING_LANGUAGES } from '../../utils/constants';
 export interface RepositoryFilterValues {
   q: string;
   language: string;
+  technology: string;
   difficulty: string;
   topic: string;
   minStars: number;
   category: string;
   activity: 'active' | 'recent' | 'any';
+  beginnerFriendly: boolean;
 }
 
 export function RepositoryFilters({
@@ -37,8 +39,8 @@ export function RepositoryFilters({
           <input
             value={values.q}
             onChange={(e) => onChange({ ...values, q: e.target.value })}
-            placeholder="Search any topic, framework, or keyword (e.g. rust, ml, api, mobile)..."
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-xl reading-surface outline-none focus:border-[#8B5CF6]"
+            placeholder="Search keyword or repo (e.g. react, fastapi, cli)..."
+            className="w-full pl-9 pr-3 py-2 text-sm rounded-xl reading-surface outline-none focus:border-[#FFB347]"
           />
         </div>
 
@@ -55,6 +57,13 @@ export function RepositoryFilters({
           ))}
         </select>
 
+        <input
+          value={values.technology}
+          onChange={(e) => onChange({ ...values, technology: e.target.value })}
+          placeholder="Technology (e.g. docker, nextjs)"
+          className="px-3 py-2 text-sm rounded-xl reading-surface outline-none focus:border-[#FFB347]"
+        />
+
         <select
           value={values.difficulty}
           onChange={(e) => onChange({ ...values, difficulty: e.target.value })}
@@ -67,17 +76,6 @@ export function RepositoryFilters({
         </select>
 
         <select
-          value={values.minStars}
-          onChange={(e) => onChange({ ...values, minStars: Number(e.target.value) })}
-          className="px-3 py-2 text-sm rounded-xl reading-surface outline-none"
-        >
-          <option value={50}>50+ Stars</option>
-          <option value={250}>250+ Stars</option>
-          <option value={1000}>1,000+ Stars</option>
-          <option value={5000}>5,000+ Stars</option>
-        </select>
-
-        <select
           value={values.activity}
           onChange={(e) =>
             onChange({ ...values, activity: e.target.value as RepositoryFilterValues['activity'] })
@@ -86,7 +84,7 @@ export function RepositoryFilters({
         >
           <option value="any">Any Activity</option>
           <option value="active">Active (30d)</option>
-          <option value="recent">Recent (90d)</option>
+          <option value="recent">Recently Updated (90d)</option>
         </select>
       </div>
 
@@ -99,24 +97,38 @@ export function RepositoryFilters({
               onClick={() => onChange({ ...values, category: cat })}
               className={`px-3 py-1 rounded-full text-xs font-semibold capitalize transition cursor-pointer ${
                 values.category === cat
-                  ? 'bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white shadow-sm'
-                  : 'reading-surface text-[#64748B] dark:text-slate-300 hover:border-[#8B5CF6]'
+                  ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] shadow-sm'
+                  : 'reading-surface text-[#64748B] dark:text-slate-300 hover:border-[#FFB347]'
               }`}
             >
-              {cat === 'all' ? 'All Categories' : cat.replace('-', ' ')}
+              {cat === 'all' ? 'All Domains' : cat.replace('-', ' ')}
             </button>
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
-          <input
-            value={values.topic}
-            onChange={(e) => onChange({ ...values, topic: e.target.value })}
-            placeholder="Topic (e.g. rag, ui)"
-            className="w-36 px-3 py-1.5 text-xs rounded-xl reading-surface outline-none"
-          />
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
+            <input
+              type="checkbox"
+              checked={values.beginnerFriendly}
+              onChange={(e) => onChange({ ...values, beginnerFriendly: e.target.checked })}
+              className="rounded accent-[#F07D24]"
+            />
+            Beginner Friendly
+          </label>
+          <select
+            value={values.minStars}
+            onChange={(e) => onChange({ ...values, minStars: Number(e.target.value) })}
+            className="px-2.5 py-1.5 text-xs rounded-xl reading-surface outline-none"
+          >
+            <option value={0}>Any Stars</option>
+            <option value={50}>50+ Stars</option>
+            <option value={250}>250+ Stars</option>
+            <option value={1000}>1,000+ Stars</option>
+            <option value={5000}>5,000+ Stars</option>
+          </select>
           <Button type="submit" size="sm" loading={loading}>
-            Search Repositories
+            Search GitHub
           </Button>
         </div>
       </div>

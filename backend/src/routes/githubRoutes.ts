@@ -20,5 +20,8 @@ router.get('/pull-requests/:owner/:repo', asyncHandler(githubController.getPullR
 router.get('/tree/:owner/:repo', asyncHandler(githubController.getRepositoryTree));
 router.get('/file/:owner/:repo', asyncHandler(githubController.getRepositoryFile));
 router.get('/historical-intelligence/:owner/:repo', asyncHandler(githubController.getHistoricalIntelligence));
+router.post('/analyze-url', optionalAuth, asyncHandler(githubController.analyzeRepositoryUrl));
+router.post('/repository-intelligence', optionalAuth, asyncHandler(githubController.getRepositoryQualityIntelligence));
+router.post('/testing-guide', optionalAuth, asyncHandler(githubController.getRepositoryTestingGuide));
 
 export default router;

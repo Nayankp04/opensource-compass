@@ -61,12 +61,17 @@ export const contributionUpdateSchema = z.object({
 });
 
 export const saveRepoSchema = z.object({
-  repositoryId: z.number().int().positive(),
+  repositoryId: z.number().int().nonnegative(),
   fullName: z.string().min(1).max(200),
   description: z.string().max(1000).optional().default(''),
   language: z.string().nullable().optional(),
   stars: z.number().int().nonnegative().optional().default(0),
   repositoryUrl: z.string().url(),
+  notes: z.string().max(4000).optional().default(''),
+  itemStatus: z
+    .enum(['Bookmarked', 'Reading', 'In Progress', 'Completed'])
+    .optional()
+    .default('Bookmarked'),
 });
 
 export const saveIssueSchema = z.object({
@@ -81,4 +86,28 @@ export const saveIssueSchema = z.object({
     .enum(['Saved', 'Planned', 'In Progress', 'PR Submitted', 'Merged', 'Closed', 'Abandoned'])
     .optional()
     .default('Saved'),
+  notes: z.string().max(4000).optional().default(''),
+  itemStatus: z
+    .enum(['Bookmarked', 'Reading', 'In Progress', 'Completed'])
+    .optional()
+    .default('Bookmarked'),
+});
+
+export const savedItemPatchSchema = z.object({
+  notes: z.string().max(4000).optional(),
+  itemStatus: z.enum(['Bookmarked', 'Reading', 'In Progress', 'Completed']).optional(),
+});
+
+export const saveResourceSchema = z.object({
+  kind: z.enum(['learning-resource', 'implementation-plan']),
+  title: z.string().min(1).max(240),
+  repositoryFullName: z.string().max(200).optional(),
+  issueNumber: z.number().int().nonnegative().optional(),
+  url: z.string().url().optional().or(z.literal('')),
+  content: z.string().min(1).max(25000),
+  notes: z.string().max(4000).optional().default(''),
+  itemStatus: z
+    .enum(['Bookmarked', 'Reading', 'In Progress', 'Completed'])
+    .optional()
+    .default('Bookmarked'),
 });
