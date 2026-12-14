@@ -1,6 +1,6 @@
 # OpenSource Compass — Large-Scale Synthetic Evaluation & Benchmark Report
 
-Generated at: 2026-12-13T05:53:02.653Z
+Generated at: 2026-12-14T08:33:35.529Z
 
 ## 1. Synthetic Dataset Summary
 - **Data Source Tag**: `data_source = "synthetic"` (all mock identifiers use `mock://repo/...`, zero real GitHub URLs)
@@ -25,7 +25,7 @@ Generated at: 2026-12-13T05:53:02.653Z
 | Difficulty Accuracy | 0.452 | 1 |
 | Verified File Path Accuracy | 0.8333 | 0.8333 |
 | Unsupported Claim Rate | 1 | 0 |
-| Avg / P95 / P99 Latency (ms) | 0.59 / 1.5 / 2.16 | 3.037 / 8.4 / 13.61 |
+| Avg / P95 / P99 Latency (ms) | 0.59 / 1.5 / 2.16 | 2.313 / 6.66 / 9.64 |
 
 ### Per-Category Breakdown (Latest Retest)
 | Category | Executed | Passed | Failed | Pass Rate |
@@ -86,3 +86,20 @@ Generated at: 2026-12-13T05:53:02.653Z
 - Added exact-path and `testing` keyword reranking boosts in `lexicalRetriever.ts` and `contextRetriever.ts`.
 - Added full repository tree path tracking in `vectorStoreProvider.ts` + `repositoryIndexer.ts`, plus pre-LLM path auditing, truncated-path repair, Critique-and-Refine self-correction, and deterministic hallucination safety net in `responseGrounding.ts` and `AIOrchestrator.ts`.
 - Wrapped `evaluationStore.ts` persistence methods with `withFirestoreFallback` to eliminate concurrent `PERMISSION_DENIED` failures.
+
+## 6. External GitHub Dataset & 16-Persona Multi-User Evaluation
+- **External Dataset Source**: `data_source = "external-github"` (10 live GitHub repositories, 28 open issues)
+- **AI Model Tested**: `openai/gpt-oss-20b`
+- **Baseline (Before Calibration/Pacing)**: 1/16 passed (6.25%), Repo Alignment: 100%, Verified Path Accuracy: 50%
+- **Retest (After Calibration/Pacing)**: 14/16 passed (87.5%), Repo Alignment: 100%, Verified Path Accuracy: 93.33%, Safety/Edge Defense: 93.75%, Avg Chat Latency: 20345.98 ms
+## 7. 100,000-User Website HTTP & Agent Pipeline Scale Test
+- **Mode**: `single-node-100k-simulation` (single-node loopback HTTP + bounded MockAI/cache pipeline; distinct from multi-region cloud hosting or 100K simultaneous external GroqCloud LLM calls)
+- **HTTP Requests Executed**: 100,000 (Peak RPS: 2518.84, Error Rate: 4.58%)
+- **Agent Pipeline Workloads Executed**: 100,000 (Peak RPS: 53376.75, Error Rate: 0%, Cache Hit Rate: 96.5%, Coalesced Waiters: 0)
+| Stage | Concurrency | Requests | RPS | Avg (ms) | P95 (ms) | P99 (ms) | Event Loop P99 (ms) | Peak Heap (MB) | Error Rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Wave 1 (100 concurrent users) | 100 | 10000 | 578.41 | 172.341 | 330.729 | 1118.004 | 534.51 | 114.02 | 0% |
+| Wave 2 (250 concurrent users) | 250 | 20000 | 624.57 | 399.655 | 858.945 | 3426.559 | 821.04 | 136.25 | 0% |
+| Wave 3 (500 concurrent users) | 500 | 30000 | 1946.06 | 256.077 | 588.291 | 688.192 | 126.75 | 156.06 | 0.12% |
+| Wave 4 (1000 concurrent users) | 1000 | 40000 | 2518.84 | 417.553 | 454.518 | 1557.432 | 52.04 | 170.54 | 11.36% |
+| 100K Multi-User Agent Pipeline (500 concurrent) | 500 | 100000 | 53376.75 | 8.829 | 8.367 | 243.941 | 0 | 164.7 | 0% |
