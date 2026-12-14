@@ -48,7 +48,7 @@ export function RepositoryCard({
             </div>
 
             {typeof repo.matchScore === 'number' && (
-              <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#8B5CF6]/20 to-[#22D3EE]/20 text-[#6D28D9] dark:text-[#22D3EE] border border-[#8B5CF6]/30">
+              <span className="shrink-0 px-2.5 py-1 rounded-full text-xs font-extrabold bg-[#F07D24]/20 text-[#FFB347] border border-[#FFB347]/35">
                 {repo.matchScore <= 1 ? Math.round(repo.matchScore * 100) : Math.round(repo.matchScore)}% match
               </span>
             )}

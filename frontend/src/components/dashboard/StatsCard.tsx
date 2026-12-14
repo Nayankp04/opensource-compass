@@ -22,24 +22,24 @@ export function StatsCard({
 }) {
   const accentMap = {
     purple: {
-      badge: 'bg-[#EDE9FE] text-[#6D28D9] dark:bg-[#8B5CF6]/20 dark:text-purple-300',
-      edge: 'bg-[#6D28D9]',
-      ring: '#6D28D9',
+      badge: 'bg-[#F07D24]/20 text-[#FFB347]',
+      edge: 'bg-[#FFB347]',
+      ring: '#FFB347',
     },
     cyan: {
-      badge: 'bg-[#E0F7FA] text-[#0891B2] dark:bg-[#22D3EE]/20 dark:text-[#22D3EE]',
-      edge: 'bg-[#22D3EE]',
-      ring: '#22D3EE',
+      badge: 'bg-[#38BDF8]/18 text-[#7DD3FC]',
+      edge: 'bg-[#38BDF8]',
+      ring: '#38BDF8',
     },
     green: {
-      badge: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-300',
-      edge: 'bg-[#22C55E]',
-      ring: '#22C55E',
+      badge: 'bg-emerald-500/18 text-emerald-300',
+      edge: 'bg-[#34D399]',
+      ring: '#34D399',
     },
     blue: {
-      badge: 'bg-blue-50 text-[#3B82F6] dark:bg-blue-500/20 dark:text-blue-300',
-      edge: 'bg-[#3B82F6]',
-      ring: '#3B82F6',
+      badge: 'bg-[#D9BC85]/20 text-[#D9BC85]',
+      edge: 'bg-[#D9BC85]',
+      ring: '#D9BC85',
     },
   }[accent];
 

@@ -13,6 +13,7 @@ import {
 } from '../../types/models';
 import { ApiError } from '../../utils/ApiError';
 import { logger } from '../../utils/logger';
+import { BoundedConcurrencyQueue } from '../../utils/scalableCache';
 import {
   AIProvider,
   DebugCodeInput,
@@ -252,6 +253,11 @@ export class GroqIntelligenceService implements AIProvider {
   readonly name = 'groq';
   readonly isDemo = false;
   private rateLimitedUntilMs = 0;
+  private readonly upstreamQueue = new BoundedConcurrencyQueue(12, 400);
+
+  getQueueStats() {
+    return this.upstreamQueue.getStats();
+  }
 
   private usage: GroqUsageMetrics = {
     totalRequests: 0,
@@ -342,19 +348,21 @@ export class GroqIntelligenceService implements AIProvider {
           requestBody.response_format = { type: 'json_object' };
         }
 
-        const response = await axios.post<{
-          choices?: Array<{
-            finish_reason?: string | null;
-            message?: { content?: string | null; reasoning?: string | null };
-          }>;
-          usage?: { prompt_tokens?: number; completion_tokens?: number };
-        }>(endpoint, requestBody, {
-          headers: {
-            Authorization: `Bearer ${apiKey}`,
-            'Content-Type': 'application/json',
-          },
-          timeout: timeoutMs,
-        });
+        const response = await this.upstreamQueue.run(() =>
+          axios.post<{
+            choices?: Array<{
+              finish_reason?: string | null;
+              message?: { content?: string | null; reasoning?: string | null };
+            }>;
+            usage?: { prompt_tokens?: number; completion_tokens?: number };
+          }>(endpoint, requestBody, {
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              'Content-Type': 'application/json',
+            },
+            timeout: timeoutMs,
+          }),
+        );
 
         const choice = response.data?.choices?.[0];
         const content = choice?.message?.content;

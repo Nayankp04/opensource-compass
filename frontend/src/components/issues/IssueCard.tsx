@@ -25,10 +25,10 @@ export function IssueCard({
 
   const difficultyBadge =
     match?.estimatedDifficulty === 'beginner'
-      ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+      ? 'bg-emerald-500/18 text-emerald-300 border border-emerald-400/25'
       : match?.estimatedDifficulty === 'advanced'
-        ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300'
-        : 'bg-purple-500/12 text-[#6D28D9] dark:text-purple-300';
+        ? 'bg-rose-500/18 text-rose-300 border border-rose-400/25'
+        : 'bg-[#F07D24]/18 text-[#FFB347] border border-[#FFB347]/25';
 
   return (
     <TiltCard intensity={4} className="h-full">

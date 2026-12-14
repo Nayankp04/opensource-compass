@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import { Request, Response } from 'express';
 import { z } from 'zod';
 import {
@@ -5,10 +7,26 @@ import {
   runLiveGroqAndGitHubEvaluation,
 } from '../services/evaluation/agentEvaluationRunner';
 import { generateBenchmarkMarkdownReport } from '../services/evaluation/benchmarkReportGenerator';
-import { runControlledLoadTest } from '../services/evaluation/loadTestService';
+import {
+  ingestExternalGitHubDataset,
+  loadSavedExternalDataset,
+} from '../services/evaluation/externalDatasetService';
+import {
+  run100kWebsiteScaleTest,
+  runControlledLoadTest,
+} from '../services/evaluation/loadTestService';
+import { runMultiUserEvaluation } from '../services/evaluation/multiUserTrainingService';
 import { generateSyntheticDataset } from '../services/evaluation/syntheticDataGenerator';
 import { syntheticStorage } from '../services/evaluation/syntheticStorage';
 import { ALL_EVALUATION_CATEGORIES } from '../types/syntheticEvaluation';
+import { ScalableTtlCache } from '../utils/scalableCache';
+
+const EVAL_DATA_DIR = path.resolve(__dirname, '../../../data/evaluation');
+const overviewResponseCache = new ScalableTtlCache<Record<string, unknown>>(
+  'synthetic-overview',
+  4,
+  15_000,
+);
 
 const generateSchema = z.object({
   seed: z.coerce.number().int().optional(),
@@ -44,6 +62,12 @@ function ensureDataset() {
 
 export const syntheticTestingController = {
   getOverview(_req: Request, res: Response) {
+    const cached = overviewResponseCache.get('overview');
+    if (cached) {
+      res.setHeader('Cache-Control', 'public, max-age=15');
+      return res.json({ success: true, data: cached });
+    }
+
     const bundle = syntheticStorage.getDatasetBundle();
     const baseline = syntheticStorage.getBaselineReport();
     const retest = syntheticStorage.getRetestReport();
@@ -57,17 +81,20 @@ export const syntheticTestingController = {
       loadTest,
     });
 
-    res.json({
+    const payload = {
+      stats: bundle?.stats || null,
+      categories: ALL_EVALUATION_CATEGORIES,
+      baseline,
+      retest,
+      liveLlm,
+      loadTest,
+      markdownReport,
+    };
+    overviewResponseCache.set('overview', payload);
+    res.setHeader('Cache-Control', 'public, max-age=15');
+    return res.json({
       success: true,
-      data: {
-        stats: bundle?.stats || null,
-        categories: ALL_EVALUATION_CATEGORIES,
-        baseline,
-        retest,
-        liveLlm,
-        loadTest,
-        markdownReport,
-      },
+      data: payload,
     });
   },
 
@@ -75,6 +102,7 @@ export const syntheticTestingController = {
     const parsed = generateSchema.parse(req.body || {});
     const bundle = generateSyntheticDataset(parsed);
     syntheticStorage.setDatasetBundle(bundle, true);
+    overviewResponseCache.clear();
     res.status(201).json({
       success: true,
       data: bundle.stats,
@@ -236,6 +264,7 @@ export const syntheticTestingController = {
     const bundle = ensureDataset();
     const report = await executeAgentEvaluation(bundle, parsed);
     syntheticStorage.saveEvaluationReport(report);
+    overviewResponseCache.clear();
     const md = generateBenchmarkMarkdownReport({
       stats: bundle.stats,
       baseline: syntheticStorage.getBaselineReport(),
@@ -254,6 +283,7 @@ export const syntheticTestingController = {
       maxSyntheticPerCategory: parsed.maxSyntheticPerCategory,
     });
     syntheticStorage.saveLiveLlmReport(report);
+    overviewResponseCache.clear();
     const md = generateBenchmarkMarkdownReport({
       stats: bundle.stats,
       baseline: syntheticStorage.getBaselineReport(),
@@ -270,6 +300,7 @@ export const syntheticTestingController = {
     const bundle = ensureDataset();
     const report = await runControlledLoadTest(bundle, parsed);
     syntheticStorage.saveLoadTestReport(report);
+    overviewResponseCache.clear();
     const md = generateBenchmarkMarkdownReport({
       stats: bundle.stats,
       baseline: syntheticStorage.getBaselineReport(),
@@ -278,6 +309,65 @@ export const syntheticTestingController = {
       loadTest: report,
     });
     syntheticStorage.saveMarkdownReport(md);
+    res.status(201).json({ success: true, data: report });
+  },
+
+  async ingestExternalDataset(req: Request, res: Response) {
+    const forceRefresh = req.body?.forceRefresh === true;
+    const maxRepos = Number(req.body?.maxRepos) || 10;
+    const bundle = await ingestExternalGitHubDataset({ forceRefresh, maxRepos });
+    res.status(201).json({
+      success: true,
+      data: {
+        data_source: bundle.data_source,
+        fetchedAt: bundle.fetchedAt,
+        totalRepositories: bundle.totalRepositories,
+        totalIssues: bundle.totalIssues,
+        repositories: bundle.repositories.map((r) => ({
+          fullName: r.repository.fullName,
+          language: r.repository.language,
+          stars: r.repository.stargazersCount,
+          treePathsCount: r.treePaths.length,
+          issuesCount: r.issues.length,
+        })),
+      },
+    });
+  },
+
+  async runMultiUserEval(req: Request, res: Response) {
+    const phase = req.body?.phase === 'baseline' ? 'baseline' : 'retest';
+    const externalBundle =
+      loadSavedExternalDataset() || (await ingestExternalGitHubDataset({ forceRefresh: false }));
+    const report = await runMultiUserEvaluation(externalBundle, phase);
+    fs.mkdirSync(EVAL_DATA_DIR, { recursive: true });
+    fs.writeFileSync(
+      path.join(EVAL_DATA_DIR, `multi-user-${phase}.json`),
+      JSON.stringify(report, null, 2),
+      'utf-8',
+    );
+    res.status(201).json({ success: true, data: report });
+  },
+
+  async run100kScaleBenchmark(req: Request, res: Response) {
+    const totalHttpRequests = Math.min(
+      100_000,
+      Math.max(1000, Number(req.body?.totalHttpRequests) || 100_000),
+    );
+    const totalAgentRequests = Math.min(
+      100_000,
+      Math.max(1000, Number(req.body?.totalAgentRequests) || 100_000),
+    );
+    const bundle = ensureDataset();
+    const report = await run100kWebsiteScaleTest(bundle, {
+      totalHttpRequests,
+      totalAgentRequests,
+    });
+    fs.mkdirSync(EVAL_DATA_DIR, { recursive: true });
+    fs.writeFileSync(
+      path.join(EVAL_DATA_DIR, 'scale-100k-report.json'),
+      JSON.stringify(report, null, 2),
+      'utf-8',
+    );
     res.status(201).json({ success: true, data: report });
   },
 };

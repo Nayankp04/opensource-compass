@@ -76,19 +76,19 @@ export function Sidebar({
   };
 
   const sidebarContent = (
-    <div className="flex flex-col h-full lg:rounded-[28px] bg-white/75 dark:bg-[#17152D]/90 backdrop-blur-2xl text-[#09090B] dark:text-slate-100 border border-white/95 dark:border-purple-500/25 shadow-[0_24px_60px_-20px_rgba(109,40,217,0.18)] select-none">
+    <div className="flex flex-col h-full lg:rounded-[28px] bg-[#18100B]/82 backdrop-blur-2xl text-[#F4EFE8] border border-[#F4EFE8]/14 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] select-none">
       {/* Brand Header */}
       <div className="h-18 px-4 flex items-center justify-between">
         <NavLink to="/" onClick={onCloseMobile} className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#7C3AED] via-[#8B5CF6] to-[#22D3EE] shadow-md shadow-[#6D28D9]/25 flex items-center justify-center shrink-0">
-            <Compass className="w-5 h-5 text-white" />
+          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#F07D24] to-[#FFB347] shadow-md shadow-[#F07D24]/30 flex items-center justify-center shrink-0">
+            <Compass className="w-5 h-5 text-[#120C08]" />
           </div>
           {!collapsed && (
             <div className="leading-tight">
-              <span className="block font-extrabold text-[15px] tracking-tight text-[#09090B] dark:text-white whitespace-nowrap">
+              <span className="block font-display font-bold text-sm tracking-tight text-[#F4EFE8] whitespace-nowrap">
                 OpenSource
               </span>
-              <span className="block font-bold text-xs tracking-tight text-[#09090B] dark:text-slate-200 whitespace-nowrap">
+              <span className="block font-bold text-[11px] tracking-widest uppercase text-[#FFB347] whitespace-nowrap">
                 Compass
               </span>
             </div>
@@ -97,7 +97,7 @@ export function Sidebar({
 
         <button
           onClick={onToggleCollapse}
-          className="hidden lg:flex p-1.5 rounded-xl text-[#09090B] dark:text-slate-300 hover:bg-white/80 dark:hover:bg-white/10 transition"
+          className="hidden lg:flex p-1.5 rounded-xl text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8] transition"
           aria-label="Toggle sidebar"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -105,7 +105,7 @@ export function Sidebar({
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden p-1.5 rounded-xl text-[#09090B] dark:text-slate-300"
+          className="lg:hidden p-1.5 rounded-xl text-[#C7B9AC]"
           aria-label="Close navigation"
         >
           <X className="w-5 h-5" />
@@ -117,7 +117,7 @@ export function Sidebar({
         {NAV_GROUPS.map((group) => (
           <div key={group.heading} className="space-y-1">
             {!collapsed && (
-              <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#09090B]/70 dark:text-slate-400 mb-1.5">
+              <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#D9BC85]/70 mb-1.5">
                 {group.heading}
               </p>
             )}
@@ -132,7 +132,7 @@ export function Sidebar({
                     `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-[13px] transition-all duration-150 ${
                       isActive
                         ? 'sidebar-active-pill font-bold'
-                        : 'font-semibold text-[#09090B] dark:text-slate-200 hover:bg-white/80 dark:hover:bg-white/10'
+                        : 'font-semibold text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8]'
                     }`
                   }
                 >
@@ -140,7 +140,7 @@ export function Sidebar({
                     <>
                       <Icon
                         className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-white' : 'text-[#09090B] dark:text-slate-300'
+                          isActive ? 'text-[#120C08]' : 'text-[#D9BC85]'
                         }`}
                       />
                       {!collapsed && <span className="truncate">{item.label}</span>}
@@ -153,55 +153,55 @@ export function Sidebar({
         ))}
       </nav>
 
-      {/* Bottom Theme Toggle Pill, User Profile & Logout (matching uploaded pic) */}
-      <div className="p-3.5 space-y-2.5 border-t border-white/80 dark:border-white/10">
+      {/* Bottom Theme Toggle Pill, User Profile & Logout */}
+      <div className="p-3.5 space-y-2.5 border-t border-[#F4EFE8]/10">
         {!collapsed && user && (
           <NavLink
             to="/profile"
             onClick={onCloseMobile}
-            className="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/10 hover:bg-white transition"
+            className="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-[#F4EFE8]/5 border border-[#F4EFE8]/12 hover:border-[#FFB347]/40 transition"
           >
             <div className="flex items-center gap-2.5 min-w-0">
               <img
                 src={user.avatar || 'https://avatars.githubusercontent.com/u/583231?v=4'}
                 alt={user.displayName}
-                className="w-8 h-8 rounded-full object-cover border border-[#8B5CF6]/40 shrink-0"
+                className="w-8 h-8 rounded-full object-cover border border-[#FFB347]/50 shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#09090B] dark:text-white truncate">
+                <p className="text-xs font-bold text-[#F4EFE8] truncate">
                   {user.displayName}
                 </p>
-                <p className="text-[11px] font-medium text-[#09090B]/75 dark:text-slate-300 truncate">
+                <p className="text-[11px] font-medium text-[#D9BC85] truncate">
                   @{user.githubUsername}
                 </p>
               </div>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[#09090B] dark:text-slate-300 shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#C7B9AC] shrink-0" />
           </NavLink>
         )}
         {!collapsed && (
-          <div className="flex items-center justify-between px-2 py-1.5 rounded-full bg-white/70 dark:bg-white/10 border border-white/80 dark:border-white/10">
+          <div className="flex items-center justify-between px-2 py-1.5 rounded-full bg-[#120C08]/70 border border-[#F4EFE8]/12">
             <button
               onClick={() => theme !== 'light' && toggleTheme()}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                 theme === 'light'
-                  ? 'bg-white text-[#6D28D9] shadow-xs'
-                  : 'text-slate-400'
+                  ? 'bg-[#D9BC85] text-[#120C08] shadow-xs'
+                  : 'text-[#B8ABA0]'
               }`}
-              aria-label="Light mode"
+              aria-label="Warm tone"
             >
-              <Sun className="w-3.5 h-3.5" /> Light
+              <Sun className="w-3.5 h-3.5" /> Warm
             </button>
             <button
               onClick={() => theme !== 'dark' && toggleTheme()}
               className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
                 theme === 'dark'
-                  ? 'bg-[#6D28D9] text-white shadow-xs'
-                  : 'text-[#64748B]'
+                  ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] shadow-xs'
+                  : 'text-[#B8ABA0]'
               }`}
-              aria-label="Dark mode"
+              aria-label="Obsidian dark mode"
             >
-              <Moon className="w-3.5 h-3.5" /> Dark
+              <Moon className="w-3.5 h-3.5" /> Obsidian
             </button>
           </div>
         )}
@@ -209,7 +209,7 @@ export function Sidebar({
         {user && (
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 transition cursor-pointer"
+            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer"
           >
             <LogOut className="w-4 h-4 shrink-0" />
             {!collapsed && <span>Logout</span>}

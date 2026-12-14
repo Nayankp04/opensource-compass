@@ -10,16 +10,34 @@ import {
   UserRecord,
 } from '../types/models';
 
+class BoundedMap<K, V> extends Map<K, V> {
+  constructor(private readonly maxEntries: number) {
+    super();
+  }
+
+  set(key: K, value: V): this {
+    if (this.has(key)) {
+      this.delete(key);
+    } else if (this.size >= this.maxEntries) {
+      const oldestKey = this.keys().next().value;
+      if (oldestKey !== undefined) {
+        this.delete(oldestKey);
+      }
+    }
+    return super.set(key, value);
+  }
+}
+
 export const localMemoryStore = {
-  users: new Map<string, UserRecord>(),
-  profiles: new Map<string, DeveloperProfile>(),
-  savedRepositories: new Map<string, SavedRepositoryRecord>(),
-  savedIssues: new Map<string, SavedIssueRecord>(),
-  contributions: new Map<string, ContributionRecord>(),
-  learningPaths: new Map<string, LearningPathItem>(),
-  notifications: new Map<string, NotificationItem>(),
-  agentConversations: new Map<string, AgentConversationRecord>(),
-  analysisJobs: new Map<string, DeveloperAnalysisJobStatus>(),
+  users: new BoundedMap<string, UserRecord>(50_000),
+  profiles: new BoundedMap<string, DeveloperProfile>(50_000),
+  savedRepositories: new BoundedMap<string, SavedRepositoryRecord>(50_000),
+  savedIssues: new BoundedMap<string, SavedIssueRecord>(50_000),
+  contributions: new BoundedMap<string, ContributionRecord>(50_000),
+  learningPaths: new BoundedMap<string, LearningPathItem>(50_000),
+  notifications: new BoundedMap<string, NotificationItem>(50_000),
+  agentConversations: new BoundedMap<string, AgentConversationRecord>(25_000),
+  analysisJobs: new BoundedMap<string, DeveloperAnalysisJobStatus>(50_000),
 };
 
 export function ensureDemoSeedForUser(uid: string) {

@@ -18,10 +18,14 @@ import profileRoutes from './routes/profileRoutes';
 import ragRoutes from './routes/ragRoutes';
 import recommendationRoutes from './routes/recommendationRoutes';
 import { aiOrchestrator } from './services/ai/AIOrchestrator';
+import { getGitHubScaleStats } from './services/github/githubApiService';
 import { developerIntelligenceService } from './services/intelligence/developerIntelligenceService';
+import { vectorStoreProvider } from './services/rag/vectorStoreProvider';
 
 export function createApp() {
   const app = express();
+  app.set('trust proxy', 1);
+  app.set('etag', 'strong');
 
   registerPostAuthAnalysisHook((uid, githubUsername) => {
     developerIntelligenceService.triggerAsyncAnalysis(uid, githubUsername);
@@ -57,6 +61,12 @@ export function createApp() {
           embeddingMode: aiStatus.embeddingMode,
         },
         groqUsage: aiOrchestrator.getProviderStatus().usage,
+        scaleTelemetry: {
+          heapUsedMb: Math.round((process.memoryUsage().heapUsed / (1024 * 1024)) * 100) / 100,
+          rssMb: Math.round((process.memoryUsage().rss / (1024 * 1024)) * 100) / 100,
+          githubScale: getGitHubScaleStats(),
+          vectorStore: vectorStoreProvider.getStats?.() || null,
+        },
       },
     });
   });

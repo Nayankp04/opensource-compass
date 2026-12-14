@@ -41,29 +41,29 @@ export function AuthCallbackPage() {
   }, [completeOAuthToken, navigate, searchParams]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-dot-grid bg-[#F5F3FF] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#120C08] text-[#F4EFE8] px-4">
       <div className="glass-card rounded-3xl max-w-md w-full p-8 text-center space-y-4">
         {error ? (
           <>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400">
               <AlertCircle className="h-6 w-6" />
             </div>
-            <h1 className="text-xl font-bold text-[#17152D]">GitHub Sign-In Failed</h1>
-            <p className="text-sm text-[#64748B]">{error}</p>
+            <h1 className="font-display text-xl font-bold text-[#F4EFE8]">GitHub Sign-In Failed</h1>
+            <p className="text-sm text-[#C7B9AC]">{error}</p>
             <Link
               to="/login"
-              className="inline-flex items-center justify-center rounded-xl bg-[#8B5CF6] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#6D28D9] transition-colors"
+              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] px-5 py-2.5 text-sm font-bold text-[#120C08] transition-colors"
             >
               Return to Sign In
             </Link>
           </>
         ) : (
           <>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#8B5CF6]/15 text-[#6D28D9] animate-pulse">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFB347]/15 text-[#FFB347] animate-pulse">
               <Compass className="h-6 w-6 animate-spin" />
             </div>
-            <h1 className="text-xl font-bold text-[#17152D]">Completing GitHub Sign-In...</h1>
-            <p className="text-sm text-[#64748B]">
+            <h1 className="font-display text-xl font-bold text-[#F4EFE8]">Completing GitHub Sign-In...</h1>
+            <p className="text-sm text-[#C7B9AC]">
               Verifying your GitHub identity and initializing developer intelligence.
             </p>
           </>

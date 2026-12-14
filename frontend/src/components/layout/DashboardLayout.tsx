@@ -18,7 +18,6 @@ import {
 import toast from 'react-hot-toast';
 import { useAuth } from '../../hooks/useAuth';
 import { useTheme } from '../../context/ThemeContext';
-import { GradientOrb } from '../animations/GradientOrb';
 import { Button } from '../common/Button';
 import { Sidebar } from './Sidebar';
 
@@ -51,18 +50,12 @@ export function DashboardLayout({
   };
 
   return (
-    <div
-      className={`min-h-screen flex relative overflow-x-hidden ${
-        darkWorkspace
-          ? 'bg-[#11132B] text-slate-100'
-          : 'text-[#09090B] dark:text-slate-100'
-      }`}
-    >
-      {/* Subtle glowing spheres behind translucent shell */}
+    <div className="min-h-screen flex relative overflow-x-hidden bg-[#120C08] text-[#F4EFE8]">
+      {/* Warm Atmospheric Glows matching landing page */}
       {!darkWorkspace && (
         <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <GradientOrb className="w-[480px] h-[480px] -top-28 right-[8%] absolute opacity-45" variant="purple" />
-          <GradientOrb className="w-[420px] h-[420px] bottom-[-90px] left-[20%] absolute opacity-40" variant="cyan" />
+          <div className="absolute -top-40 right-[12%] w-[560px] h-[440px] rounded-full bg-[#D9BC85]/20 blur-[130px]" />
+          <div className="absolute -bottom-36 left-[10%] w-[520px] h-[440px] rounded-full bg-[#F07D24]/22 blur-[140px]" />
         </div>
       )}
 
@@ -77,47 +70,41 @@ export function DashboardLayout({
 
       <div className="flex-1 flex flex-col min-w-0 relative z-10">
         {/* Persistent Translucent Glass Header */}
-        <header
-          className={`sticky top-0 z-30 h-16 px-4 sm:px-6 flex items-center justify-between gap-4 ${
-            darkWorkspace
-              ? 'bg-[#11132B]/85 backdrop-blur-xl border-b border-purple-500/25'
-              : 'glass-nav'
-          }`}
-        >
+        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 flex items-center justify-between gap-4 glass-nav">
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl hover:bg-white/70 dark:hover:bg-white/10"
+              className="lg:hidden p-2 rounded-xl hover:bg-[#F4EFE8]/10 text-[#F4EFE8]"
               aria-label="Open sidebar"
             >
               <Menu className="w-5 h-5" />
             </button>
             <Link to="/dashboard" className="lg:hidden flex items-center gap-1.5">
-              <Compass className="w-5 h-5 text-[#6D28D9]" />
+              <Compass className="w-5 h-5 text-[#FFB347]" />
             </Link>
             <div className="truncate">
-              <p className="text-sm sm:text-base font-extrabold truncate">
+              <p className="text-sm sm:text-base font-display font-bold truncate text-[#F4EFE8]">
                 {title || `Hello, ${user?.displayName?.split(' ')[0] || 'Developer'}!`}
               </p>
               {subtitle && (
-                <p className="text-[11px] text-[#64748B] dark:text-slate-400 truncate hidden sm:block">
+                <p className="text-[11px] text-[#C7B9AC] truncate hidden sm:block">
                   {subtitle}
                 </p>
               )}
             </div>
           </div>
 
-          {/* Rounded-full Translucent Search Pill (matching uploaded image) */}
+          {/* Rounded-full Translucent Search Pill */}
           <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center flex-1 max-w-md">
             <div className="relative w-full">
-              <Search className="w-4 h-4 text-[#09090B] dark:text-slate-300 absolute left-4 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#D9BC85] absolute left-4 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search repositories, issues, or ask AI..."
-                className="w-full pl-10 pr-12 py-2.5 text-xs sm:text-sm text-[#09090B] dark:text-white rounded-full bg-white/85 dark:bg-[#17152D]/85 border border-white dark:border-purple-500/30 shadow-[0_6px_22px_-6px_rgba(109,40,217,0.14)] outline-none focus:border-[#8B5CF6] transition"
+                className="w-full pl-10 pr-12 py-2.5 text-xs sm:text-sm text-[#F4EFE8] rounded-full bg-[#1C140E]/85 border border-[#F4EFE8]/15 shadow-[0_6px_22px_-6px_rgba(0,0,0,0.5)] outline-none focus:border-[#FFB347] transition"
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#09090B]/70 dark:text-slate-400">
+              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#C7B9AC]">
                 ⌘ K
               </span>
             </div>

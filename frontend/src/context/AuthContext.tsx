@@ -66,6 +66,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       redirectPath?: string;
       loginHint?: string;
     }) => {
+      // Clear any previous local session before starting a fresh OAuth sign-in
+      window.localStorage.removeItem(SESSION_TOKEN_KEY);
+      setUser(null);
+      setGrantedScopes([]);
       authService.startGitHubLogin(options);
     },
     [],

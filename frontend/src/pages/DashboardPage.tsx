@@ -56,7 +56,10 @@ export function DashboardPage() {
 
   useEffect(() => {
     const username = profile?.githubUsername || user?.githubUsername;
-    if (!username) return;
+    if (!username) {
+      setGhUser(null);
+      return;
+    }
     githubService
       .getProfile(username)
       .then(setGhUser)

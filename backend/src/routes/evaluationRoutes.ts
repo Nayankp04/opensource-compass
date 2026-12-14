@@ -46,5 +46,8 @@ router.get('/synthetic/scenarios', syntheticTestingController.listScenarios);
 router.post('/synthetic/run', optionalAuth, asyncHandler(syntheticTestingController.runAgentEvaluation));
 router.post('/synthetic/run-live', optionalAuth, asyncHandler(syntheticTestingController.runLiveEvaluation));
 router.post('/synthetic/load-test', optionalAuth, asyncHandler(syntheticTestingController.runLoadTest));
+router.post('/external-dataset/ingest', optionalAuth, asyncHandler(syntheticTestingController.ingestExternalDataset));
+router.post('/synthetic/multi-user-eval', optionalAuth, asyncHandler(syntheticTestingController.runMultiUserEval));
+router.post('/synthetic/scale-100k', optionalAuth, asyncHandler(syntheticTestingController.run100kScaleBenchmark));
 
 export default router;

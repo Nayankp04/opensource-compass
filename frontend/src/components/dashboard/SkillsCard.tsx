@@ -21,15 +21,15 @@ export function SkillsCard({
           <img
             src={user?.avatar || 'https://avatars.githubusercontent.com/u/583231?v=4'}
             alt={user?.displayName || 'Avatar'}
-            className="w-12 h-12 rounded-2xl object-cover border-2 border-[#8B5CF6]/50 shadow-md"
+            className="w-12 h-12 rounded-2xl object-cover border-2 border-[#FFB347]/50 shadow-md"
           />
           <div>
-            <h3 className="font-bold text-base text-[#17152D] dark:text-white">
+            <h3 className="font-bold text-base text-[#F4EFE8]">
               {user?.displayName || 'Developer'}
             </h3>
-            <p className="text-xs text-[#64748B] dark:text-slate-400">
+            <p className="text-xs text-[#C7B9AC]">
               {ghUser ? `@${ghUser}` : 'GitHub not linked yet'} ·{' '}
-              <span className="capitalize font-semibold text-[#6D28D9] dark:text-[#22D3EE]">
+              <span className="capitalize font-semibold text-[#FFB347]">
                 {profile?.experienceLevel || 'intermediate'}
               </span>
             </p>

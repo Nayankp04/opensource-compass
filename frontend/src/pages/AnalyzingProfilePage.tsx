@@ -9,7 +9,6 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { FloatingCard } from '../components/animations/FloatingCard';
-import { GradientOrb } from '../components/animations/GradientOrb';
 import { useUserContext } from '../context/UserContext';
 import { profileService } from '../services/profileService';
 import { AnalysisStage, DeveloperAnalysisJobStatus } from '../types/user';
@@ -80,28 +79,28 @@ export function AnalyzingProfilePage() {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center bg-dot-grid bg-[#F5F3FF] px-4 py-12 overflow-hidden">
-      <GradientOrb variant="purple" className="-top-24 -right-24 h-80 w-80" />
-      <GradientOrb variant="cyan" className="-bottom-24 -left-24 h-80 w-80" />
+    <div className="relative min-h-screen flex items-center justify-center bg-[#120C08] text-[#F4EFE8] px-4 py-12 overflow-hidden">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+        <div className="absolute -top-32 right-[20%] w-[520px] h-[420px] rounded-full bg-[#D9BC85]/22 blur-[130px]" />
+        <div className="absolute -bottom-32 -left-20 w-[480px] h-[420px] rounded-full bg-[#F07D24]/26 blur-[130px]" />
+      </div>
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
-        className="w-full max-w-lg"
+        className="relative z-10 w-full max-w-lg"
       >
         <FloatingCard className="glass-card rounded-3xl p-8 space-y-6">
           <div className="flex items-center gap-3.5">
-            <img
-              src="/images/compass-3d.jpg"
-              alt="OpenSource Compass 3D emblem"
-              className="h-12 w-12 rounded-2xl object-cover shadow-lg border border-white/80 animate-pulse"
-            />
+            <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#F07D24] to-[#FFB347] flex items-center justify-center shadow-[0_0_24px_rgba(240,125,36,0.4)] animate-pulse">
+              <Loader2 className="h-6 w-6 text-[#120C08] animate-spin" />
+            </div>
             <div>
-              <h1 className="text-xl font-bold text-[#17152D]">
+              <h1 className="font-display text-lg font-bold text-[#F4EFE8]">
                 Analyzing Your GitHub Intelligence
               </h1>
-              <p className="text-xs text-[#64748B]">
+              <p className="text-xs text-[#D9BC85]">
                 {job?.stageMessage || 'Building your personalized developer profile with GroqCloud...'}
               </p>
             </div>
@@ -117,19 +116,19 @@ export function AnalyzingProfilePage() {
                   key={item.key}
                   className={`flex items-center justify-between rounded-2xl border px-4 py-3 text-sm transition-all ${
                     completed
-                      ? 'border-emerald-200 bg-emerald-50/75 text-emerald-900'
+                      ? 'border-emerald-400/35 bg-emerald-500/12 text-emerald-200'
                       : isCurrent
-                        ? 'border-[#8B5CF6]/40 bg-white/90 text-[#17152D] shadow-sm'
-                        : 'border-white/60 bg-white/45 text-[#64748B]'
+                        ? 'border-[#FFB347]/45 bg-[#FFB347]/12 text-[#F4EFE8] shadow-sm'
+                        : 'border-[#F4EFE8]/10 bg-[#120C08]/55 text-[#B8ABA0]'
                   }`}
                 >
                   <span className="font-medium">{item.label}</span>
                   {completed ? (
-                    <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                    <CheckCircle2 className="h-4 w-4 text-emerald-400" />
                   ) : isCurrent ? (
-                    <Loader2 className="h-4 w-4 text-[#8B5CF6] animate-spin" />
+                    <Loader2 className="h-4 w-4 text-[#FFB347] animate-spin" />
                   ) : (
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-300" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#F4EFE8]/25" />
                   )}
                 </div>
               );
@@ -137,16 +136,16 @@ export function AnalyzingProfilePage() {
           </div>
 
           {error && (
-            <div className="rounded-2xl border border-rose-200 bg-rose-50/90 p-4 text-xs text-rose-700 space-y-3">
+            <div className="rounded-2xl border border-rose-500/35 bg-rose-500/15 p-4 text-xs text-rose-200 space-y-3">
               <div className="flex items-start gap-2">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" />
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
                 <span>{error}</span>
               </div>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleRetry}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#8B5CF6] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#6D28D9]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] px-4 py-2 text-xs font-bold text-[#120C08]"
                 >
                   <RefreshCw className="h-3.5 w-3.5" />
                   Retry Analysis
@@ -154,7 +153,7 @@ export function AnalyzingProfilePage() {
                 <button
                   type="button"
                   onClick={() => navigate('/dashboard')}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-[#17152D]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#F4EFE8]/20 bg-[#F4EFE8]/10 px-4 py-2 text-xs font-semibold text-[#F4EFE8]"
                 >
                   Continue to Dashboard
                   <ArrowRight className="h-3.5 w-3.5" />

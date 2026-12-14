@@ -60,9 +60,13 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   }, [user]);
 
   useEffect(() => {
+    setProfile(null);
+    setContributions([]);
+    setSavedRepositories([]);
+    setSavedIssues([]);
     refreshProfile();
     refreshContributions();
-  }, [refreshProfile, refreshContributions]);
+  }, [user?.uid, refreshProfile, refreshContributions]);
 
   return (
     <UserContext.Provider

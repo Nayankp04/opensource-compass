@@ -33,11 +33,11 @@ export function ReadinessPanel({
   ];
 
   return (
-    <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#11132B] border border-purple-200/70 dark:border-purple-500/25 space-y-3">
+    <div className="p-4 rounded-2xl reading-surface space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Icon className="w-4 h-4 text-[#6D5DFB] dark:text-[#22D3EE]" />
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#17152D] dark:text-white">
+          <Icon className="w-4 h-4 text-[#FFB347]" />
+          <h4 className="text-xs font-bold uppercase tracking-wider text-[#F4EFE8]">
             Developer Readiness Assessment
           </h4>
         </div>
@@ -51,7 +51,7 @@ export function ReadinessPanel({
       </div>
 
       {readiness.missingEvidenceNote && (
-        <p className="text-[11px] text-amber-700 dark:text-amber-300 bg-amber-500/10 px-2.5 py-1.5 rounded-lg">
+        <p className="text-[11px] text-amber-200 bg-[#F07D24]/15 border border-[#FFB347]/25 px-2.5 py-1.5 rounded-lg">
           {readiness.missingEvidenceNote}
         </p>
       )}
@@ -59,13 +59,13 @@ export function ReadinessPanel({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {dimensions.map((d) => (
           <div key={d.label} className="space-y-1">
-            <div className="flex justify-between text-[11px] font-medium text-[#64748B] dark:text-slate-300">
+            <div className="flex justify-between text-[11px] font-medium text-[#C7B9AC]">
               <span>{d.label}</span>
-              <span className="font-bold">{d.value}%</span>
+              <span className="font-bold text-[#F4EFE8]">{d.value}%</span>
             </div>
-            <div className="h-1.5 rounded-full bg-purple-200/60 dark:bg-white/10 overflow-hidden">
+            <div className="h-1.5 rounded-full bg-[#F4EFE8]/10 overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]"
+                className="h-full rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347]"
                 style={{ width: `${d.value}%` }}
               />
             </div>

@@ -2,27 +2,31 @@ import axios, { AxiosError } from 'axios';
 import { env } from '../../config/env';
 import { ApiError } from '../../utils/ApiError';
 import { logger } from '../../utils/logger';
+import {
+  BoundedConcurrencyQueue,
+  ScalableTtlCache,
+  SingleFlightCoalescer,
+} from '../../utils/scalableCache';
 
-interface CacheEntry<T> {
-  value: T;
-  expiresAt: number;
+const CACHE_TTL_MS = 5 * 60 * 1000;
+const githubResponseCache = new ScalableTtlCache<unknown>('github-api', 12000, CACHE_TTL_MS);
+const githubCoalescer = new SingleFlightCoalescer();
+const githubUpstreamQueue = new BoundedConcurrencyQueue(25, 2500);
+
+export function getGitHubScaleStats() {
+  return {
+    cache: githubResponseCache.getStats(),
+    coalescer: githubCoalescer.getStats(),
+    upstreamQueue: githubUpstreamQueue.getStats(),
+  };
 }
 
-const cache = new Map<string, CacheEntry<unknown>>();
-const CACHE_TTL_MS = 5 * 60 * 1000;
-
 function getCached<T>(key: string): T | null {
-  const entry = cache.get(key);
-  if (!entry) return null;
-  if (Date.now() > entry.expiresAt) {
-    cache.delete(key);
-    return null;
-  }
-  return entry.value as T;
+  return githubResponseCache.get(key) as T | null;
 }
 
 function setCached<T>(key: string, value: T, ttlMs = CACHE_TTL_MS) {
-  cache.set(key, { value, expiresAt: Date.now() + ttlMs });
+  githubResponseCache.set(key, value, ttlMs);
 }
 
 export function sanitizeRepoSegment(segment: string): string {
@@ -101,19 +105,23 @@ export async function githubGet<T>(
     if (cached) return cached;
   }
 
-  try {
-    const response = await axios.get<T>(`${GITHUB_API_BASE_URL}${path}`, {
-      params,
-      headers: buildGitHubHeaders(userToken),
-      timeout: 10000,
-    });
-    if (env.NODE_ENV !== 'test') {
-      setCached(key, response.data);
+  return githubCoalescer.run(key, async () => {
+    try {
+      const response = await githubUpstreamQueue.run(() =>
+        axios.get<T>(`${GITHUB_API_BASE_URL}${path}`, {
+          params,
+          headers: buildGitHubHeaders(userToken),
+          timeout: 10000,
+        }),
+      );
+      if (env.NODE_ENV !== 'test') {
+        setCached(key, response.data);
+      }
+      return response.data;
+    } catch (err) {
+      handleGitHubError(err, path);
     }
-    return response.data;
-  } catch (err) {
-    handleGitHubError(err, path);
-  }
+  });
 }
 
 export async function githubGraphql<T>(

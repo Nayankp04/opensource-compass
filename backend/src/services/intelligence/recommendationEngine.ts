@@ -149,19 +149,20 @@ export const recommendationEngine = {
     // 5. Experience & Language compatibility (0..100)
     const devExp = profile?.experienceLevel || 'intermediate';
     const expGap = difficultyRank(analysis.estimatedDifficulty) - difficultyRank(devExp);
-    const primaryLangLower = (
-      profile?.primaryLanguages?.[0] ||
-      profile?.programmingLanguages?.[0] ||
-      ''
+    const normalizedPrimary = normalizeSkillName(
+      profile?.primaryLanguages?.[0] || profile?.programmingLanguages?.[0] || '',
     ).toLowerCase();
+    const primaryLangLower = normalizedPrimary;
     const devLangsLower = new Set(
       [
         ...(profile?.primaryLanguages || []),
         ...(profile?.secondaryLanguages || []),
         ...(profile?.programmingLanguages || []),
-      ].map((l) => l.toLowerCase()),
+      ]
+        .map(normalizeSkillName)
+        .map((l) => l.toLowerCase()),
     );
-    const issueRepoLang = (issue.repositoryLanguage || '').toLowerCase();
+    const issueRepoLang = normalizeSkillName(issue.repositoryLanguage || '').toLowerCase();
     const isPrimaryLang = Boolean(issueRepoLang && primaryLangLower && issueRepoLang === primaryLangLower);
     const langAligned =
       !issueRepoLang || devLangsLower.size === 0 || devLangsLower.has(issueRepoLang);
@@ -372,7 +373,9 @@ export const recommendationEngine = {
         ...(profile?.primaryLanguages || []),
         ...(profile?.secondaryLanguages || []),
         ...(profile?.programmingLanguages || []),
-      ].map((l) => l.toLowerCase()),
+      ]
+        .map(normalizeSkillName)
+        .map((l) => l.toLowerCase()),
     );
     const devInterests = (profile?.interests || []).concat(profile?.preferredCategories || []);
     const goalTokens = tokenizeGoals(profile?.learningGoals || []);
@@ -380,19 +383,17 @@ export const recommendationEngine = {
     const corpus = `${repo.name} ${repo.description || ''} ${repo.language || ''} ${repo.topics.join(' ')}`;
     const extracted = extractSkillsFromText(corpus);
     const repoSkills = Array.from(
-      new Set([...(repo.language ? [repo.language] : []), ...extracted.allSkills]),
+      new Set([...(repo.language ? [normalizeSkillName(repo.language)] : []), ...extracted.allSkills]),
     );
 
     const matchingSkills = repoSkills.filter((s) => devSkillLower.has(s.toLowerCase()));
     const missingSkills = repoSkills.filter((s) => !devSkillLower.has(s.toLowerCase()));
     const skillRatio = repoSkills.length > 0 ? matchingSkills.length / repoSkills.length : 0.4;
 
-    const primaryLangLower = (
-      profile?.primaryLanguages?.[0] ||
-      profile?.programmingLanguages?.[0] ||
-      ''
+    const primaryLangLower = normalizeSkillName(
+      profile?.primaryLanguages?.[0] || profile?.programmingLanguages?.[0] || '',
     ).toLowerCase();
-    const repoLangLower = (repo.language || '').toLowerCase();
+    const repoLangLower = normalizeSkillName(repo.language || '').toLowerCase();
     const primaryLangMatch = repoLangLower
       ? repoLangLower === primaryLangLower
         ? 1

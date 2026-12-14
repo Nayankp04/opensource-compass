@@ -19,18 +19,19 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed active:scale-[0.98] hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]';
+    'inline-flex items-center justify-center gap-2 font-bold rounded-full transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed active:scale-[0.98] hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB347]';
 
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
     primary:
-      'bg-gradient-to-r from-[#8B5CF6] via-[#6D5DFB] to-[#6D28D9] text-white shadow-lg shadow-[#6D28D9]/25 hover:shadow-[#8B5CF6]/40 hover:brightness-105',
-    cyan: 'bg-gradient-to-r from-[#22D3EE] to-[#3B82F6] text-[#09090B] shadow-lg shadow-[#22D3EE]/30 hover:brightness-105',
+      'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] shadow-[0_10px_28px_-6px_rgba(240,125,36,0.45)] hover:brightness-110',
+    cyan:
+      'bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] text-[#120C08] shadow-lg shadow-sky-500/25 hover:brightness-105',
     secondary:
-      'bg-white/55 dark:bg-transparent backdrop-blur-md text-[#09090B] dark:text-slate-100 border border-[#6D28D9]/25 dark:border-white/25 hover:bg-white/85 dark:hover:bg-white/10 hover:border-[#8B5CF6]',
+      'bg-[#F4EFE8]/10 backdrop-blur-md text-[#F4EFE8] border border-[#F4EFE8]/20 hover:bg-[#F4EFE8]/18 hover:border-[#FFB347]/50',
     ghost:
-      'bg-transparent text-[#09090B] dark:text-slate-300 hover:bg-purple-200/50 dark:hover:bg-white/10 hover:text-[#09090B] dark:hover:text-white',
+      'bg-transparent text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8]',
     danger:
-      'bg-rose-500/12 text-rose-700 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white',
+      'bg-rose-500/15 text-rose-300 border border-rose-500/35 hover:bg-rose-500 hover:text-white',
   };
 
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {

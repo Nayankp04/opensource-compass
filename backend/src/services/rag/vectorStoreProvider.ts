@@ -12,6 +12,7 @@ export interface VectorStoreProvider {
   getStatus(repositoryId: string): RepositoryIndexStatus | null;
   listStatuses(): RepositoryIndexStatus[];
   deleteRepositoryIndex(repositoryId: string): boolean;
+  getStats?(): { indexedRepos: number; trackedTrees: number; maxRepos: number };
 }
 
 function cosineSimilarity(a: number[], b: number[]): number {
@@ -28,25 +29,58 @@ function cosineSimilarity(a: number[], b: number[]): number {
   return denom === 0 ? 0 : dot / denom;
 }
 
+const MAX_INDEXED_REPOS = 1500;
+
 class InMemoryVectorStore implements VectorStoreProvider {
   private readonly chunkStore = new Map<string, CodeChunk[]>();
   private readonly statusStore = new Map<string, RepositoryIndexStatus>();
   private readonly treePathStore = new Map<string, string[]>();
 
+  private enforceRepoCap(incomingRepoId: string): void {
+    if (this.chunkStore.has(incomingRepoId)) return;
+    while (this.chunkStore.size >= MAX_INDEXED_REPOS) {
+      const oldestKey = this.chunkStore.keys().next().value;
+      if (!oldestKey) break;
+      this.chunkStore.delete(oldestKey);
+      this.statusStore.delete(oldestKey);
+      this.treePathStore.delete(oldestKey);
+    }
+  }
+
   upsertChunks(repositoryId: string, chunks: CodeChunk[]): void {
+    this.enforceRepoCap(repositoryId);
+    if (this.chunkStore.has(repositoryId)) {
+      this.chunkStore.delete(repositoryId);
+    }
     this.chunkStore.set(repositoryId, chunks);
   }
 
   getChunks(repositoryId: string): CodeChunk[] {
-    return this.chunkStore.get(repositoryId) || [];
+    const chunks = this.chunkStore.get(repositoryId);
+    if (!chunks) return [];
+    this.chunkStore.delete(repositoryId);
+    this.chunkStore.set(repositoryId, chunks);
+    return chunks;
   }
 
   setKnownTreePaths(repositoryId: string, paths: string[]): void {
+    if (this.treePathStore.size >= MAX_INDEXED_REPOS && !this.treePathStore.has(repositoryId)) {
+      const oldestKey = this.treePathStore.keys().next().value;
+      if (oldestKey) this.treePathStore.delete(oldestKey);
+    }
     this.treePathStore.set(repositoryId, Array.from(new Set(paths)));
   }
 
   getKnownTreePaths(repositoryId: string): string[] {
     return this.treePathStore.get(repositoryId) || [];
+  }
+
+  getStats() {
+    return {
+      indexedRepos: this.chunkStore.size,
+      trackedTrees: this.treePathStore.size,
+      maxRepos: MAX_INDEXED_REPOS,
+    };
   }
 
   searchByVector(repositoryId: string, queryVector: number[], topK: number): CodeChunk[] {
