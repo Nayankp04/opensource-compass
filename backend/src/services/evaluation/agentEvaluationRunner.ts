@@ -3,7 +3,6 @@ import { getAIStatusConfig } from '../../config/aiConfig';
 import {
   CodeChunk,
   DeveloperProfile,
-  DifficultyLevel,
   GitHubIssueSummary,
   GitHubRepositorySummary,
 } from '../../types/models';
@@ -12,7 +11,6 @@ import {
   AgentEvaluationRunReport,
   CategoryEvaluationSummary,
   EvaluationMetricsSummary,
-  EvaluationScenarioCategory,
   LiveLlmAndGitHubReport,
   LiveLlmScenarioResult,
   ScenarioExecutionResult,
@@ -27,7 +25,6 @@ import { groqIntelligenceService, sanitizeUntrustedGitHubData } from '../ai/groq
 import { githubApiService } from '../github/githubApiService';
 import { mapGitHubIssue } from '../github/issueService';
 import { analyzeIssueRequirements } from '../intelligence/issueAnalyzer';
-import { assessDeveloperReadiness } from '../intelligence/readinessAssessor';
 import { recommendationEngine } from '../intelligence/recommendationEngine';
 import { chunkSourceCode } from '../rag/codeChunker';
 import { contextRetriever } from '../rag/contextRetriever';

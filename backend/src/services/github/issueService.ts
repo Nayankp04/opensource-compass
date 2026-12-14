@@ -1,7 +1,6 @@
 import { GitHubIssueSummary, GitHubPullRequestSummary } from '../../types/models';
 import { githubApiService } from './githubApiService';
 import { filterEnglishIssues } from '../../utils/englishFilter';
-import { logger } from '../../utils/logger';
 
 function extractRepoFullNameFromIssue(raw: Record<string, any>): string {
   if (raw.repository_url) {

@@ -1,7 +1,6 @@
 import { ExternalLink, Github } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { DeveloperProfile, UserRecord } from '../../types/user';
-import { Button } from '../common/Button';
 
 export function SkillsCard({
   user,

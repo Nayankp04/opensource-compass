@@ -8,7 +8,6 @@ import {
   SyntheticRepositoryRecord,
 } from '../../types/syntheticEvaluation';
 import {
-  DEFAULT_MATCH_WEIGHTS,
   FALLBACK_DEFAULT_WEIGHTS,
   normalizeWeights,
   recommendationEngine,
@@ -16,7 +15,7 @@ import {
 import { ExternalDatasetBundle } from './externalDatasetService';
 import { MultiUserEvaluationReport } from './multiUserTrainingService';
 import { ndcgAtK, precisionAtK, recallAtK } from './metrics';
-import { toDeveloperProfile, toGitHubIssue, toGitHubRepository } from './agentEvaluationRunner';
+import { toDeveloperProfile, toGitHubIssue } from './agentEvaluationRunner';
 
 export interface FeatureSample {
   scenarioId: string;

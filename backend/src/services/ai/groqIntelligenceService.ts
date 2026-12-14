@@ -253,6 +253,7 @@ export class GroqIntelligenceService implements AIProvider {
   readonly name = 'groq';
   readonly isDemo = false;
   private rateLimitedUntilMs = 0;
+  private lastApiKeySeen = '';
   private readonly upstreamQueue = new BoundedConcurrencyQueue(12, 400);
 
   getQueueStats() {
@@ -307,6 +308,12 @@ export class GroqIntelligenceService implements AIProvider {
       throw ApiError.serviceUnavailable(
         'GROQ_API_KEY is not configured. OpenSource Compass requires GroqCloud as its sole LLM reasoning engine.',
       );
+    }
+
+    // Clear stale rate-limit cooldown immediately when the API key is rotated
+    if (apiKey !== this.lastApiKeySeen) {
+      this.lastApiKeySeen = apiKey;
+      this.rateLimitedUntilMs = 0;
     }
 
     const cooldownRemainingMs = this.rateLimitedUntilMs - Date.now();

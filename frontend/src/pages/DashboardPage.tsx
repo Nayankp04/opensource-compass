@@ -117,7 +117,6 @@ export function DashboardPage() {
     return stack.length > 0 ? stack.join(' · ') : 'your analyzed GitHub stack';
   }, [profile]);
 
-  const inProgressCount = contributions.filter((c) => c.status === 'In Progress').length;
   const submittedOrMergedCount = contributions.filter(
     (c) => c.status === 'PR Submitted' || c.status === 'Merged'
   ).length;

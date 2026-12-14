@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import fs from 'fs';
 import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
@@ -6,6 +7,14 @@ import { z } from 'zod';
 const backendEnvPath = path.resolve(__dirname, '../../.env');
 dotenv.config({ path: backendEnvPath, override: !process.env.VITEST });
 dotenv.config();
+let lastEnvMtimeMs = 0;
+try {
+  if (fs.existsSync(backendEnvPath)) {
+    lastEnvMtimeMs = fs.statSync(backendEnvPath).mtimeMs;
+  }
+} catch {
+  // ignore stat error
+}
 
 const DEFAULT_GROQ_BASE_URL = 'https://api.groq.com/openai/v1';
 const DEFAULT_GROQ_MODEL = 'openai/gpt-oss-20b';
@@ -70,23 +79,34 @@ export const isGitHubTokenConfigured = Boolean(env.GITHUB_TOKEN);
 export const isGroqConfigured = Boolean(env.GROQ_API_KEY);
 
 /**
- * Re-reads backend/.env in development when GROQ_API_KEY is added after server startup.
+ * Re-reads backend/.env in non-test environments when .env is created or modified
+ * after server startup (so rotating GROQ_API_KEY takes effect immediately).
  */
 export function ensureGroqKeyLoaded(): string {
-  if (env.GROQ_API_KEY?.trim()) {
-    return env.GROQ_API_KEY.trim();
-  }
-  if (env.NODE_ENV === 'development' && !process.env.VITEST) {
-    dotenv.config({ path: backendEnvPath, override: true });
-    const refreshed = (process.env.GROQ_API_KEY || '').trim();
-    if (refreshed) {
-      env.GROQ_API_KEY = refreshed;
-      if (process.env.GROQ_MODEL?.trim()) {
-        env.GROQ_MODEL = process.env.GROQ_MODEL.trim();
+  if (!process.env.VITEST && env.NODE_ENV !== 'test') {
+    try {
+      if (fs.existsSync(backendEnvPath)) {
+        const mtime = fs.statSync(backendEnvPath).mtimeMs;
+        if (mtime !== lastEnvMtimeMs || !env.GROQ_API_KEY?.trim()) {
+          lastEnvMtimeMs = mtime;
+          dotenv.config({ path: backendEnvPath, override: true });
+          const refreshed = (process.env.GROQ_API_KEY || '').trim();
+          if (refreshed) {
+            env.GROQ_API_KEY = refreshed;
+          }
+          if (process.env.GROQ_MODEL?.trim()) {
+            env.GROQ_MODEL = process.env.GROQ_MODEL.trim();
+          }
+          if (process.env.GROQ_API_BASE_URL?.trim()) {
+            env.GROQ_API_BASE_URL = process.env.GROQ_API_BASE_URL.trim();
+          }
+          if (typeof process.env.GITHUB_TOKEN === 'string') {
+            env.GITHUB_TOKEN = process.env.GITHUB_TOKEN.trim();
+          }
+        }
       }
-      if (process.env.GROQ_API_BASE_URL?.trim()) {
-        env.GROQ_API_BASE_URL = process.env.GROQ_API_BASE_URL.trim();
-      }
+    } catch {
+      // Keep current env in memory if stat/reload fails transiently
     }
   }
   return env.GROQ_API_KEY?.trim() || '';

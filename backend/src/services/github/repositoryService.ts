@@ -1,7 +1,6 @@
 import { GitHubRepositorySummary, GitHubUserSummary } from '../../types/models';
 import { githubApiService } from './githubApiService';
 import { filterEnglishRepositories } from '../../utils/englishFilter';
-import { logger } from '../../utils/logger';
 
 export function mapGitHubUser(raw: Record<string, any>, isDemoData = false): GitHubUserSummary {
   return {
