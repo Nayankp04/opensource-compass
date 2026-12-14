@@ -262,10 +262,10 @@ export async function run100kWebsiteScaleTest(
   const server = http.createServer(app);
   server.keepAliveTimeout = 65_000;
   server.headersTimeout = 66_000;
-  server.maxRequestsPerSocket = 1000;
+  server.maxRequestsPerSocket = 0;
 
   await new Promise<void>((resolve) => {
-    server.listen(0, '127.0.0.1', () => resolve());
+    server.listen(0, '127.0.0.1', 4096, () => resolve());
   });
   const addr = server.address();
   const port = typeof addr === 'object' && addr ? addr.port : 8081;
@@ -294,8 +294,8 @@ export async function run100kWebsiteScaleTest(
 
   const agent = new http.Agent({
     keepAlive: true,
-    maxSockets: 1024,
-    maxFreeSockets: 256,
+    maxSockets: 1200,
+    maxFreeSockets: 512,
   });
 
   const httpStages: Scale100kStageReport[] = [];

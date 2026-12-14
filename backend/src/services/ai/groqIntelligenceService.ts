@@ -404,14 +404,27 @@ export class GroqIntelligenceService implements AIProvider {
           axiosErr.response?.headers as Record<string, unknown> | undefined,
         );
         const isTimeout = axiosErr.code === 'ECONNABORTED' || axiosErr.code === 'ETIMEDOUT';
+        const rawErrMsg = axiosErr.response?.data?.error?.message || '';
+        const isFlakyToolChoiceError =
+          status === 400 &&
+          /tool choice is none|model called a tool|tool_use_failed/i.test(rawErrMsg);
         const retryable =
-          status === 429 || (typeof status === 'number' && status >= 500) || isTimeout;
+          status === 429 ||
+          (typeof status === 'number' && status >= 500) ||
+          isTimeout ||
+          isFlakyToolChoiceError;
 
         const retryWithinWaitBudget =
           retryAfterMs === null || retryAfterMs <= MAX_RETRY_WAIT_MS;
 
         if (retryable && retryWithinWaitBudget && attempt < maxRetries) {
-          const exponentialMs = 800 * 2 ** attempt;
+          if (isFlakyToolChoiceError && !securedMessages.some((m) => m.content.includes('Do not emit tool or function calls'))) {
+            securedMessages.push({
+              role: 'system',
+              content: 'Do not emit tool or function calls; answer directly in plain markdown/JSON text.',
+            });
+          }
+          const exponentialMs = isFlakyToolChoiceError ? 350 : 800 * 2 ** attempt;
           const jitterMs = Math.floor(Math.random() * 150);
           const backoffMs = Math.min(
             MAX_RETRY_WAIT_MS,

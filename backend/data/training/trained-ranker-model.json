@@ -1,0 +1,77 @@
+{
+  "modelType": "softmax-parameterized-pairwise-ranker-sgd",
+  "trainedAt": "2026-12-14T09:07:50.771Z",
+  "datasetSource": "synthetic-scenarios (80/20 held-out scenario split)",
+  "splitSizes": {
+    "trainScenarios": 500,
+    "testScenarios": 125,
+    "trainPairs": 1900,
+    "testSamples": 600
+  },
+  "hyperparameters": {
+    "epochs": 60,
+    "learningRate": 0.08,
+    "l2Reg": 0.002,
+    "margin": 0.15
+  },
+  "baselineWeights": {
+    "skillCompatibility": 0.35,
+    "complexitySuitability": 0.25,
+    "interestMatch": 0.2,
+    "activitySuitability": 0.1,
+    "experienceCompatibility": 0.1
+  },
+  "trainedWeights": {
+    "skillCompatibility": 0.345,
+    "complexitySuitability": 0.187,
+    "interestMatch": 0.0791,
+    "activitySuitability": 0.05,
+    "experienceCompatibility": 0.3389
+  },
+  "lossHistory": [
+    {
+      "epoch": 1,
+      "loss": 1.8238
+    },
+    {
+      "epoch": 10,
+      "loss": 1.6793
+    },
+    {
+      "epoch": 20,
+      "loss": 1.5565
+    },
+    {
+      "epoch": 30,
+      "loss": 1.4516
+    },
+    {
+      "epoch": 40,
+      "loss": 1.3555
+    },
+    {
+      "epoch": 50,
+      "loss": 1.2689
+    },
+    {
+      "epoch": 60,
+      "loss": 1.1966
+    }
+  ],
+  "testSplitMetrics": {
+    "baseline": {
+      "ndcgAt5": 0.9201,
+      "precisionAt5": 0.2625,
+      "recallAt5": 1,
+      "classificationAccuracy": 0.8033,
+      "logLoss": 0.4969
+    },
+    "trained": {
+      "ndcgAt5": 0.9279,
+      "precisionAt5": 0.2625,
+      "recallAt5": 1,
+      "classificationAccuracy": 0.795,
+      "logLoss": 0.4901
+    }
+  }
+}

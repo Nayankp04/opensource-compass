@@ -7,7 +7,7 @@ const FRAMEWORK_FILE_TOKENS =
 export function extractCandidateFilePaths(text: string): string[] {
   const withoutUrls = text.replace(/https?:\/\/[^\s)>`]+/gi, ' ');
   const matches =
-    withoutUrls.match(/(?:[a-zA-Z0-9_.-]+\/)+[a-zA-Z0-9_.-]+\.[a-zA-Z0-9]+/g) || [];
+    withoutUrls.match(/(?:@?[a-zA-Z0-9_.-]+\/)+[a-zA-Z0-9_.-]+\.[a-zA-Z0-9]+/g) || [];
   return Array.from(new Set(matches)).filter((m) => !FRAMEWORK_FILE_TOKENS.test(m));
 }
 
@@ -89,7 +89,7 @@ export function repairTruncatedFilePaths(text: string, verifiedPaths: string[]):
     const match = findUniqueSuffixMatch(cand, verifiedPaths);
     if (match) {
       const pattern = new RegExp(
-        `(?<![a-zA-Z0-9_./-])${escapeRegExp(cand)}(?![a-zA-Z0-9_-]|\\.[a-zA-Z0-9])`,
+        `(?<![a-zA-Z0-9_./@-])${escapeRegExp(cand)}(?![a-zA-Z0-9_-]|\\.[a-zA-Z0-9])`,
         'g',
       );
       updated = updated.replace(pattern, match);
@@ -158,7 +158,7 @@ export function applyDeterministicGroundingSafetyNet(params: {
         ? matchingVerified[0]
         : '[unverified path omitted]';
     const pattern = new RegExp(
-      `(?<![a-zA-Z0-9_./-])${escapeRegExp(ghost)}(?![a-zA-Z0-9_-]|\\.[a-zA-Z0-9])`,
+      `(?<![a-zA-Z0-9_./@-])${escapeRegExp(ghost)}(?![a-zA-Z0-9_-]|\\.[a-zA-Z0-9])`,
       'g',
     );
     result = result.replace(pattern, replacementLabel);

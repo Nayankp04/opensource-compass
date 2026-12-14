@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-14T09:07:50.792Z",
+  "intendedBaseModels": [
+    "openai/gpt-oss-20b",
+    "meta-llama/Llama-3.1-8B-Instruct",
+    "Qwen/Qwen2.5-Coder-7B-Instruct"
+  ],
+  "datasetsUsed": [
+    {
+      "name": "External GitHub Verified Multi-User Trajectories",
+      "source": "external-github + GroqCloud openai/gpt-oss-20b",
+      "recordsContributed": 15,
+      "path": "backend/data/evaluation/external-github-dataset.json"
+    },
+    {
+      "name": "OpenSource Compass Synthetic Ground-Truth Corpus (16 Categories)",
+      "source": "synthetic-scenarios (seed 20261211)",
+      "recordsContributed": 2000,
+      "path": "backend/data/evaluation/synthetic-scenarios.json"
+    }
+  ],
+  "outputs": {
+    "sftTrainPath": "backend/data/training/sft-train.jsonl",
+    "sftValPath": "backend/data/training/sft-val.jsonl",
+    "dpoPreferencesPath": "backend/data/training/dpo-preferences.jsonl",
+    "sftTrainExamples": 1727,
+    "sftValExamples": 288,
+    "dpoPreferencePairs": 376,
+    "estimatedTrainTokens": 700077
+  },
+  "honestNote": "Because GroqCloud is a hosted inference API without local GPU weights access here, these JSONL datasets prepare exact OpenAI/TRL SFT and DPO fine-tuning inputs for open-weights LLM tuning, while the local ranking ML model (trained-ranker-model.json) was trained directly on-device via gradient descent."
+}

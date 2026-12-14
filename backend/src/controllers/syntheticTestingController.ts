@@ -27,6 +27,12 @@ const overviewResponseCache = new ScalableTtlCache<Record<string, unknown>>(
   4,
   15_000,
 );
+const profilesPageCache = new ScalableTtlCache<{
+  total: number;
+  page: number;
+  limit: number;
+  items: unknown[];
+}>('profiles-page', 200, 15_000);
 
 const generateSchema = z.object({
   seed: z.coerce.number().int().optional(),
@@ -103,6 +109,7 @@ export const syntheticTestingController = {
     const bundle = generateSyntheticDataset(parsed);
     syntheticStorage.setDatasetBundle(bundle, true);
     overviewResponseCache.clear();
+    profilesPageCache.clear();
     res.status(201).json({
       success: true,
       data: bundle.stats,
@@ -110,13 +117,19 @@ export const syntheticTestingController = {
   },
 
   listProfiles(req: Request, res: Response) {
-    const bundle = ensureDataset();
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 20));
     const q = String(req.query.q || '').trim().toLowerCase();
     const level = String(req.query.experienceLevel || 'all');
     const edgeCase = String(req.query.edgeCase || 'all');
 
+    const cacheKey = `${page}:${limit}:${level}:${edgeCase}:${q}`;
+    const cachedPage = profilesPageCache.get(cacheKey);
+    if (cachedPage) {
+      return res.json({ success: true, data: cachedPage });
+    }
+
+    const bundle = ensureDataset();
     let items = bundle.profiles;
     if (level !== 'all') {
       items = items.filter((p) => p.experienceLevel === level);
@@ -139,14 +152,16 @@ export const syntheticTestingController = {
 
     const total = items.length;
     const start = (page - 1) * limit;
-    res.json({
+    const dataPayload = {
+      total,
+      page,
+      limit,
+      items: items.slice(start, start + limit),
+    };
+    profilesPageCache.set(cacheKey, dataPayload);
+    return res.json({
       success: true,
-      data: {
-        total,
-        page,
-        limit,
-        items: items.slice(start, start + limit),
-      },
+      data: dataPayload,
     });
   },
 

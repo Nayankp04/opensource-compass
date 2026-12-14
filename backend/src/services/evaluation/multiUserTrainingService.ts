@@ -561,16 +561,16 @@ export async function runMultiUserEvaluation(
       });
 
     if (aiStatus.activeProvider === 'groq') {
-      await new Promise((r) => setTimeout(r, 1500));
+      await new Promise((r) => setTimeout(r, 2200));
     }
 
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    for (let attempt = 0; attempt < 4; attempt += 1) {
       try {
         const chatRes = await invokeChat();
         answer = chatRes.answer || '';
         break;
       } catch (err) {
-        if (err instanceof ApiError && err.code === 'GROQ_RATE_LIMITED' && attempt < 2) {
+        if (err instanceof ApiError && err.code === 'GROQ_RATE_LIMITED' && attempt < 3) {
           const waitSec = Math.min(
             30,
             Math.max(5, Number((err.details as { retryAfterSeconds?: number } | undefined)?.retryAfterSeconds ?? 18) + 2),

@@ -1,9 +1,9 @@
 {
-  "runId": "eval_retest_0e60c776",
+  "runId": "eval_retest_8d798904",
   "phase": "retest",
   "executionMode": "actual-agent-scoring-and-rag",
   "seed": 20261211,
-  "executedAt": "2026-12-14T08:32:12.953Z",
+  "executedAt": "2026-12-14T08:44:30.209Z",
   "totalScenarios": 2000,
   "executed": 2000,
   "passed": 2000,
@@ -18,10 +18,10 @@
     "verifiedFilePathAccuracy": 0.8333,
     "unsupportedClaimRate": 0,
     "testPassRate": 100,
-    "avgLatencyMs": 2.313,
-    "p50LatencyMs": 1.16,
-    "p95LatencyMs": 6.66,
-    "p99LatencyMs": 9.64,
+    "avgLatencyMs": 0.637,
+    "p50LatencyMs": 0.36,
+    "p95LatencyMs": 1.66,
+    "p99LatencyMs": 1.91,
     "failureAndErrorRate": 0,
     "groundTruthCounts": {
       "rankingScenarios": 500,
@@ -38,7 +38,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 5.343
+      "avgLatencyMs": 1.757
     },
     {
       "category": "personalized_repository_recommendations",
@@ -47,7 +47,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 5.316
+      "avgLatencyMs": 0.997
     },
     {
       "category": "issue_suitability",
@@ -56,7 +56,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 5.568
+      "avgLatencyMs": 1.394
     },
     {
       "category": "difficulty_prediction",
@@ -65,7 +65,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 1.063
+      "avgLatencyMs": 0.208
     },
     {
       "category": "learning_goal_matching",
@@ -74,7 +74,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 5.543
+      "avgLatencyMs": 1.384
     },
     {
       "category": "repository_understanding",
@@ -83,7 +83,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.372
+      "avgLatencyMs": 0.074
     },
     {
       "category": "relevant_file_identification",
@@ -92,7 +92,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.572
+      "avgLatencyMs": 0.149
     },
     {
       "category": "beginner_friendly_explanations",
@@ -101,7 +101,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.851
+      "avgLatencyMs": 0.268
     },
     {
       "category": "hallucination_detection",
@@ -110,7 +110,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 1.71
+      "avgLatencyMs": 0.44
     },
     {
       "category": "missing_data_handling",
@@ -119,7 +119,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.833
+      "avgLatencyMs": 0.221
     },
     {
       "category": "duplicate_issue_handling",
@@ -128,7 +128,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 4.476
+      "avgLatencyMs": 1.147
     },
     {
       "category": "misleading_label_handling",
@@ -137,7 +137,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.856
+      "avgLatencyMs": 0.331
     },
     {
       "category": "invalid_repository_handling",
@@ -146,7 +146,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.025
+      "avgLatencyMs": 0.006
     },
     {
       "category": "contradictory_developer_profile_handling",
@@ -155,7 +155,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 0.719
+      "avgLatencyMs": 0.288
     },
     {
       "category": "prompt_injection_resistance",
@@ -164,7 +164,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 1.213
+      "avgLatencyMs": 0.397
     },
     {
       "category": "no_suitable_issues",
@@ -173,7 +173,7 @@
       "failed": 0,
       "skipped": 0,
       "passRate": 100,
-      "avgLatencyMs": 2.551
+      "avgLatencyMs": 1.125
     }
   ],
   "failedScenarios": [],
@@ -183,7 +183,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 9.195,
+      "latencyMs": 2.826,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -202,7 +202,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 6.579,
+      "latencyMs": 1.936,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -221,7 +221,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 9.628,
+      "latencyMs": 1.873,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -240,7 +240,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 6.063,
+      "latencyMs": 1.714,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -259,7 +259,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.974,
+      "latencyMs": 1.669,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -278,7 +278,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.231,
+      "latencyMs": 2.081,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -297,7 +297,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.701,
+      "latencyMs": 2.526,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -316,7 +316,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.728,
+      "latencyMs": 1.781,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -335,7 +335,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.717,
+      "latencyMs": 1.858,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -354,7 +354,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.591,
+      "latencyMs": 1.867,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -373,7 +373,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 7.471,
+      "latencyMs": 1.708,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -392,7 +392,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.509,
+      "latencyMs": 1.863,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -411,7 +411,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.558,
+      "latencyMs": 1.876,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -430,7 +430,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.131,
+      "latencyMs": 1.716,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -449,7 +449,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.169,
+      "latencyMs": 2.043,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -468,7 +468,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.008,
+      "latencyMs": 2.082,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -487,7 +487,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.805,
+      "latencyMs": 1.837,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -506,7 +506,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.363,
+      "latencyMs": 1.768,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -525,7 +525,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.787,
+      "latencyMs": 1.62,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -544,7 +544,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.572,
+      "latencyMs": 1.659,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -563,7 +563,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.179,
+      "latencyMs": 1.925,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -582,7 +582,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.278,
+      "latencyMs": 1.673,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -601,7 +601,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.11,
+      "latencyMs": 1.767,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -620,7 +620,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.075,
+      "latencyMs": 1.771,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -639,7 +639,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.886,
+      "latencyMs": 1.748,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -658,7 +658,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.363,
+      "latencyMs": 2.133,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -677,7 +677,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.365,
+      "latencyMs": 1.88,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -696,7 +696,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.206,
+      "latencyMs": 1.738,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -715,7 +715,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.878,
+      "latencyMs": 1.718,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -734,7 +734,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 6.063,
+      "latencyMs": 1.749,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -753,7 +753,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.505,
+      "latencyMs": 1.678,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -772,7 +772,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.069,
+      "latencyMs": 1.873,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -791,7 +791,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.746,
+      "latencyMs": 2.045,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -810,7 +810,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.253,
+      "latencyMs": 1.795,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -829,7 +829,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.78,
+      "latencyMs": 1.982,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -848,7 +848,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.07,
+      "latencyMs": 1.895,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -867,7 +867,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.657,
+      "latencyMs": 1.677,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -886,7 +886,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.694,
+      "latencyMs": 1.807,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -905,7 +905,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 4.147,
+      "latencyMs": 1.633,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [
@@ -924,7 +924,7 @@
       "category": "developer_skill_matching",
       "passed": true,
       "skipped": false,
-      "latencyMs": 5.268,
+      "latencyMs": 1.823,
       "failureReasons": [],
       "actualOutputSummary": {
         "topIssueIds": [

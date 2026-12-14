@@ -1,3 +1,5 @@
+import fs from 'fs';
+import path from 'path';
 import {
   DeveloperProfile,
   DifficultyLevel,
@@ -13,13 +15,43 @@ import { analyzeIssueRequirements } from './issueAnalyzer';
 import { assessDeveloperReadiness } from './readinessAssessor';
 import { extractSkillsFromText, normalizeSkillName } from './skillExtractor';
 
-export const DEFAULT_MATCH_WEIGHTS: MatchWeights = {
+export const FALLBACK_DEFAULT_WEIGHTS: MatchWeights = {
   skillCompatibility: 0.35,
   complexitySuitability: 0.25,
   interestMatch: 0.2,
   activitySuitability: 0.1,
   experienceCompatibility: 0.1,
 };
+
+function loadTrainedMatchWeights(): MatchWeights {
+  try {
+    const modelPath = path.resolve(
+      __dirname,
+      '../../../data/training/trained-ranker-model.json',
+    );
+    if (!fs.existsSync(modelPath)) return FALLBACK_DEFAULT_WEIGHTS;
+    const parsed = JSON.parse(fs.readFileSync(modelPath, 'utf-8')) as {
+      trainedWeights?: Partial<MatchWeights>;
+    };
+    if (!parsed?.trainedWeights) return FALLBACK_DEFAULT_WEIGHTS;
+    return {
+      skillCompatibility:
+        parsed.trainedWeights.skillCompatibility ?? FALLBACK_DEFAULT_WEIGHTS.skillCompatibility,
+      complexitySuitability:
+        parsed.trainedWeights.complexitySuitability ?? FALLBACK_DEFAULT_WEIGHTS.complexitySuitability,
+      interestMatch: parsed.trainedWeights.interestMatch ?? FALLBACK_DEFAULT_WEIGHTS.interestMatch,
+      activitySuitability:
+        parsed.trainedWeights.activitySuitability ?? FALLBACK_DEFAULT_WEIGHTS.activitySuitability,
+      experienceCompatibility:
+        parsed.trainedWeights.experienceCompatibility ??
+        FALLBACK_DEFAULT_WEIGHTS.experienceCompatibility,
+    };
+  } catch {
+    return FALLBACK_DEFAULT_WEIGHTS;
+  }
+}
+
+export const DEFAULT_MATCH_WEIGHTS: MatchWeights = loadTrainedMatchWeights();
 
 export function normalizeWeights(w?: Partial<MatchWeights>): MatchWeights {
   const merged: MatchWeights = {
