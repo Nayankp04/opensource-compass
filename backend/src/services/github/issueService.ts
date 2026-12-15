@@ -25,8 +25,8 @@ export function mapGitHubIssue(
     : [];
 
   return {
-    id: raw.id,
-    number: raw.number,
+    id: raw.id ?? 0,
+    number: raw.number ?? null,
     title: raw.title || 'Untitled issue',
     body: raw.body || '',
     state: raw.state === 'closed' ? 'closed' : 'open',

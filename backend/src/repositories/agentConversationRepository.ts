@@ -1,3 +1,4 @@
+
 import { withFirestoreFallback } from '../config/firebaseAdmin';
 import { env } from '../config/env';
 import { AgentConversationRecord } from '../types/models';
@@ -14,6 +15,7 @@ export const agentConversationRepository = {
           .where('uid', '==', uid)
           .limit(40)
           .get();
+
         return snap.docs
           .map((d) => d.data() as AgentConversationRecord)
           .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -41,7 +43,9 @@ export const agentConversationRepository = {
       documentId,
       uid: params.uid,
       repositoryFullName: params.repositoryFullName || 'general',
-      issueNumber: params.issueNumber,
+      ...(params.issueNumber !== undefined && {
+        issueNumber: params.issueNumber,
+      }),
       action: params.action,
       promptSummary: params.promptSummary.slice(0, 400),
       responseSummary: params.responseSummary.slice(0, 1200),
