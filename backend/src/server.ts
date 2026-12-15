@@ -1,6 +1,7 @@
 import { createApp } from './app';
 import { getAIStatusConfig } from './config/aiConfig';
-import { env } from './config/env';
+import { env, isFirebaseConfigured } from './config/env';
+import { verifyFirestoreConnection } from './config/firebaseAdmin';
 import { logger } from './utils/logger';
 
 const app = createApp();
@@ -17,7 +18,23 @@ const server = app.listen(env.PORT, '0.0.0.0', 4096, () => {
   });
 
   if (!aiStatus.groqConfigured && env.NODE_ENV !== 'test') {
-    logger.warn('GROQ_API_KEY is missing in backend/.env; AI reasoning routes will return 503 until configured.');
+    logger.warn('GROQ_API_KEY is missing in environment; AI reasoning routes will return 503 until configured.');
+  }
+
+  if (isFirebaseConfigured && env.NODE_ENV !== 'test') {
+    void verifyFirestoreConnection({ force: true }).then((result) => {
+      if (result.verified) {
+        logger.info('Firestore persistence verified (write/read/delete check passed).', {
+          persistenceMode: result.persistenceMode,
+          latencyMs: result.latencyMs,
+        });
+      } else {
+        logger.error('Firestore verification failed at startup; persistence falling back.', {
+          persistenceMode: result.persistenceMode,
+          error: result.error,
+        });
+      }
+    });
   }
 });
 

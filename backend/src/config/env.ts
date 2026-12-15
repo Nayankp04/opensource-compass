@@ -5,8 +5,12 @@ import dotenv from 'dotenv';
 import { z } from 'zod';
 
 const backendEnvPath = path.resolve(__dirname, '../../.env');
-dotenv.config({ path: backendEnvPath, override: !process.env.VITEST });
+const initialEnvPort = process.env.PORT;
+dotenv.config({ path: backendEnvPath, override: !process.env.VITEST && !process.env.RENDER });
 dotenv.config();
+if (initialEnvPort) {
+  process.env.PORT = initialEnvPort;
+}
 let lastEnvMtimeMs = 0;
 try {
   if (fs.existsSync(backendEnvPath)) {
