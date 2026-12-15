@@ -19,25 +19,22 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-bold rounded-full transition-all duration-200 cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed active:scale-[0.98] hover:-translate-y-[1px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFB347]';
+    'inline-flex items-center justify-center gap-2 font-medium rounded-lg transition-colors duration-150 cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#F5F5F5]';
 
   const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-    primary:
-      'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] shadow-[0_10px_28px_-6px_rgba(240,125,36,0.45)] hover:brightness-110',
-    cyan:
-      'bg-gradient-to-r from-[#38BDF8] to-[#7DD3FC] text-[#120C08] shadow-lg shadow-sky-500/25 hover:brightness-105',
+    primary: 'bg-[#F5F5F5] text-[#050505] hover:bg-white border border-[#F5F5F5]',
+    cyan: 'bg-[#F5F5F5] text-[#050505] hover:bg-white border border-[#F5F5F5]',
     secondary:
-      'bg-[#F4EFE8]/10 backdrop-blur-md text-[#F4EFE8] border border-[#F4EFE8]/20 hover:bg-[#F4EFE8]/18 hover:border-[#FFB347]/50',
-    ghost:
-      'bg-transparent text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8]',
+      'bg-[#151515] text-[#F5F5F5] border border-[#292929] hover:border-[#404040] hover:bg-[#1B1B1B]',
+    ghost: 'bg-transparent text-[#999999] hover:bg-[#151515] hover:text-[#F5F5F5] border border-transparent',
     danger:
-      'bg-rose-500/15 text-rose-300 border border-rose-500/35 hover:bg-rose-500 hover:text-white',
+      'bg-[#151515] text-red-400 border border-[#292929] hover:border-red-500/50 hover:bg-red-500/10',
   };
 
   const sizes: Record<NonNullable<ButtonProps['size']>, string> = {
-    sm: 'px-4 py-1.5 text-xs',
-    md: 'px-5 py-2.5 text-sm',
-    lg: 'px-6 py-3.5 text-base',
+    sm: 'px-3 py-1.5 text-xs',
+    md: 'px-4 py-2 text-xs sm:text-sm',
+    lg: 'px-5 py-2.5 text-sm',
   };
 
   return (
@@ -46,7 +43,7 @@ export function Button({
       disabled={disabled || loading}
       {...props}
     >
-      {loading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : icon}
+      {loading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : icon}
       {children}
     </button>
   );

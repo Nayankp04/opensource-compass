@@ -11,5 +11,17 @@ services:
         value: production
       - key: AI_PROVIDER
         value: groq
+      - key: AI_PRIMARY_PROVIDER
+        value: groq
+      - key: AI_FALLBACK_ENABLED
+        value: "true"
+      - key: AI_FREE_MODELS_ONLY
+        value: "true"
+      - key: AI_MAX_RETRIES
+        value: "2"
       - key: GROQ_MODEL
         value: openai/gpt-oss-20b
+      - key: OPENROUTER_MODEL
+        value: openrouter/free
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash

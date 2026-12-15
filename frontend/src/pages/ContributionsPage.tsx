@@ -181,75 +181,76 @@ export function ContributionsPage() {
       title="My Contributions"
       subtitle="Live GitHub pull requests & issues alongside your verified contribution outcome tracker."
     >
-      <div className="space-y-6">
-        {/* Live GitHub Contribution History */}
+      <div className="space-y-5">
         {githubActivity && (
-          <div className="glass-card rounded-3xl p-5 space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#FFB347]" />
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#292929]">
+              <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#999999]" />
                 Real GitHub Contribution Summary
               </h2>
-              <span className="text-[11px] text-[#64748B] dark:text-slate-400">
+              <span className="text-[11px] text-[#737373]">
                 Retrieved via GitHub API — unavailable metrics remain explicitly marked
               </span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">PRs Created</p>
-                <p className="text-base font-extrabold text-[#FFB347]">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">PRs Created</p>
+                <p className="text-base font-mono font-medium text-[#F5F5F5] mt-1">
                   {githubActivity.pullRequestsCreated === 'unavailable'
                     ? 'Unavailable'
                     : githubActivity.pullRequestsCreated}
                 </p>
               </div>
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">PRs Merged</p>
-                <p className="text-base font-extrabold text-emerald-400">
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">PRs Merged</p>
+                <p className="text-base font-mono font-medium text-emerald-400 mt-1">
                   {githubActivity.pullRequestsMerged === 'unavailable'
                     ? 'Unavailable'
                     : githubActivity.pullRequestsMerged}
                 </p>
               </div>
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">Issues Created</p>
-                <p className="text-base font-extrabold">
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">Issues Created</p>
+                <p className="text-base font-mono font-medium text-[#F5F5F5] mt-1">
                   {githubActivity.issuesCreated === 'unavailable'
                     ? 'Unavailable'
                     : githubActivity.issuesCreated}
                 </p>
               </div>
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">Issues Contributed</p>
-                <p className="text-base font-extrabold">
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">Issues Contributed</p>
+                <p className="text-base font-mono font-medium text-[#F5F5F5] mt-1">
                   {githubActivity.issuesParticipated === 'unavailable'
                     ? 'Unavailable'
                     : githubActivity.issuesParticipated}
                 </p>
               </div>
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">Code Reviews</p>
-                <p className="text-base font-extrabold">
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">Code Reviews</p>
+                <p className="text-base font-mono font-medium text-[#F5F5F5] mt-1">
                   {githubActivity.codeReviews === 'unavailable'
                     ? 'Unavailable'
                     : githubActivity.codeReviews}
                 </p>
               </div>
-              <div className="p-3 rounded-2xl reading-surface">
-                <p className="text-[#64748B] dark:text-slate-400">Commits Inspected</p>
-                <p className="text-base font-extrabold">{githubActivity.commitsAnalyzed}</p>
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929]">
+                <p className="text-[#999999] text-[11px]">Commits Inspected</p>
+                <p className="text-base font-mono font-medium text-[#F5F5F5] mt-1">
+                  {githubActivity.commitsAnalyzed}
+                </p>
               </div>
             </div>
             {githubActivity.externalReposContributed.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 text-xs">
-                <span className="font-bold text-[#64748B]">Repositories contributed to:</span>
+                <span className="text-[#999999]">Repositories contributed to:</span>
                 {githubActivity.externalReposContributed.map((r) => (
                   <a
                     key={r}
                     href={`https://github.com/${r}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-2 py-0.5 rounded-full reading-surface text-[#FFB347] hover:underline"
+                    className="px-2 py-0.5 rounded bg-[#151515] border border-[#292929] text-[#F5F5F5] hover:underline"
                   >
                     {r}
                   </a>
@@ -263,18 +264,13 @@ export function ContributionsPage() {
             )}
           </div>
         )}
-        {/* Contribution Effectiveness Dashboard */}
+
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           <StatsCard
             label="Issues Attempted"
             value={effectiveness?.totalAttempted ?? contributions.length}
-            icon={<GitPullRequest className="w-5 h-5" />}
-            accent="purple"
-            ringPercent={
-              effectiveness && effectiveness.totalAttempted > 0
-                ? Math.round((effectiveness.githubVerifiedCount / effectiveness.totalAttempted) * 100)
-                : 0
-            }
+            icon={<GitPullRequest className="w-4 h-4" />}
+            accent="silver"
             hint={
               effectiveness
                 ? `${effectiveness.githubVerifiedCount} GitHub-verified · ${effectiveness.manualCount} manual`
@@ -284,9 +280,8 @@ export function ContributionsPage() {
           <StatsCard
             label="Verified PRs Merged"
             value={effectiveness?.prsVerifiedMerged ?? 0}
-            icon={<GitMerge className="w-5 h-5" />}
+            icon={<GitMerge className="w-4 h-4" />}
             accent="green"
-            ringPercent={effectiveness?.mergeRateVerified ?? 0}
             hint={
               effectiveness?.mergeRateVerified !== null && effectiveness?.mergeRateVerified !== undefined
                 ? `${effectiveness.mergeRateVerified}% verified merge rate`
@@ -301,9 +296,8 @@ export function ContributionsPage() {
                 ? `${effectiveness.avgTestPassRate}%`
                 : 'N/A'
             }
-            icon={<CheckCircle2 className="w-5 h-5" />}
-            accent="cyan"
-            ringPercent={effectiveness?.avgTestPassRate ?? 0}
+            icon={<CheckCircle2 className="w-4 h-4" />}
+            accent="white"
             hint={
               effectiveness
                 ? `${effectiveness.testsPassedCount} passed · ${effectiveness.testsFailedCount} failed`
@@ -319,13 +313,8 @@ export function ContributionsPage() {
                 ? `${effectiveness.avgFeedbackRating}/5`
                 : 'N/A'
             }
-            icon={<Star className="w-5 h-5" />}
-            accent="blue"
-            ringPercent={
-              effectiveness?.avgFeedbackRating
-                ? Math.round((effectiveness.avgFeedbackRating / 5) * 100)
-                : 0
-            }
+            icon={<Star className="w-4 h-4" />}
+            accent="muted"
             hint={
               effectiveness ? `${effectiveness.feedbackCount} rating(s) recorded` : undefined
             }
@@ -334,56 +323,64 @@ export function ContributionsPage() {
 
         {effectiveness && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-7 glass-card gradient-border-subtle rounded-3xl p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-[#22C55E]" />
+            <div className="lg:col-span-7 rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#292929]">
+                <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   GitHub-Verified vs Manually Recorded Outcomes
                 </h2>
-                <span className="text-xs text-[#64748B] dark:text-slate-400">
+                <span className="text-xs text-[#999999]">
                   Total PRs logged: {effectiveness.prsSubmitted}
                 </span>
               </div>
-              <p className="text-xs text-[#64748B] dark:text-slate-300">
+              <p className="text-xs text-[#999999]">
                 {effectiveness.evidenceNote}
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs pt-1">
-                <div className="p-2.5 rounded-xl bg-emerald-500/10">
-                  <p className="font-bold text-emerald-700 dark:text-emerald-300">
+                <div className="p-2.5 rounded-lg bg-[#151515] border border-[#292929]">
+                  <p className="font-mono font-medium text-emerald-400">
                     {effectiveness.prsVerifiedMerged}
                   </p>
-                  <p className="text-[11px] text-[#64748B]">Verified Merged</p>
+                  <p className="text-[11px] text-[#999999]">Verified Merged</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-cyan-500/10">
-                  <p className="font-bold text-cyan-700 dark:text-cyan-300">
+                <div className="p-2.5 rounded-lg bg-[#151515] border border-[#292929]">
+                  <p className="font-mono font-medium text-[#F5F5F5]">
                     {effectiveness.githubVerifiedOpenPrs}
                   </p>
-                  <p className="text-[11px] text-[#64748B]">Verified Open PRs</p>
+                  <p className="text-[11px] text-[#999999]">Verified Open PRs</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-slate-500/10">
-                  <p className="font-bold">{effectiveness.githubVerifiedClosedPrs}</p>
-                  <p className="text-[11px] text-[#64748B]">Verified Closed</p>
+                <div className="p-2.5 rounded-lg bg-[#151515] border border-[#292929]">
+                  <p className="font-mono font-medium text-[#CCCCCC]">{effectiveness.githubVerifiedClosedPrs}</p>
+                  <p className="text-[11px] text-[#999999]">Verified Closed</p>
                 </div>
-                <div className="p-2.5 rounded-xl bg-amber-500/10">
-                  <p className="font-bold text-amber-700 dark:text-amber-300">
+                <div className="p-2.5 rounded-lg bg-[#151515] border border-[#292929]">
+                  <p className="font-mono font-medium text-amber-300">
                     {effectiveness.manualPrsSubmitted}
                   </p>
-                  <p className="text-[11px] text-[#64748B]">Manual Unverified PRs</p>
+                  <p className="text-[11px] text-[#999999]">Manual Unverified</p>
                 </div>
               </div>
             </div>
 
-            <div className="lg:col-span-5 glass-card gradient-border-subtle rounded-3xl p-5">
-              <h3 className="text-sm font-bold mb-2">Verification Source Breakdown</h3>
+            <div className="lg:col-span-5 rounded-lg border border-[#292929] bg-[#111111] p-5">
+              <h3 className="text-xs font-medium text-[#F5F5F5] mb-3">Verification Source Breakdown</h3>
               <div className="h-40">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={verificationChartData}>
-                    <CartesianGrid strokeDasharray="3 3" opacity={0.15} />
-                    <XAxis dataKey="name" tick={{ fontSize: 11 }} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                    <Tooltip />
-                    <Bar dataKey="PRs" fill="#8B5CF6" radius={[6, 6, 0, 0]} />
-                    <Bar dataKey="Merged" fill="#22C55E" radius={[6, 6, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#222222" vertical={false} />
+                    <XAxis dataKey="name" tick={{ fontSize: 11, fill: '#999999' }} axisLine={false} tickLine={false} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#737373' }} axisLine={false} tickLine={false} />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: '#111111',
+                        borderColor: '#292929',
+                        borderRadius: '8px',
+                        color: '#F5F5F5',
+                        fontSize: '12px',
+                      }}
+                    />
+                    <Bar dataKey="PRs" fill="#CCCCCC" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="Merged" fill="#22C55E" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -392,15 +389,15 @@ export function ContributionsPage() {
         )}
 
         <div className="flex justify-end">
-          <Button onClick={() => setModalOpen(true)} icon={<Plus className="w-4 h-4" />}>
+          <Button size="sm" onClick={() => setModalOpen(true)} icon={<Plus className="w-3.5 h-3.5" />}>
             Track New Contribution
           </Button>
         </div>
 
         {contributions.length === 0 ? (
-          <div className="glass-card rounded-3xl p-10 text-center space-y-3">
-            <p className="text-sm text-[#64748B] dark:text-slate-400">
-              No tracked contributions yet. Add an issue manually or start from Smart Issue Finder.
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-10 text-center space-y-3">
+            <p className="text-xs text-[#999999]">
+              No tracked contributions yet. Add an issue manually or start from Find Issues.
             </p>
             <Button size="sm" onClick={() => setModalOpen(true)}>
               Add First Contribution
@@ -413,19 +410,19 @@ export function ContributionsPage() {
               return (
                 <div
                   key={item.documentId}
-                  className="glass-card gradient-border-subtle rounded-3xl p-5 space-y-3"
+                  className="rounded-lg border border-[#292929] bg-[#151515] p-5 space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="text-xs font-bold text-[#6D5DFB] dark:text-[#22D3EE]">
+                        <p className="text-[11px] font-mono text-[#999999]">
                           {item.repositoryName} #{item.issueNumber}
                         </p>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                          className={`px-2 py-0.5 rounded text-[10px] font-medium border ${
                             isVerified
-                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                              : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                              ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                              : 'bg-amber-500/10 border-amber-500/25 text-amber-300'
                           }`}
                         >
                           {isVerified
@@ -433,7 +430,7 @@ export function ContributionsPage() {
                             : 'Manual Progress'}
                         </span>
                       </div>
-                      <h3 className="font-bold text-base mt-0.5">{item.issueTitle}</h3>
+                      <h3 className="font-medium text-sm text-[#F5F5F5] mt-1">{item.issueTitle}</h3>
                     </div>
 
                     <select
@@ -441,7 +438,7 @@ export function ContributionsPage() {
                       onChange={(e) =>
                         handleUpdate(item, { status: e.target.value as ContributionStatus })
                       }
-                      className="px-2.5 py-1 rounded-xl text-xs font-semibold bg-purple-50 dark:bg-[#11132B] border border-purple-200 dark:border-purple-500/30 outline-none"
+                      className="px-2.5 py-1 rounded-md text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                     >
                       {CONTRIBUTION_STATUSES.map((s) => (
                         <option key={s} value={s}>
@@ -452,12 +449,11 @@ export function ContributionsPage() {
                   </div>
 
                   {item.githubVerificationNote && (
-                    <p className="text-[11px] text-[#64748B] dark:text-slate-300 bg-purple-50/70 dark:bg-white/5 px-2.5 py-1.5 rounded-lg">
+                    <p className="text-[11px] text-[#999999] bg-[#111111] border border-[#292929] px-2.5 py-1.5 rounded-md">
                       {item.githubVerificationNote}
                     </p>
                   )}
 
-                  {/* PR URL & GitHub Verification */}
                   <div className="flex flex-wrap items-center gap-2">
                     <input
                       type="url"
@@ -466,7 +462,7 @@ export function ContributionsPage() {
                         setPrDrafts((prev) => ({ ...prev, [item.documentId]: e.target.value }))
                       }
                       placeholder="https://github.com/owner/repo/pull/123"
-                      className="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-xl bg-[#F5F3FF] dark:bg-[#11132B] text-xs border border-purple-100 dark:border-white/10 outline-none"
+                      className="flex-1 min-w-[180px] px-2.5 py-1.5 rounded-md bg-[#0B0B0B] text-xs text-[#F5F5F5] placeholder-[#737373] border border-[#292929] outline-none focus:border-[#737373]"
                     />
                     <Button
                       size="sm"
@@ -478,10 +474,9 @@ export function ContributionsPage() {
                     </Button>
                   </div>
 
-                  {/* Test Results & Developer Feedback */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1">
+                      <label className="block text-[10px] uppercase text-[#737373] mb-1">
                         Test Result
                       </label>
                       <select
@@ -491,7 +486,7 @@ export function ContributionsPage() {
                             testResultStatus: e.target.value as 'not-run' | 'passed' | 'failed',
                           })
                         }
-                        className="w-full px-2 py-1.5 rounded-xl bg-[#F5F3FF] dark:bg-[#11132B] border border-purple-100 dark:border-white/10 outline-none"
+                        className="w-full px-2 py-1.5 rounded-md bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       >
                         <option value="not-run">Not Run</option>
                         <option value="passed">Passed</option>
@@ -499,7 +494,7 @@ export function ContributionsPage() {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1">
+                      <label className="block text-[10px] uppercase text-[#737373] mb-1">
                         Test Pass Rate (%)
                       </label>
                       <input
@@ -514,11 +509,11 @@ export function ContributionsPage() {
                           }
                         }}
                         placeholder="0-100"
-                        className="w-full px-2 py-1.5 rounded-xl bg-[#F5F3FF] dark:bg-[#11132B] border border-purple-100 dark:border-white/10 outline-none"
+                        className="w-full px-2 py-1.5 rounded-md bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] uppercase font-bold text-[#64748B] mb-1">
+                      <label className="block text-[10px] uppercase text-[#737373] mb-1">
                         Feedback Rating (1-5)
                       </label>
                       <select
@@ -531,7 +526,7 @@ export function ContributionsPage() {
                             });
                           }
                         }}
-                        className="w-full px-2 py-1.5 rounded-xl bg-[#F5F3FF] dark:bg-[#11132B] border border-purple-100 dark:border-white/10 outline-none"
+                        className="w-full px-2 py-1.5 rounded-md bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       >
                         <option value="">Rate...</option>
                         {[1, 2, 3, 4, 5].map((r) => (
@@ -552,17 +547,17 @@ export function ContributionsPage() {
                     }}
                     rows={2}
                     placeholder="Add implementation notes or blockers..."
-                    className="w-full p-2.5 rounded-xl bg-[#F5F3FF] dark:bg-[#11132B] text-xs border border-purple-100 dark:border-white/10 outline-none"
+                    className="w-full p-2.5 rounded-md bg-[#0B0B0B] text-xs text-[#F5F5F5] placeholder-[#737373] border border-[#292929] outline-none"
                   />
 
-                  <div className="flex items-center justify-between gap-2 text-xs pt-1">
-                    <span className="text-[#64748B]">Updated {formatRelativeDate(item.updatedAt)}</span>
-                    <div className="flex items-center gap-2">
+                  <div className="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[#292929]">
+                    <span className="text-[#737373]">Updated {formatRelativeDate(item.updatedAt)}</span>
+                    <div className="flex items-center gap-3">
                       <a
                         href={item.issueUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#6D5DFB] hover:underline flex items-center gap-1"
+                        className="text-[#CCCCCC] hover:text-[#F5F5F5] hover:underline flex items-center gap-1"
                       >
                         Issue <ExternalLink className="w-3 h-3" />
                       </a>
@@ -571,17 +566,17 @@ export function ContributionsPage() {
                           href={item.pullRequestUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-[#22C55E] hover:underline flex items-center gap-1"
+                          className="text-emerald-400 hover:underline flex items-center gap-1"
                         >
                           PR <ExternalLink className="w-3 h-3" />
                         </a>
                       )}
                       <button
                         onClick={() => handleDelete(item.documentId)}
-                        className="p-1.5 rounded-lg text-rose-500 hover:bg-rose-500/10"
+                        className="p-1 rounded text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                         aria-label="Delete contribution"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
                   </div>
@@ -614,13 +609,13 @@ export function ContributionsPage() {
               required
             />
             <div className="col-span-2">
-              <label className="block text-xs font-semibold uppercase text-[#64748B] mb-1.5">
+              <label className="block text-xs font-medium text-[#999999] mb-1.5">
                 Status
               </label>
               <select
                 value={status}
                 onChange={(e) => setStatus(e.target.value as ContributionStatus)}
-                className="w-full rounded-xl bg-white dark:bg-[#17152D] border border-purple-200 dark:border-purple-500/30 px-3 py-2.5 text-sm"
+                className="w-full rounded-lg bg-[#0B0B0B] border border-[#292929] px-3 py-2 text-xs text-[#F5F5F5]"
               >
                 {CONTRIBUTION_STATUSES.map((s) => (
                   <option key={s} value={s}>
@@ -654,7 +649,7 @@ export function ContributionsPage() {
           />
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold uppercase text-[#64748B] mb-1.5">
+              <label className="block text-xs font-medium text-[#999999] mb-1.5">
                 Test Result Status
               </label>
               <select
@@ -662,7 +657,7 @@ export function ContributionsPage() {
                 onChange={(e) =>
                   setTestResultStatus(e.target.value as 'not-run' | 'passed' | 'failed')
                 }
-                className="w-full rounded-xl bg-white dark:bg-[#17152D] border border-purple-200 dark:border-purple-500/30 px-3 py-2 text-sm"
+                className="w-full rounded-lg bg-[#0B0B0B] border border-[#292929] px-3 py-2 text-xs text-[#F5F5F5]"
               >
                 <option value="not-run">Not Run</option>
                 <option value="passed">Passed</option>
@@ -680,14 +675,14 @@ export function ContributionsPage() {
             />
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase text-[#64748B] mb-1.5">
+            <label className="block text-xs font-medium text-[#999999] mb-1.5">
               Notes
             </label>
             <textarea
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full rounded-xl bg-white dark:bg-[#17152D] border border-purple-200 dark:border-purple-500/30 p-3 text-sm outline-none"
+              className="w-full rounded-lg bg-[#0B0B0B] border border-[#292929] p-3 text-xs text-[#F5F5F5] outline-none"
             />
           </div>
           <div className="flex justify-end gap-2">

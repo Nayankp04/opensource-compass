@@ -6,7 +6,7 @@ import {
   FileText,
   FolderGit2,
   Search,
-  Sparkles,
+  Terminal,
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -108,26 +108,25 @@ export function SavedItemsPage() {
 
   return (
     <DashboardLayout
-      title="Saved Repositories & Collection"
-      subtitle="Personal Firestore-backed collection of repositories, issues, learning resources, and AI implementation plans with notes and status tracking."
+      title="Saved Collection"
+      subtitle="Personal Firestore-backed collection of repositories, issues, learning resources, and AI implementation plans."
     >
-      <div className="space-y-6">
-        {/* Search & Filters */}
-        <div className="glass-card rounded-3xl p-4 flex flex-wrap items-center gap-3">
+      <div className="space-y-5">
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-4 flex flex-wrap items-center gap-2.5">
           <div className="flex-1 min-w-[220px] relative">
-            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#737373] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search saved repositories, issues, plans, or notes..."
-              className="w-full pl-9 pr-3 py-2 text-sm rounded-xl reading-surface outline-none focus:border-[#FFB347]"
+              className="w-full pl-8 pr-3 py-2 text-xs rounded-lg bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
             />
           </div>
 
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as typeof typeFilter)}
-            className="px-3 py-2 text-xs rounded-xl reading-surface outline-none"
+            className="px-3 py-2 text-xs rounded-lg bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
           >
             <option value="all">All Types</option>
             <option value="repos">Repositories ({savedRepositories.length})</option>
@@ -138,7 +137,7 @@ export function SavedItemsPage() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-3 py-2 text-xs rounded-xl reading-surface outline-none"
+            className="px-3 py-2 text-xs rounded-lg bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
           >
             <option value="all">All Statuses</option>
             {SAVED_STATUSES.map((s) => (
@@ -149,16 +148,15 @@ export function SavedItemsPage() {
           </select>
         </div>
 
-        {/* Saved Repositories */}
         {(typeFilter === 'all' || typeFilter === 'repos') && (
           <section className="space-y-3">
-            <h2 className="text-base font-extrabold flex items-center gap-2">
-              <FolderGit2 className="w-4 h-4 text-[#FFB347]" />
+            <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+              <FolderGit2 className="w-4 h-4 text-[#999999]" />
               Saved Repositories ({filteredRepos.length})
             </h2>
 
             {filteredRepos.length === 0 ? (
-              <div className="glass-card rounded-3xl p-6 text-sm text-[#64748B] dark:text-slate-400">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-6 text-xs text-[#999999]">
                 No saved repositories matched. Bookmark repositories in Explore Repositories.
               </div>
             ) : (
@@ -166,7 +164,7 @@ export function SavedItemsPage() {
                 {filteredRepos.map((repo) => (
                   <div
                     key={repo.documentId}
-                    className="glass-card rounded-3xl p-5 space-y-3"
+                    className="rounded-lg border border-[#292929] bg-[#151515] p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
@@ -174,12 +172,12 @@ export function SavedItemsPage() {
                           href={repo.repositoryUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-bold text-sm text-[#FFB347] hover:underline flex items-center gap-1"
+                          className="font-medium text-xs text-[#F5F5F5] hover:underline flex items-center gap-1"
                         >
                           {repo.fullName}
-                          <ExternalLink className="w-3 h-3" />
+                          <ExternalLink className="w-3 h-3 text-[#999999]" />
                         </a>
-                        <p className="text-xs text-[#64748B] dark:text-slate-300 mt-1 line-clamp-2">
+                        <p className="text-xs text-[#999999] mt-1 line-clamp-2">
                           {repo.description || 'Bookmarked repository'}
                         </p>
                       </div>
@@ -194,20 +192,20 @@ export function SavedItemsPage() {
                             toast.error(extractErrorMessage(err));
                           }
                         }}
-                        className="p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                         aria-label="Remove saved repository"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <select
                         value={repo.itemStatus || 'Bookmarked'}
                         onChange={(e) =>
                           void handleSaveRepoMeta(repo.documentId, undefined, e.target.value as SavedItemStatus)
                         }
-                        className="px-2.5 py-1 rounded-xl text-xs font-semibold reading-surface outline-none"
+                        className="px-2.5 py-1 rounded-md text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       >
                         {SAVED_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -217,13 +215,13 @@ export function SavedItemsPage() {
                       </select>
                       <Link
                         to={`/issues?repo=${encodeURIComponent(repo.fullName)}`}
-                        className="text-xs font-semibold text-cyan-300 hover:underline"
+                        className="text-xs text-[#CCCCCC] hover:text-[#F5F5F5] hover:underline"
                       >
                         Find Issues
                       </Link>
                       <Link
                         to={`/ai-assistant?mode=understand-repo&repo=${encodeURIComponent(repo.fullName)}`}
-                        className="text-xs font-semibold text-[#FFB347] hover:underline"
+                        className="text-xs text-[#F5F5F5] hover:underline"
                       >
                         AI Understand
                       </Link>
@@ -236,7 +234,7 @@ export function SavedItemsPage() {
                           setNotesDraft((prev) => ({ ...prev, [repo.documentId]: e.target.value }))
                         }
                         placeholder="Add personal notes..."
-                        className="flex-1 px-3 py-1.5 rounded-xl text-xs reading-surface outline-none"
+                        className="flex-1 px-3 py-1.5 rounded-lg text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
                       />
                       <Button
                         size="sm"
@@ -258,16 +256,15 @@ export function SavedItemsPage() {
           </section>
         )}
 
-        {/* Saved Issues */}
         {(typeFilter === 'all' || typeFilter === 'issues') && (
           <section className="space-y-3">
-            <h2 className="text-base font-extrabold flex items-center gap-2">
-              <Bookmark className="w-4 h-4 text-cyan-400" />
+            <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+              <Bookmark className="w-4 h-4 text-[#999999]" />
               Saved Issues ({filteredIssues.length})
             </h2>
 
             {filteredIssues.length === 0 ? (
-              <div className="glass-card rounded-3xl p-6 text-sm text-[#64748B] dark:text-slate-400">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-6 text-xs text-[#999999]">
                 No saved issues matched. Bookmark issues from Find Issues to organize them here.
               </div>
             ) : (
@@ -275,21 +272,21 @@ export function SavedItemsPage() {
                 {filteredIssues.map((issue) => (
                   <div
                     key={issue.documentId}
-                    className="glass-card rounded-3xl p-5 space-y-3"
+                    className="rounded-lg border border-[#292929] bg-[#151515] p-4 space-y-3"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs font-bold text-[#FFB347]">
+                        <p className="text-[11px] font-mono text-[#999999]">
                           {issue.repositoryName} #{issue.issueNumber}
                         </p>
                         <a
                           href={issue.issueUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="font-bold text-sm hover:underline flex items-center gap-1"
+                          className="font-medium text-xs text-[#F5F5F5] hover:underline flex items-center gap-1 mt-0.5"
                         >
                           {issue.issueTitle}
-                          <ExternalLink className="w-3 h-3 shrink-0" />
+                          <ExternalLink className="w-3 h-3 shrink-0 text-[#999999]" />
                         </a>
                       </div>
                       <button
@@ -302,20 +299,20 @@ export function SavedItemsPage() {
                             toast.error(extractErrorMessage(err));
                           }
                         }}
-                        className="p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                         aria-label="Remove saved issue"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <select
                         value={issue.itemStatus || 'Bookmarked'}
                         onChange={(e) =>
                           void handleSaveIssueMeta(issue.documentId, undefined, e.target.value as SavedItemStatus)
                         }
-                        className="px-2.5 py-1 rounded-xl text-xs font-semibold reading-surface outline-none"
+                        className="px-2.5 py-1 rounded-md text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       >
                         {SAVED_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -325,9 +322,9 @@ export function SavedItemsPage() {
                       </select>
                       <Link
                         to={`/ai-assistant?repo=${encodeURIComponent(issue.repositoryName)}&issue=${issue.issueNumber}`}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#FFB347] hover:underline"
+                        className="inline-flex items-center gap-1 text-xs text-[#F5F5F5] hover:underline"
                       >
-                        <Sparkles className="w-3.5 h-3.5" /> Solve in AI Assistant
+                        <Terminal className="w-3.5 h-3.5 text-[#999999]" /> Solve in AI
                       </Link>
                     </div>
 
@@ -338,7 +335,7 @@ export function SavedItemsPage() {
                           setNotesDraft((prev) => ({ ...prev, [issue.documentId]: e.target.value }))
                         }
                         placeholder="Add personal notes..."
-                        className="flex-1 px-3 py-1.5 rounded-xl text-xs reading-surface outline-none"
+                        className="flex-1 px-3 py-1.5 rounded-lg text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
                       />
                       <Button
                         size="sm"
@@ -360,29 +357,28 @@ export function SavedItemsPage() {
           </section>
         )}
 
-        {/* Saved Learning Resources & AI Implementation Plans */}
         {(typeFilter === 'all' || typeFilter === 'resources') && (
           <section className="space-y-3">
-            <h2 className="text-base font-extrabold flex items-center gap-2">
-              <FileText className="w-4 h-4 text-emerald-400" />
+            <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+              <FileText className="w-4 h-4 text-[#999999]" />
               Saved Learning Resources &amp; AI Implementation Plans ({filteredResources.length})
             </h2>
 
             {filteredResources.length === 0 ? (
-              <div className="glass-card rounded-3xl p-6 text-sm text-[#64748B] dark:text-slate-400">
-                Save stages from Learning Roadmap or implementation plans from AI Assistant to review them here.
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-6 text-xs text-[#999999]">
+                Save stages from Learning Roadmap or implementation plans from AI Workflow to review them here.
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredResources.map((res) => (
-                  <div key={res.documentId} className="glass-card rounded-3xl p-5 space-y-3">
+                  <div key={res.documentId} className="rounded-lg border border-[#292929] bg-[#151515] p-4 space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-white/10 text-[#FFB347]">
-                          <BookOpen className="w-3 h-3" />
+                        <span className="inline-flex items-center gap-1 text-[10px] font-medium uppercase px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">
+                          <BookOpen className="w-3 h-3 text-[#999999]" />
                           {res.kind === 'implementation-plan' ? 'AI Implementation Plan' : 'Learning Resource'}
                         </span>
-                        <h3 className="font-bold text-sm mt-1">{res.title}</h3>
+                        <h3 className="font-medium text-xs text-[#F5F5F5] mt-1.5">{res.title}</h3>
                       </div>
                       <button
                         onClick={async () => {
@@ -394,24 +390,24 @@ export function SavedItemsPage() {
                             toast.error(extractErrorMessage(err));
                           }
                         }}
-                        className="p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 cursor-pointer"
+                        className="p-1.5 rounded-md text-rose-400 hover:bg-rose-500/10 cursor-pointer"
                         aria-label="Remove saved resource"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
-                    <p className="text-xs whitespace-pre-wrap text-[#64748B] dark:text-slate-300 line-clamp-4">
+                    <p className="text-xs whitespace-pre-wrap text-[#999999] line-clamp-4">
                       {res.content}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2.5">
                       <select
                         value={res.itemStatus || 'Bookmarked'}
                         onChange={(e) =>
                           void handleSaveResourceMeta(res.documentId, undefined, e.target.value as SavedItemStatus)
                         }
-                        className="px-2.5 py-1 rounded-xl text-xs font-semibold reading-surface outline-none"
+                        className="px-2.5 py-1 rounded-md text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] outline-none"
                       >
                         {SAVED_STATUSES.map((s) => (
                           <option key={s} value={s}>
@@ -424,7 +420,7 @@ export function SavedItemsPage() {
                           href={res.url}
                           target="_blank"
                           rel="noreferrer"
-                          className="text-xs font-semibold text-cyan-300 hover:underline flex items-center gap-1"
+                          className="text-xs text-[#CCCCCC] hover:text-[#F5F5F5] hover:underline flex items-center gap-1"
                         >
                           Open Link <ExternalLink className="w-3 h-3" />
                         </a>
@@ -438,7 +434,7 @@ export function SavedItemsPage() {
                           setNotesDraft((prev) => ({ ...prev, [res.documentId]: e.target.value }))
                         }
                         placeholder="Add personal notes..."
-                        className="flex-1 px-3 py-1.5 rounded-xl text-xs reading-surface outline-none"
+                        className="flex-1 px-3 py-1.5 rounded-lg text-xs bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
                       />
                       <Button
                         size="sm"

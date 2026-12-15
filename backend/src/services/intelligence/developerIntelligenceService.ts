@@ -248,7 +248,7 @@ export const developerIntelligenceService = {
       let overallConfidence = repoAnalysis.repositories.length > 0 ? 0.68 : 0.35;
       let aiSummary = '';
 
-      if (aiStatus.activeProvider === 'groq' && groqIntelligenceService.isConfigured()) {
+      if (aiStatus.activeProvider !== 'mock' && aiStatus.hasConfiguredProvider) {
         const groqResult = await groqIntelligenceService.analyzeDeveloperProfileWithGroq({
           username: ghUser.login,
           bio: ghUser.bio ?? undefined,

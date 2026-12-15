@@ -3,7 +3,12 @@
 ## 1. Prerequisites
 - Node.js 20+ and npm 10+
 - GitHub OAuth App (`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`, callback `http://localhost:5000/api/auth/github/callback` locally)
-- GroqCloud API key (`GROQ_API_KEY`, default model `openai/gpt-oss-20b`) — **sole AI reasoning engine** (no Gemini/OpenAI/xAI/Claude fallback)
+- **Multi-Provider AI Routing (Free-Tier Only by Default)**:
+  - Primary: **GroqCloud** (`GROQ_API_KEY`, default model `openai/gpt-oss-20b`)
+  - First Backup: **OpenRouter** (`OPENROUTER_API_KEY`, default free router `openrouter/free` or explicit `:free` models)
+  - Second Backup: **Google Gemini** (`GEMINI_API_KEY`, default free-tier model `gemini-2.5-flash`)
+  - Additional Configurable Free Provider (optional): `EXTRA_FREE_PROVIDER_*` with `EXTRA_FREE_PROVIDER_APPROVED_FREE=true`
+  - Controls: `AI_PRIMARY_PROVIDER=groq`, `AI_FALLBACK_ENABLED=true`, `AI_FREE_MODELS_ONLY=true`, `AI_MAX_RETRIES=2`
 - Optional: Firebase project (Firestore persistence for `developer_profiles`, `agent_conversations`, `contributions`, `repository_indexes`)
 - Optional: Personal Access Token (`GITHUB_TOKEN`) or dedicated embedding endpoint (`EMBEDDING_API_KEY`)
 

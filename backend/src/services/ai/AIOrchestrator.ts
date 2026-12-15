@@ -17,6 +17,7 @@ import { vectorStoreProvider } from '../rag/vectorStoreProvider';
 import { ApiError } from '../../utils/ApiError';
 import { ScalableTtlCache, SingleFlightCoalescer } from '../../utils/scalableCache';
 import { AIProvider } from './AIProvider';
+import { aiRouter } from './aiRouter';
 import {
   GroqChatMessage,
   groqIntelligenceService,
@@ -71,14 +72,14 @@ function selectCompactVerifiedPaths(
 
 function resolveActiveProvider(): AIProvider {
   const status = getAIStatusConfig();
-  if (status.activeProvider === 'groq' && groqIntelligenceService.isConfigured()) {
-    return groqIntelligenceService;
-  }
   if (status.activeProvider === 'mock') {
     return new MockAIProvider();
   }
+  if (status.hasConfiguredProvider || groqIntelligenceService.isConfigured()) {
+    return groqIntelligenceService;
+  }
   throw ApiError.serviceUnavailable(
-    'GroqCloud API is not configured. Set GROQ_API_KEY in backend/.env (or AI_PROVIDER=mock strictly for automated tests). External LLM fallbacks are disabled.',
+    'No free-tier AI provider is configured. Set GROQ_API_KEY (and optional OPENROUTER_API_KEY / GEMINI_API_KEY backups) on the backend.',
   );
 }
 
@@ -105,6 +106,7 @@ export const aiOrchestrator = {
     return {
       ...getAIStatusConfig(),
       usage: groqIntelligenceService.getUsageMetrics(),
+      failover: aiRouter.getTelemetry(),
     };
   },
 
@@ -555,6 +557,7 @@ export const aiOrchestrator = {
       answer = await groqIntelligenceService.chat(messages, {
         temperature: 0.15,
         maxTokens: 4096,
+        taskType: 'rag_chat',
       });
 
       if (hasFullTree && verifiedTreePaths.length > 0) {
@@ -620,7 +623,7 @@ export const aiOrchestrator = {
       providerUsed:
         provider instanceof MockAIProvider
           ? provider.name
-          : `groq (${getAIStatusConfig().model})`,
+          : groqIntelligenceService.getLastRoutedProvider().label,
       isDemoResponse: provider.isDemo,
     };
     if (canCacheChat && cacheKey) {

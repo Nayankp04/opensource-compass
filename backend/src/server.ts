@@ -17,8 +17,8 @@ const server = app.listen(env.PORT, '0.0.0.0', 4096, () => {
     baseUrl: aiStatus.baseUrl,
   });
 
-  if (!aiStatus.groqConfigured && env.NODE_ENV !== 'test') {
-    logger.warn('GROQ_API_KEY is missing in environment; AI reasoning routes will return 503 until configured.');
+  if (!aiStatus.hasConfiguredProvider && env.NODE_ENV !== 'test') {
+    logger.warn('No AI provider API key is configured in environment; AI reasoning routes will return 503 until GROQ_API_KEY, OPENROUTER_API_KEY, or GEMINI_API_KEY is set.');
   }
 
   if (isFirebaseConfigured && env.NODE_ENV !== 'test') {

@@ -13,11 +13,32 @@ export interface GroqUsageMetrics {
 }
 
 export interface AIStatusConfig {
-  activeProvider: 'groq' | 'mock' | 'unconfigured';
+  activeProvider: 'groq' | 'openrouter' | 'gemini' | 'custom_free' | 'mock' | 'unconfigured';
+  hasConfiguredProvider?: boolean;
   groqConfigured: boolean;
+  openRouterConfigured?: boolean;
+  geminiConfigured?: boolean;
+  fallbackEnabled?: boolean;
+  freeModelsOnly?: boolean;
   embeddingMode: 'semantic' | 'lexical';
   model: string;
   baseUrl: string;
+  configuredProviders?: Array<{
+    id: string;
+    displayName: string;
+    configured: boolean;
+    model: string | null;
+    freeOnlyApproved: boolean;
+    inCooldown: boolean;
+  }>;
+  failover?: {
+    activeProviderUsed: string;
+    activeModelUsed: string;
+    fallbackAttempts: number;
+    fallbackSuccesses: number;
+    lastFallbackUsed: boolean;
+    lastFailureReason: string | null;
+  };
   usage?: GroqUsageMetrics;
 }
 

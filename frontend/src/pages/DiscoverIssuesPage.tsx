@@ -142,52 +142,50 @@ export function DiscoverIssuesPage() {
   return (
     <DashboardLayout
       title="Find Issues"
-      subtitle="Skill-matched open GitHub issues categorized as Good Match, Learning Opportunity, or Advanced — analyzing issue body beyond labels."
+      subtitle="Skill-matched open GitHub issues categorized as Good Match, Learning Opportunity, or Advanced — inspecting issue content beyond labels."
     >
-      <div className="space-y-6">
-        {/* Method B: Paste GitHub Repository URL */}
-        <div className="glass-card rounded-3xl p-5 space-y-3">
+      <div className="space-y-5">
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold flex items-center gap-2">
-              <Link2 className="w-4 h-4 text-[#FFB347]" />
-              Method B: Inspect Open Issues From Any GitHub Repository URL
+            <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+              <Link2 className="w-4 h-4 text-[#999999]" />
+              Inspect Open Issues From Any GitHub Repository URL
             </h2>
-            <span className="text-[11px] text-[#64748B] dark:text-slate-400">
-              Validates the URL, fetches real open GitHub issues, and detects misleading labels.
+            <span className="text-[11px] text-[#737373]">
+              Fetches live open GitHub issues and detects misleading labels.
             </span>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               value={repoUrlInput}
               onChange={(e) => setRepoUrlInput(e.target.value)}
-              placeholder="Paste a GitHub repository URL to discover suitable issues (e.g. https://github.com/expressjs/express)"
-              className="flex-1 px-4 py-2.5 rounded-2xl reading-surface text-sm outline-none focus:border-[#FFB347]"
+              placeholder="Paste a GitHub repository URL (e.g. https://github.com/expressjs/express)"
+              className="flex-1 px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#292929] text-xs text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
             />
-            <Button loading={loading && discoveryMode === 'repo-url'} onClick={() => void fetchRepoUrlIssues()}>
+            <Button size="sm" loading={loading && discoveryMode === 'repo-url'} onClick={() => void fetchRepoUrlIssues()}>
               Fetch Repository Issues
             </Button>
           </div>
         </div>
 
-        {/* Switch between Recommended vs Filter Search */}
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#292929] bg-[#111111] p-1 w-fit">
           <button
             onClick={() => void loadRecommendedIssues()}
-            className={`px-4 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
               discoveryMode === 'recommended'
-                ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08]'
-                : 'glass-card text-[#64748B] dark:text-slate-300'
+                ? 'bg-[#F5F5F5] text-[#050505]'
+                : 'text-[#999999] hover:text-[#F5F5F5]'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            Method A: From Recommended Repositories
+            From Recommended Repositories
           </button>
           <button
             onClick={() => void runSearch(1)}
-            className={`px-4 py-2 rounded-2xl text-xs font-bold transition cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
               discoveryMode === 'search'
-                ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08]'
-                : 'glass-card text-[#64748B] dark:text-slate-300'
+                ? 'bg-[#F5F5F5] text-[#050505]'
+                : 'text-[#999999] hover:text-[#F5F5F5]'
             }`}
           >
             Global GitHub Issue Search
@@ -202,7 +200,7 @@ export function DiscoverIssuesPage() {
         />
 
         {isDemoFallback && (
-          <div className="p-3.5 rounded-2xl glass-card border-amber-500/40 text-xs text-amber-800 dark:text-amber-300">
+          <div className="p-3.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-xs text-amber-200">
             GitHub issue search API was rate-limited or unreachable. Displaying clearly labeled{' '}
             <strong>Sample Demo Issues</strong>.
           </div>
@@ -216,23 +214,23 @@ export function DiscoverIssuesPage() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
               <CardSkeleton key={i} />
             ))}
           </div>
         ) : issues.length === 0 ? (
-          <div className="glass-card rounded-3xl p-10 text-center text-sm text-[#64748B]">
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-10 text-center text-xs text-[#999999]">
             No open issues matched those criteria. Try another repository URL or broaden your filters.
           </div>
         ) : (
           <>
-            <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+            <div className="text-xs text-[#999999]">
               Showing {issues.length} scored open issues
               {discoveryMode === 'search' ? ` (Total GitHub matches: ${totalCount.toLocaleString()})` : ''}
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {issues.map((issue) => (
                 <IssueCard
                   key={issue.id}
@@ -270,7 +268,7 @@ export function DiscoverIssuesPage() {
                 >
                   Previous
                 </Button>
-                <span className="text-xs font-semibold">Page {page}</span>
+                <span className="text-xs font-medium text-[#CCCCCC]">Page {page}</span>
                 <Button
                   variant="secondary"
                   size="sm"

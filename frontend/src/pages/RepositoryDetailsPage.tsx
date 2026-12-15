@@ -22,7 +22,6 @@ import { Button } from '../components/common/Button';
 import { Loader } from '../components/common/Loader';
 import { ErrorState } from '../components/common/ErrorState';
 import { ReadinessPanel, getReadinessBadgeClasses } from '../components/common/ReadinessPanel';
-import { TiltCard } from '../components/animations/TiltCard';
 import { useAuth } from '../hooks/useAuth';
 import { useUserContext } from '../context/UserContext';
 import { aiService } from '../services/aiService';
@@ -169,10 +168,10 @@ export function RepositoryDetailsPage() {
       title={fullName}
       subtitle="Repository intelligence, README, file structure, good first issues, and AI readiness."
     >
-      <div className="space-y-6">
+      <div className="space-y-5">
         <div className="flex items-center justify-between gap-3">
           <Link to="/repositories">
-            <Button variant="ghost" size="sm" icon={<ArrowLeft className="w-4 h-4" />}>
+            <Button variant="ghost" size="sm" icon={<ArrowLeft className="w-3.5 h-3.5" />}>
               Back to Repositories
             </Button>
           </Link>
@@ -183,32 +182,31 @@ export function RepositoryDetailsPage() {
 
         {repoData && (
           <>
-            {/* Hero Summary Glass Card */}
-            <div className="glass-card gradient-border-subtle rounded-3xl p-6 space-y-5">
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                 <div className="space-y-3 min-w-0">
                   <div className="flex items-center gap-3">
                     <img
                       src={repoData.owner.avatarUrl || 'https://avatars.githubusercontent.com/u/583231?v=4'}
                       alt={repoData.owner.login}
-                      className="w-12 h-12 rounded-2xl border border-white/80 shadow-md"
+                      className="w-10 h-10 rounded-lg border border-[#292929]"
                     />
                     <div className="min-w-0">
-                      <h1 className="text-xl sm:text-2xl font-extrabold truncate">{repoData.fullName}</h1>
-                      <p className="text-xs text-[#64748B] dark:text-slate-400">
-                        Default branch: <code>{repoData.defaultBranch}</code> · License:{' '}
+                      <h1 className="text-lg font-medium text-[#F5F5F5] truncate">{repoData.fullName}</h1>
+                      <p className="text-xs text-[#999999]">
+                        Default branch: <code className="text-[#CCCCCC]">{repoData.defaultBranch}</code> · License:{' '}
                         {repoData.license || 'Open Source'} · Updated {formatRelativeDate(repoData.updatedAt)}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#17152D] dark:text-slate-200 max-w-3xl leading-relaxed">
+                  <p className="text-xs text-[#CCCCCC] max-w-3xl leading-relaxed">
                     {repoData.description || 'No description provided by maintainer.'}
                   </p>
 
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {typeof repoData.matchScore === 'number' && (
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-[#8B5CF6] to-[#6D28D9] text-white shadow-sm">
+                      <span className="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[#F5F5F5] text-[#050505]">
                         {repoData.matchScore <= 1
                           ? Math.round(repoData.matchScore * 100)
                           : Math.round(repoData.matchScore)}
@@ -217,12 +215,12 @@ export function RepositoryDetailsPage() {
                     )}
                     {details && (
                       <>
-                        <span className="px-3 py-1 rounded-full text-xs font-bold capitalize bg-purple-500/12 text-[#6D28D9] dark:text-purple-300">
+                        <span className="px-2.5 py-0.5 rounded-md text-xs capitalize bg-[#151515] border border-[#292929] text-[#CCCCCC]">
                           {details.estimatedComplexity} complexity
                         </span>
                         {details.readiness && (
                           <span
-                            className={`px-3 py-1 rounded-full text-xs font-bold border ${getReadinessBadgeClasses(
+                            className={`px-2.5 py-0.5 rounded-md text-xs font-medium border ${getReadinessBadgeClasses(
                               details.readiness.status
                             )}`}
                           >
@@ -234,7 +232,7 @@ export function RepositoryDetailsPage() {
                     {repoData.topics.slice(0, 6).map((t) => (
                       <span
                         key={t}
-                        className="px-2.5 py-1 rounded-full text-xs bg-white/75 dark:bg-white/10 text-[#64748B] dark:text-slate-300 border border-white/80 dark:border-white/10"
+                        className="px-2 py-0.5 rounded-md text-xs bg-[#151515] border border-[#292929] text-[#999999]"
                       >
                         #{t}
                       </span>
@@ -242,9 +240,10 @@ export function RepositoryDetailsPage() {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5 shrink-0">
+                <div className="flex flex-wrap gap-2 shrink-0">
                   <Button
-                    icon={<Play className="w-4 h-4" />}
+                    size="sm"
+                    icon={<Play className="w-3.5 h-3.5" />}
                     onClick={() => {
                       const targetIssue = goodFirstIssues[0] || issues[0];
                       if (targetIssue) {
@@ -259,73 +258,64 @@ export function RepositoryDetailsPage() {
                     Start Contributing
                   </Button>
                   <Button
+                    size="sm"
                     variant="secondary"
                     onClick={handleSave}
-                    icon={<Bookmark className="w-4 h-4" />}
+                    icon={<Bookmark className="w-3.5 h-3.5" />}
                   >
                     {isSaved ? 'Saved' : 'Save Repo'}
                   </Button>
                   <a href={repoData.htmlUrl} target="_blank" rel="noreferrer">
-                    <Button variant="secondary" icon={<ExternalLink className="w-4 h-4" />}>
+                    <Button size="sm" variant="secondary" icon={<ExternalLink className="w-3.5 h-3.5" />}>
                       GitHub
                     </Button>
                   </a>
                 </div>
               </div>
 
-              {/* 3D Metric Row */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-                <TiltCard intensity={4}>
-                  <div className="p-3.5 rounded-2xl reading-surface text-center">
-                    <p className="text-lg font-extrabold flex items-center justify-center gap-1.5">
-                      <Star className="w-4 h-4 text-amber-500" />
-                      {formatCompactNumber(repoData.stargazersCount)}
-                    </p>
-                    <p className="text-[11px] text-[#64748B]">Stars</p>
-                  </div>
-                </TiltCard>
-                <TiltCard intensity={4}>
-                  <div className="p-3.5 rounded-2xl reading-surface text-center">
-                    <p className="text-lg font-extrabold flex items-center justify-center gap-1.5">
-                      <GitFork className="w-4 h-4 text-[#8B5CF6]" />
-                      {formatCompactNumber(repoData.forksCount)}
-                    </p>
-                    <p className="text-[11px] text-[#64748B]">Forks</p>
-                  </div>
-                </TiltCard>
-                <TiltCard intensity={4}>
-                  <div className="p-3.5 rounded-2xl reading-surface text-center">
-                    <p className="text-lg font-extrabold text-[#6D28D9] dark:text-[#22D3EE]">
-                      {repoData.openIssuesCount.toLocaleString()}
-                    </p>
-                    <p className="text-[11px] text-[#64748B]">Open Issues</p>
-                  </div>
-                </TiltCard>
-                <TiltCard intensity={4}>
-                  <div className="p-3.5 rounded-2xl reading-surface text-center">
-                    <p className="text-lg font-extrabold text-[#22C55E]">
-                      {goodFirstIssues.length}
-                    </p>
-                    <p className="text-[11px] text-[#64748B]">Beginner-Friendly Open</p>
-                  </div>
-                </TiltCard>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#292929]">
+                <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] text-center">
+                  <p className="text-base font-mono font-medium text-[#F5F5F5] flex items-center justify-center gap-1.5">
+                    <Star className="w-3.5 h-3.5 text-[#999999]" />
+                    {formatCompactNumber(repoData.stargazersCount)}
+                  </p>
+                  <p className="text-[11px] text-[#999999]">Stars</p>
+                </div>
+                <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] text-center">
+                  <p className="text-base font-mono font-medium text-[#F5F5F5] flex items-center justify-center gap-1.5">
+                    <GitFork className="w-3.5 h-3.5 text-[#999999]" />
+                    {formatCompactNumber(repoData.forksCount)}
+                  </p>
+                  <p className="text-[11px] text-[#999999]">Forks</p>
+                </div>
+                <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] text-center">
+                  <p className="text-base font-mono font-medium text-[#F5F5F5]">
+                    {repoData.openIssuesCount.toLocaleString()}
+                  </p>
+                  <p className="text-[11px] text-[#999999]">Open Issues</p>
+                </div>
+                <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] text-center">
+                  <p className="text-base font-mono font-medium text-emerald-400">
+                    {goodFirstIssues.length}
+                  </p>
+                  <p className="text-[11px] text-[#999999]">Beginner-Friendly Open</p>
+                </div>
               </div>
             </div>
 
-            {/* Match Explanation & Readiness */}
             {details && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div className="lg:col-span-6 glass-card rounded-3xl p-5 space-y-3">
-                  <h2 className="text-sm font-bold flex items-center gap-2 text-[#6D28D9] dark:text-[#22D3EE]">
-                    <Sparkles className="w-4 h-4" />
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div className="lg:col-span-6 rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+                  <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-[#999999]" />
                     Why This Repository Matches You
                   </h2>
-                  <p className="text-sm text-[#17152D] dark:text-slate-200">{details.explanation}</p>
+                  <p className="text-xs text-[#CCCCCC] leading-relaxed">{details.explanation}</p>
                   <div className="flex flex-wrap gap-1.5 text-xs">
                     {details.matchingSkills.map((s) => (
                       <span
                         key={s}
-                        className="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold"
+                        className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px]"
                       >
                         ✓ {s}
                       </span>
@@ -333,13 +323,13 @@ export function RepositoryDetailsPage() {
                     {details.missingSkills.map((s) => (
                       <span
                         key={s}
-                        className="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold"
+                        className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px]"
                       >
                         + Missing: {s}
                       </span>
                     ))}
                   </div>
-                  <ul className="list-disc list-inside text-xs text-[#64748B] dark:text-slate-300 space-y-1">
+                  <ul className="list-disc list-inside text-xs text-[#999999] space-y-1">
                     {details.supportingEvidence.map((ev, idx) => (
                       <li key={idx}>{ev}</li>
                     ))}
@@ -354,23 +344,22 @@ export function RepositoryDetailsPage() {
               </div>
             )}
 
-            {/* Languages, Contributors & AI Repository Analysis */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-              <div className="glass-card rounded-3xl p-5 space-y-3">
-                <h2 className="text-sm font-bold">Languages &amp; Technologies</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+                <h2 className="text-xs font-medium text-[#F5F5F5]">Languages &amp; Technologies</h2>
                 {languageEntries.length > 0 ? (
                   <div className="space-y-2.5">
                     {languageEntries.slice(0, 6).map(([lang, bytes]) => {
                       const pct = Math.max(1, Math.round((bytes / totalLangBytes) * 100));
                       return (
                         <div key={lang} className="space-y-1 text-xs">
-                          <div className="flex justify-between font-medium">
+                          <div className="flex justify-between text-[#CCCCCC]">
                             <span>{lang}</span>
-                            <span>{pct}%</span>
+                            <span className="font-mono">{pct}%</span>
                           </div>
-                          <div className="h-2 rounded-full bg-purple-200/60 dark:bg-white/10 overflow-hidden">
+                          <div className="h-1.5 rounded-full bg-[#1C1C1C] overflow-hidden">
                             <div
-                              className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]"
+                              className="h-full rounded-full bg-[#CCCCCC]"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -379,15 +368,15 @@ export function RepositoryDetailsPage() {
                     })}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#999999]">
                     Primary language: {repoData.language || 'Unknown'}
                   </p>
                 )}
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-3">
-                <h2 className="text-sm font-bold flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#8B5CF6]" />
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+                <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <Users className="w-4 h-4 text-[#999999]" />
                   Top Contributors
                 </h2>
                 {contributors.length > 0 ? (
@@ -398,27 +387,27 @@ export function RepositoryDetailsPage() {
                         href={c.htmlUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl reading-surface text-xs hover:border-[#8B5CF6] transition"
+                        className="flex items-center gap-2 px-2.5 py-1 rounded-md bg-[#151515] border border-[#292929] text-xs text-[#F5F5F5] hover:border-[#4A4A4A] transition"
                       >
                         {c.avatarUrl && (
-                          <img src={c.avatarUrl} alt={c.login} className="w-5 h-5 rounded-full" />
+                          <img src={c.avatarUrl} alt={c.login} className="w-4 h-4 rounded-full" />
                         )}
-                        <span className="font-semibold">@{c.login}</span>
-                        <span className="text-[11px] text-[#64748B]">{c.contributions}</span>
+                        <span className="font-medium">@{c.login}</span>
+                        <span className="text-[11px] font-mono text-[#737373]">{c.contributions}</span>
                       </a>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#737373]">
                     Contributor metadata unavailable (rate limit or empty repo).
                   </p>
                 )}
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-3">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-bold flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-[#22D3EE]" />
+                  <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                    <Code2 className="w-4 h-4 text-[#999999]" />
                     AI Repository Analysis
                   </h2>
                   <Button
@@ -432,11 +421,11 @@ export function RepositoryDetailsPage() {
                   </Button>
                 </div>
                 {ragStatus ? (
-                  <div className="text-xs space-y-1.5 reading-surface p-3 rounded-2xl">
-                    <p className="font-semibold text-[#6D28D9] dark:text-[#22D3EE]">
+                  <div className="text-xs space-y-2 bg-[#151515] border border-[#292929] p-3 rounded-lg">
+                    <p className="font-medium text-[#F5F5F5]">
                       Indexed {ragStatus.indexedFiles}/{ragStatus.totalFilesScanned} files ({ragStatus.totalChunks} chunks)
                     </p>
-                    <p className="text-[#64748B]">
+                    <p className="text-[#999999]">
                       Context tokens: ~{ragStatus.totalContextTokens || 0} · Excluded {ragStatus.skippedFiles} non-source files
                     </p>
                     <Button
@@ -444,38 +433,37 @@ export function RepositoryDetailsPage() {
                       className="mt-1"
                       onClick={() => navigate(`/ai-assistant?repo=${encodeURIComponent(fullName)}`)}
                     >
-                      Open in AI Workspace
+                      Open in AI Workflow
                     </Button>
                   </div>
                 ) : (
-                  <p className="text-xs text-[#64748B]">
-                    Run selective RAG indexing to inspect source modules, symbol metadata, and jump directly into the AI Assistant.
+                  <p className="text-xs text-[#999999]">
+                    Run selective RAG indexing to inspect source modules, symbol metadata, and jump directly into the AI Workflow.
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Good First Issues & Open Issues */}
-            <section className="glass-card rounded-3xl p-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="text-base font-extrabold">Repository Issues</h2>
-                <div className="flex gap-2">
+            <section className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#292929]">
+                <h2 className="text-sm font-medium text-[#F5F5F5]">Repository Issues</h2>
+                <div className="flex gap-1.5">
                   <button
                     onClick={() => setIssueTab('good-first')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium border transition cursor-pointer ${
                       issueTab === 'good-first'
-                        ? 'bg-[#8B5CF6] text-white'
-                        : 'reading-surface text-[#64748B]'
+                        ? 'bg-[#F5F5F5] text-[#050505] border-[#F5F5F5]'
+                        : 'bg-[#151515] border-[#292929] text-[#999999] hover:text-[#F5F5F5]'
                     }`}
                   >
                     Good First / Help Wanted ({goodFirstIssues.length})
                   </button>
                   <button
                     onClick={() => setIssueTab('all')}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                    className={`px-3 py-1.5 rounded-md text-xs font-medium border transition cursor-pointer ${
                       issueTab === 'all'
-                        ? 'bg-[#8B5CF6] text-white'
-                        : 'reading-surface text-[#64748B]'
+                        ? 'bg-[#F5F5F5] text-[#050505] border-[#F5F5F5]'
+                        : 'bg-[#151515] border-[#292929] text-[#999999] hover:text-[#F5F5F5]'
                     }`}
                   >
                     All Open Issues ({issues.length})
@@ -484,7 +472,7 @@ export function RepositoryDetailsPage() {
               </div>
 
               {displayedIssues.length === 0 ? (
-                <p className="text-xs text-[#64748B]">
+                <p className="text-xs text-[#999999]">
                   No issues found in this filter. Switch tabs or browse via Find Issues.
                 </p>
               ) : (
@@ -497,14 +485,14 @@ export function RepositoryDetailsPage() {
                           state: { issue: iss },
                         })
                       }
-                      className="p-4 rounded-2xl reading-surface hover:border-[#8B5CF6] cursor-pointer transition space-y-2"
+                      className="p-3.5 rounded-lg bg-[#151515] border border-[#292929] hover:border-[#4A4A4A] cursor-pointer transition space-y-2"
                     >
                       <div className="flex items-start justify-between gap-2">
-                        <p className="text-sm font-bold leading-snug">
+                        <p className="text-xs font-medium text-[#F5F5F5] leading-snug">
                           #{iss.number} · {iss.title}
                         </p>
                         {iss.match && (
-                          <span className="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#8B5CF6]/15 text-[#6D28D9] dark:text-[#22D3EE]">
+                          <span className="shrink-0 px-2 py-0.5 rounded text-[11px] font-mono bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">
                             {iss.match.overallScore}%
                           </span>
                         )}
@@ -513,7 +501,7 @@ export function RepositoryDetailsPage() {
                         {iss.labels.slice(0, 3).map((l) => (
                           <span
                             key={l}
-                            className="px-2 py-0.5 rounded-full text-[10px] bg-purple-100/80 dark:bg-white/10 text-[#64748B] dark:text-slate-300"
+                            className="px-2 py-0.5 rounded text-[10px] bg-[#0B0B0B] border border-[#292929] text-[#999999]"
                           >
                             {l}
                           </span>
@@ -525,39 +513,38 @@ export function RepositoryDetailsPage() {
               )}
             </section>
 
-            {/* Repository Structure & Historical Intelligence */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="glass-card rounded-3xl p-5 space-y-3">
-                <h2 className="text-sm font-bold flex items-center gap-2">
-                  <FolderTree className="w-4 h-4 text-[#8B5CF6]" />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+                <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <FolderTree className="w-4 h-4 text-[#999999]" />
                   Repository Structure ({treeFiles.length} safe files)
                 </h2>
-                <div className="max-h-72 overflow-y-auto reading-surface rounded-2xl p-3 space-y-1">
+                <div className="max-h-72 overflow-y-auto bg-[#080808] border border-[#292929] rounded-lg p-2.5 space-y-1">
                   {treeFiles.length > 0 ? (
                     treeFiles.slice(0, 60).map((f) => (
                       <button
                         key={f.path}
                         onClick={() => navigate(`/ai-assistant?repo=${encodeURIComponent(fullName)}`)}
-                        className="w-full text-left flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-purple-100/60 dark:hover:bg-white/10 text-xs font-mono"
+                        className="w-full text-left flex items-center gap-2 px-2 py-1 rounded hover:bg-[#151515] text-xs font-mono text-[#CCCCCC] hover:text-[#F5F5F5] cursor-pointer"
                       >
-                        <FileCode2 className="w-3.5 h-3.5 text-[#22D3EE] shrink-0" />
+                        <FileCode2 className="w-3.5 h-3.5 text-[#737373] shrink-0" />
                         <span className="truncate">{f.path}</span>
                       </button>
                     ))
                   ) : (
-                    <p className="text-xs text-[#64748B]">File tree unavailable.</p>
+                    <p className="text-xs text-[#737373]">File tree unavailable.</p>
                   )}
                 </div>
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-3">
-                <h2 className="text-sm font-bold flex items-center gap-2">
-                  <History className="w-4 h-4 text-[#22D3EE]" />
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+                <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <History className="w-4 h-4 text-[#999999]" />
                   Historical Issue &amp; PR Patterns
                 </h2>
                 {history?.evidenceAvailable ? (
                   <div className="space-y-2.5 text-xs">
-                    <ul className="list-disc list-inside space-y-1 text-[#17152D] dark:text-slate-200">
+                    <ul className="list-disc list-inside space-y-1 text-[#CCCCCC]">
                       {history.resolutionPatterns.map((p, i) => (
                         <li key={i}>{p}</li>
                       ))}
@@ -568,33 +555,32 @@ export function RepositoryDetailsPage() {
                         href={pr.htmlUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="block p-2.5 rounded-xl reading-surface hover:border-[#8B5CF6]"
+                        className="block p-2.5 rounded-lg bg-[#151515] border border-[#292929] hover:border-[#4A4A4A]"
                       >
-                        <span className="font-semibold flex items-center gap-1.5">
-                          <GitPullRequest className="w-3.5 h-3.5 text-[#22C55E]" />
+                        <span className="font-medium text-[#F5F5F5] flex items-center gap-1.5">
+                          <GitPullRequest className="w-3.5 h-3.5 text-emerald-400" />
                           PR #{pr.number}: {pr.title}
                         </span>
                       </a>
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#737373]">
                     {history?.missingEvidence.join(' ') || 'Historical issue/PR evidence unavailable.'}
                   </p>
                 )}
               </div>
             </div>
 
-            {/* Clean Readable README */}
-            <section className="glass-card rounded-3xl p-6 space-y-3">
-              <h2 className="text-base font-extrabold">README</h2>
-              <div className="reading-surface rounded-2xl p-5 max-h-[460px] overflow-y-auto">
+            <section className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+              <h2 className="text-sm font-medium text-[#F5F5F5]">README</h2>
+              <div className="bg-[#080808] border border-[#292929] rounded-lg p-4 max-h-[440px] overflow-y-auto">
                 {readme ? (
-                  <pre className="whitespace-pre-wrap text-xs sm:text-sm text-[#17152D] dark:text-slate-200 leading-relaxed font-sans">
+                  <pre className="whitespace-pre-wrap text-xs text-[#CCCCCC] leading-relaxed font-mono">
                     {readme}
                   </pre>
                 ) : (
-                  <p className="text-xs text-[#64748B]">No README found for this repository.</p>
+                  <p className="text-xs text-[#737373]">No README found for this repository.</p>
                 )}
               </div>
             </section>

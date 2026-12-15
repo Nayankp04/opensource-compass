@@ -137,7 +137,7 @@ export const issueMatchingService = {
 
     let groqSuitability = null;
     const aiStatus = getAIStatusConfig();
-    if (params.includeGroqSuitability && aiStatus.activeProvider === 'groq' && groqIntelligenceService.isConfigured()) {
+    if (params.includeGroqSuitability && aiStatus.activeProvider !== 'mock' && aiStatus.hasConfiguredProvider) {
       groqSuitability = await groqIntelligenceService
         .estimateIssueSuitabilityWithGroq({
           issue,

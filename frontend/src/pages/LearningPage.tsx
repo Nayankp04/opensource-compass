@@ -14,7 +14,6 @@ import {
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
-import { TiltCard } from '../components/animations/TiltCard';
 import { Button } from '../components/common/Button';
 import { Loader } from '../components/common/Loader';
 import { contributionService } from '../services/contributionService';
@@ -160,29 +159,28 @@ export function LearningPage() {
       title="Learning Roadmap"
       subtitle="Acquire practical skills through real open-source repositories, documentation, tutorials, and progressive practice issues."
     >
-      <div className="space-y-6">
-        {/* Goal Prompt Card */}
-        <div className="glass-card rounded-3xl p-6 space-y-4">
+      <div className="space-y-5">
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-lg font-extrabold flex items-center gap-2">
-              <Rocket className="w-5 h-5 text-[#FFB347]" />
+            <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+              <Rocket className="w-4 h-4 text-[#999999]" />
               What do you want to learn?
             </h2>
-            <p className="text-xs text-[#64748B] dark:text-slate-300">
-              Choose a topic or enter your own learning goal. Your roadmap adapts to your analyzed GitHub skills and progresses from fundamentals to real pull requests.
+            <p className="text-xs text-[#999999]">
+              Choose a topic or enter a custom learning goal. Your roadmap adapts to your analyzed GitHub skills.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {GOAL_PRESETS.map((preset) => (
               <button
                 key={preset}
                 type="button"
                 onClick={() => void handleBuildRoadmap(preset)}
-                className={`px-3 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer ${
+                className={`px-3 py-1 rounded-md text-xs font-medium border transition cursor-pointer ${
                   goalInput.toLowerCase() === preset.toLowerCase()
-                    ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08]'
-                    : 'reading-surface text-[#64748B] dark:text-slate-300 hover:border-[#FFB347]'
+                    ? 'bg-[#F5F5F5] text-[#050505] border-[#F5F5F5]'
+                    : 'bg-[#151515] border-[#292929] text-[#999999] hover:text-[#F5F5F5]'
                 }`}
               >
                 {preset}
@@ -195,39 +193,40 @@ export function LearningPage() {
               e.preventDefault();
               void handleBuildRoadmap();
             }}
-            className="flex flex-col sm:flex-row gap-3"
+            className="flex flex-col sm:flex-row gap-2.5"
           >
             <input
               value={goalInput}
               onChange={(e) => setGoalInput(e.target.value)}
               placeholder="Enter custom learning goal (e.g. FastAPI, Rust CLI, GraphQL, PyTorch)..."
-              className="flex-1 px-4 py-2.5 rounded-2xl reading-surface text-sm outline-none focus:border-[#FFB347]"
+              className="flex-1 px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#292929] text-xs text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
             />
             <Button
               type="submit"
+              size="sm"
               loading={generatingRoadmap}
-              icon={<Sparkles className="w-4 h-4" />}
+              icon={<Sparkles className="w-3.5 h-3.5" />}
             >
               Build 4-Level Roadmap
             </Button>
           </form>
 
           {roadmap && (
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-3 text-xs border-t border-white/10">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 text-xs border-t border-[#292929]">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-bold text-[#FFB347]">Goal: {roadmap.goal}</span>
-                <span className="text-[#64748B] dark:text-slate-400">
+                <span className="font-medium text-[#F5F5F5]">Goal: {roadmap.goal}</span>
+                <span className="text-[#999999]">
                   · Progress: {completedStages}/{roadmap.stages.length} stages completed
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {roadmap.existingMatchedSkills.map((s) => (
-                  <span key={s} className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">
+                  <span key={s} className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px]">
                     ✓ Known: {s}
                   </span>
                 ))}
                 {roadmap.missingSkills.map((s) => (
-                  <span key={s} className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                  <span key={s} className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px]">
                     + Focus: {s}
                   </span>
                 ))}
@@ -240,16 +239,16 @@ export function LearningPage() {
           <Loader label="Loading your learning roadmap..." />
         ) : (
           roadmap && (
-            <div className="space-y-5">
+            <div className="space-y-4">
               {roadmap.stages.map((stage) => (
-                <div key={stage.stageNumber} className="glass-card rounded-3xl p-6 space-y-4">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
+                <div key={stage.stageNumber} className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+                  <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-[#292929]">
                     <div className="space-y-1">
-                      <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#FFB347]">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#999999]">
                         {stage.levelLabel}
                       </span>
-                      <h3 className="text-lg font-extrabold">{stage.title}</h3>
-                      <p className="text-xs text-[#64748B] dark:text-slate-300">{stage.summary}</p>
+                      <h3 className="text-base font-medium text-[#F5F5F5]">{stage.title}</h3>
+                      <p className="text-xs text-[#999999]">{stage.summary}</p>
                     </div>
                     <div className="flex flex-wrap gap-2">
                       <Button
@@ -266,9 +265,9 @@ export function LearningPage() {
                         onClick={() => void handleToggleStage(stage)}
                         icon={
                           stage.completed ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                           ) : (
-                            <Circle className="w-4 h-4" />
+                            <Circle className="w-3.5 h-3.5" />
                           )
                         }
                       >
@@ -277,16 +276,15 @@ export function LearningPage() {
                     </div>
                   </div>
 
-                  {/* Concepts */}
                   <div>
-                    <p className="text-[11px] font-bold uppercase text-[#64748B] mb-1.5">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#999999] mb-2">
                       Concepts to Learn
                     </p>
                     <div className="flex flex-wrap gap-1.5">
                       {stage.concepts.map((c) => (
                         <span
                           key={c}
-                          className="px-2.5 py-1 rounded-full text-xs reading-surface text-[#F4EFE8]"
+                          className="px-2.5 py-0.5 rounded-md text-xs bg-[#151515] border border-[#292929] text-[#F5F5F5]"
                         >
                           {c}
                         </span>
@@ -295,43 +293,42 @@ export function LearningPage() {
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                    {/* Real GitHub Repositories */}
-                    <div className="p-4 rounded-2xl reading-surface space-y-3">
-                      <p className="text-xs font-bold uppercase text-[#FFB347] flex items-center gap-1.5">
-                        <FolderOpen className="w-3.5 h-3.5" />
+                    <div className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-3">
+                      <p className="text-xs font-medium text-[#F5F5F5] flex items-center gap-1.5">
+                        <FolderOpen className="w-3.5 h-3.5 text-[#999999]" />
                         Real GitHub Repositories
                       </p>
                       {stage.recommendedRepositories.length === 0 ? (
-                        <p className="text-xs text-[#64748B]">
+                        <p className="text-xs text-[#737373]">
                           Use Explore Repositories for additional projects matching this topic.
                         </p>
                       ) : (
                         <div className="space-y-3">
                           {stage.recommendedRepositories.map((repo) => (
-                            <div key={repo.fullName} className="space-y-1 border-b border-white/10 pb-2.5 last:border-0 last:pb-0">
+                            <div key={repo.fullName} className="space-y-1 border-b border-[#292929] pb-2.5 last:border-0 last:pb-0">
                               <div className="flex items-center justify-between gap-2">
                                 <a
                                   href={repo.url}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="text-xs font-bold text-[#FFB347] hover:underline flex items-center gap-1"
+                                  className="text-xs font-medium text-[#F5F5F5] hover:underline flex items-center gap-1"
                                 >
                                   {repo.fullName}
-                                  <ExternalLink className="w-3 h-3" />
+                                  <ExternalLink className="w-3 h-3 text-[#999999]" />
                                 </a>
                                 {repo.language && (
-                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-white/10">
+                                  <span className="text-[10px] px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">
                                     {repo.language}
                                   </span>
                                 )}
                               </div>
-                              <p className="text-[11px] text-[#64748B] dark:text-slate-300">
+                              <p className="text-[11px] text-[#999999]">
                                 {repo.relationToGoal}
                               </p>
-                              <p className="text-[11px] font-mono text-slate-400">
-                                Folders to inspect: {repo.usefulPaths.join(', ')}
+                              <p className="text-[11px] font-mono text-[#737373]">
+                                Folders: {repo.usefulPaths.join(', ')}
                               </p>
-                              <p className="text-[11px] text-slate-400">
+                              <p className="text-[11px] text-[#737373]">
                                 Prerequisites: {repo.prerequisites.join(', ')}
                               </p>
                             </div>
@@ -340,10 +337,9 @@ export function LearningPage() {
                       )}
                     </div>
 
-                    {/* Docs, YouTube Search & Exercises */}
-                    <div className="p-4 rounded-2xl reading-surface space-y-3">
+                    <div className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-3">
                       <div>
-                        <p className="text-xs font-bold uppercase text-[#FFB347] mb-1.5">
+                        <p className="text-xs font-medium text-[#F5F5F5] mb-2">
                           Documentation &amp; Video Learning
                         </p>
                         <div className="space-y-1.5">
@@ -353,10 +349,10 @@ export function LearningPage() {
                               href={doc.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center justify-between text-xs text-cyan-300 hover:underline"
+                              className="flex items-center justify-between text-xs text-[#CCCCCC] hover:text-[#F5F5F5]"
                             >
                               <span>Docs: {doc.label}</span>
-                              <ExternalLink className="w-3 h-3" />
+                              <ExternalLink className="w-3 h-3 text-[#999999]" />
                             </a>
                           ))}
                           {stage.youtubeResources.map((yt) => (
@@ -365,59 +361,58 @@ export function LearningPage() {
                               href={yt.url}
                               target="_blank"
                               rel="noreferrer"
-                              className="flex items-center justify-between text-xs text-rose-300 hover:underline"
+                              className="flex items-center justify-between text-xs text-[#CCCCCC] hover:text-[#F5F5F5]"
                             >
                               <span className="flex items-center gap-1.5 truncate">
-                                <PlayCircle className="w-3.5 h-3.5 shrink-0" />
+                                <PlayCircle className="w-3.5 h-3.5 shrink-0 text-[#999999]" />
                                 {yt.title} ({yt.channelOrSource})
                               </span>
-                              <ExternalLink className="w-3 h-3 shrink-0" />
+                              <ExternalLink className="w-3 h-3 shrink-0 text-[#999999]" />
                             </a>
                           ))}
                         </div>
                       </div>
 
-                      <div>
-                        <p className="text-xs font-bold uppercase text-[#FFB347] mb-1">
+                      <div className="pt-2 border-t border-[#292929]">
+                        <p className="text-xs font-medium text-[#F5F5F5] mb-1.5">
                           Practical Exercises &amp; Mini-Project
                         </p>
-                        <ul className="list-disc list-inside text-xs space-y-0.5 text-slate-300">
+                        <ul className="list-disc list-inside text-xs space-y-0.5 text-[#999999]">
                           {stage.practicalExercises.map((ex, i) => (
                             <li key={i}>{ex}</li>
                           ))}
                         </ul>
-                        <p className="mt-2 text-xs text-emerald-300">
+                        <p className="mt-2 text-xs text-emerald-400">
                           <strong>Mini-project:</strong> {stage.miniProject}
                         </p>
                       </div>
                     </div>
                   </div>
 
-                  {/* Practice Issues */}
                   {stage.practiceIssues.length > 0 && (
                     <div>
-                      <p className="text-[11px] font-bold uppercase text-[#64748B] mb-1.5">
+                      <p className="text-[11px] font-medium uppercase tracking-wider text-[#999999] mb-2">
                         Suitable GitHub Issues for Practice
                       </p>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                         {stage.practiceIssues.map((iss) => (
                           <div
                             key={iss.issueUrl}
-                            className="p-3 rounded-xl reading-surface flex items-center justify-between gap-2 text-xs"
+                            className="p-3 rounded-lg bg-[#151515] border border-[#292929] flex items-center justify-between gap-2 text-xs"
                           >
                             <div className="min-w-0">
                               <a
                                 href={iss.issueUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="font-bold text-[#FFB347] hover:underline truncate block"
+                                className="font-medium text-[#F5F5F5] hover:underline truncate block"
                               >
                                 {iss.repositoryName} #{iss.issueNumber}: {iss.title}
                               </a>
                             </div>
                             <Link
                               to={`/ai-assistant?repo=${encodeURIComponent(iss.repositoryName)}&issue=${iss.issueNumber}`}
-                              className="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#F07D24]/20 text-[#FFB347]"
+                              className="shrink-0 text-[11px] font-medium px-2.5 py-1 rounded-md bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] hover:bg-[#1C1C1C]"
                             >
                               AI Guide
                             </Link>
@@ -432,16 +427,15 @@ export function LearningPage() {
           )
         )}
 
-        {/* Secondary: Issue-derived Skill Gaps Tracker */}
-        <div className="glass-card rounded-3xl p-5 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#292929]">
             <div>
-              <h3 className="text-sm font-extrabold flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-[#FFB347]" />
+              <h3 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-[#999999]" />
                 Skill Gaps Detected From Recommended Issues
               </h3>
-              <p className="text-xs text-[#64748B] dark:text-slate-400">
-                Track progress on specific missing skills uncovered across your matched issues.
+              <p className="text-xs text-[#999999]">
+                Track progress on missing skills uncovered across your matched issues.
               </p>
             </div>
             <Button
@@ -458,34 +452,32 @@ export function LearningPage() {
           {items.length > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {items.map((item) => (
-                <TiltCard key={item.documentId} intensity={4}>
-                  <div className="p-4 rounded-2xl reading-surface space-y-3 h-full flex flex-col justify-between">
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <h4 className="font-bold text-sm">{item.skillName}</h4>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#F07D24]/15 text-[#FFB347]">
-                          {item.level} · {item.priority}
-                        </span>
-                      </div>
-                      <p className="text-xs text-[#64748B] dark:text-slate-300">{item.reasonToLearn}</p>
+                <div key={item.documentId} className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-3 flex flex-col justify-between">
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <h4 className="font-medium text-xs text-[#F5F5F5]">{item.skillName}</h4>
+                      <span className="px-2 py-0.5 rounded text-[10px] uppercase bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">
+                        {item.level} · {item.priority}
+                      </span>
                     </div>
-                    <div className="space-y-1 pt-2 border-t border-white/10">
-                      <div className="flex justify-between text-xs font-semibold">
-                        <span>Progress</span>
-                        <span>{item.progress}%</span>
-                      </div>
-                      <input
-                        type="range"
-                        min={0}
-                        max={100}
-                        step={10}
-                        value={item.progress}
-                        onChange={(e) => handleProgressChange(item, Number(e.target.value))}
-                        className="w-full accent-[#F07D24]"
-                      />
-                    </div>
+                    <p className="text-xs text-[#999999]">{item.reasonToLearn}</p>
                   </div>
-                </TiltCard>
+                  <div className="space-y-1 pt-2 border-t border-[#292929]">
+                    <div className="flex justify-between text-xs text-[#CCCCCC]">
+                      <span>Progress</span>
+                      <span className="font-mono">{item.progress}%</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={0}
+                      max={100}
+                      step={10}
+                      value={item.progress}
+                      onChange={(e) => handleProgressChange(item, Number(e.target.value))}
+                      className="w-full accent-[#F5F5F5]"
+                    />
+                  </div>
+                </div>
               ))}
             </div>
           )}

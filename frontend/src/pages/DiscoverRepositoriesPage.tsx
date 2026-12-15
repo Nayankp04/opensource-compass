@@ -174,74 +174,70 @@ export function DiscoverRepositoriesPage() {
   return (
     <DashboardLayout
       title="Explore Repositories"
-      subtitle="Personalized GitHub repository recommendations matched to your observed skill profile — or paste any repository URL to analyze."
+      subtitle="Personalized GitHub repository recommendations matched to your observed skill profile — or analyze any repository URL."
     >
-      <div className="space-y-6">
-        {/* Developer Skill Profile Separation */}
+      <div className="space-y-5">
         {profile && (
-          <div className="glass-card rounded-3xl p-5 space-y-3">
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-sm font-extrabold flex items-center gap-2">
-                <UserCheck className="w-4 h-4 text-[#FFB347]" />
+              <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                <UserCheck className="w-4 h-4 text-[#999999]" />
                 Your Developer Skill Profile
               </h2>
-              <span className="text-[11px] text-[#64748B] dark:text-slate-400">
-                Inferred cautiously from GitHub repository evidence and preferences — not an absolute proficiency claim.
+              <span className="text-[11px] text-[#737373]">
+                Inferred cautiously from GitHub repository evidence and preferences.
               </span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-              <div className="p-3 rounded-2xl reading-surface space-y-1.5">
-                <p className="font-bold text-emerald-400">Demonstrated Skills</p>
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] space-y-1.5">
+                <p className="font-medium text-emerald-400">Demonstrated Skills</p>
                 <div className="flex flex-wrap gap-1">
                   {demonstrated.length > 0 ? demonstrated.slice(0, 6).map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300">{s}</span>
-                  )) : <span className="text-[#64748B]">Analyze profile</span>}
+                    <span key={s} className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5]">{s}</span>
+                  )) : <span className="text-[#737373]">Analyze profile</span>}
                 </div>
               </div>
-              <div className="p-3 rounded-2xl reading-surface space-y-1.5">
-                <p className="font-bold text-[#FFB347]">Emerging Skills</p>
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] space-y-1.5">
+                <p className="font-medium text-[#CCCCCC]">Emerging Skills</p>
                 <div className="flex flex-wrap gap-1">
                   {emerging.length > 0 ? emerging.slice(0, 6).map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded-full bg-[#F07D24]/15 text-[#FFB347]">{s}</span>
-                  )) : <span className="text-[#64748B]">None listed yet</span>}
+                    <span key={s} className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">{s}</span>
+                  )) : <span className="text-[#737373]">None listed yet</span>}
                 </div>
               </div>
-              <div className="p-3 rounded-2xl reading-surface space-y-1.5">
-                <p className="font-bold text-cyan-400">Interests</p>
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] space-y-1.5">
+                <p className="font-medium text-[#CCCCCC]">Interests</p>
                 <div className="flex flex-wrap gap-1">
                   {interests.length > 0 ? interests.slice(0, 6).map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300">{s}</span>
-                  )) : <span className="text-[#64748B]">Update in Profile</span>}
+                    <span key={s} className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC]">{s}</span>
+                  )) : <span className="text-[#737373]">Update in Profile</span>}
                 </div>
               </div>
-              <div className="p-3 rounded-2xl reading-surface space-y-1.5">
-                <p className="font-bold text-amber-300">Needs Improvement</p>
+              <div className="p-3 rounded-lg bg-[#151515] border border-[#292929] space-y-1.5">
+                <p className="font-medium text-amber-300">Needs Improvement</p>
                 <div className="flex flex-wrap gap-1">
                   {toImprove.length > 0 ? toImprove.slice(0, 6).map((s) => (
-                    <span key={s} className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">{s}</span>
-                  )) : <span className="text-[#64748B]">None identified</span>}
+                    <span key={s} className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#999999]">{s}</span>
+                  )) : <span className="text-[#737373]">None identified</span>}
                 </div>
               </div>
             </div>
           </div>
         )}
 
-        {/* Manual Repository Analysis by URL */}
-        <div className="glass-card rounded-3xl p-5 space-y-3">
-          <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold flex items-center gap-2">
-              <Link2 className="w-4 h-4 text-[#FFB347]" />
-              Analyze Any Public GitHub Repository URL
-            </h2>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-3">
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-4 space-y-3">
+          <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+            <Link2 className="w-4 h-4 text-[#999999]" />
+            Analyze Any Public GitHub Repository URL
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               value={manualUrl}
               onChange={(e) => setManualUrl(e.target.value)}
               placeholder="Paste any public GitHub URL (e.g. https://github.com/fastapi/fastapi)"
-              className="flex-1 px-4 py-2.5 rounded-2xl reading-surface text-sm outline-none focus:border-[#FFB347]"
+              className="flex-1 px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#292929] text-xs text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
             />
-            <Button loading={analyzingUrl} onClick={() => void handleAnalyzeUrl()}>
+            <Button size="sm" loading={analyzingUrl} onClick={() => void handleAnalyzeUrl()}>
               Analyze Repository
             </Button>
           </div>
@@ -256,15 +252,14 @@ export function DiscoverRepositoriesPage() {
           )}
         </div>
 
-        {/* Personalized vs Search Switch */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="glass-card rounded-2xl p-1.5 inline-flex gap-1.5">
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-1 inline-flex gap-1">
             <button
               onClick={() => void loadPersonalized()}
-              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 transition cursor-pointer ${
                 viewMode === 'recommended'
-                  ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08]'
-                  : 'text-[#64748B] dark:text-slate-300'
+                  ? 'bg-[#F5F5F5] text-[#050505]'
+                  : 'text-[#999999] hover:text-[#F5F5F5]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -272,10 +267,10 @@ export function DiscoverRepositoriesPage() {
             </button>
             <button
               onClick={() => void runSearch(1)}
-              className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-md text-xs font-medium transition cursor-pointer ${
                 viewMode === 'search'
-                  ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08]'
-                  : 'text-[#64748B] dark:text-slate-300'
+                  ? 'bg-[#F5F5F5] text-[#050505]'
+                  : 'text-[#999999] hover:text-[#F5F5F5]'
               }`}
             >
               Live GitHub Search
@@ -291,7 +286,7 @@ export function DiscoverRepositoriesPage() {
         />
 
         {isDemoFallback && (
-          <div className="p-3.5 rounded-2xl glass-card border-amber-500/40 text-xs text-amber-800 dark:text-amber-300">
+          <div className="p-3.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-xs text-amber-200">
             GitHub search API was unavailable or rate-limited. Displaying clearly labeled{' '}
             <strong>Sample Demo Repositories</strong>.
           </div>
@@ -305,23 +300,23 @@ export function DiscoverRepositoriesPage() {
         )}
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
             {Array.from({ length: 6 }).map((_, idx) => (
               <CardSkeleton key={idx} />
             ))}
           </div>
         ) : displayedRepos.length === 0 ? (
-          <div className="glass-card rounded-3xl p-10 text-center text-sm text-[#64748B]">
+          <div className="rounded-lg border border-[#292929] bg-[#111111] p-10 text-center text-xs text-[#999999]">
             No repositories matched those filters. Click &ldquo;Search GitHub&rdquo; or broaden your filters.
           </div>
         ) : (
           <>
-            <div className="text-xs font-medium text-[#64748B] dark:text-slate-400">
+            <div className="text-xs text-[#999999]">
               Showing {displayedRepos.length} repositories
               {viewMode === 'search' ? ` (Total GitHub matches: ${totalCount.toLocaleString()})` : ' tailored to your skills'}
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
               {displayedRepos.map((repo) => (
                 <RepositoryCard
                   key={repo.id}
@@ -342,7 +337,7 @@ export function DiscoverRepositoriesPage() {
                 >
                   Previous
                 </Button>
-                <span className="text-xs font-semibold">Page {page}</span>
+                <span className="text-xs font-medium text-[#CCCCCC]">Page {page}</span>
                 <Button
                   variant="secondary"
                   size="sm"

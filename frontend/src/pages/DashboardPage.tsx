@@ -10,6 +10,7 @@ import {
   Github,
   Sparkles,
   Star,
+  Terminal,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
@@ -18,9 +19,6 @@ import { StatsCard } from '../components/dashboard/StatsCard';
 import { SkillsCard } from '../components/dashboard/SkillsCard';
 import { ActivityChart } from '../components/dashboard/ActivityChart';
 import { DeveloperIntelligenceSummary } from '../components/dashboard/DeveloperIntelligenceSummary';
-import { ArtThumbnail3D } from '../components/animations/ArtThumbnail3D';
-import { CompassIllustration } from '../components/animations/CompassIllustration';
-import { TiltCard } from '../components/animations/TiltCard';
 import { IssueCard } from '../components/issues/IssueCard';
 import { IssueDetails } from '../components/issues/IssueDetails';
 import { CardSkeleton } from '../components/common/Skeleton';
@@ -63,15 +61,15 @@ export function DashboardPage() {
     contributionService
       .getLearningRecommendations()
       .then(setLearningItems)
-      .catch(() => {});
+      .catch(() => { });
     contributionService
       .getLearningRoadmap()
       .then(setActiveRoadmap)
-      .catch(() => {});
+      .catch(() => { });
     githubService
       .getContributions()
       .then(setGhContrib)
-      .catch(() => {});
+      .catch(() => { });
   }, [loadRecommendations]);
 
   useEffect(() => {
@@ -83,7 +81,7 @@ export function DashboardPage() {
     githubService
       .getProfile(username)
       .then(setGhUser)
-      .catch(() => {});
+      .catch(() => { });
   }, [profile?.githubUsername, user?.githubUsername]);
 
   const languageChartData = useMemo(() => {
@@ -115,7 +113,7 @@ export function DashboardPage() {
     if (scored.length === 0) return null;
     return Math.round(
       scored.reduce((s, i) => s + (i.match?.components.skillCompatibility || i.match?.overallScore || 0), 0) /
-        scored.length
+      scored.length
     );
   }, [issues]);
 
@@ -151,206 +149,143 @@ export function DashboardPage() {
 
   return (
     <DashboardLayout
-      title={`Hello, ${user?.displayName?.split(' ')[0] || 'Developer'}!`}
-      subtitle="Welcome back! Based on your GitHub activity, here are repositories and issues that match your current skills."
+      title="Overview"
+      subtitle="Personalized workspace built from your GitHub profile and open-source signals."
     >
       <div className="space-y-6">
         {isDemoFallback && (
-          <div className="p-3.5 rounded-2xl glass-card border-amber-500/40 text-xs text-amber-800 dark:text-amber-300">
+          <div className="p-3.5 rounded-lg border border-amber-500/35 bg-amber-500/10 text-xs text-amber-200">
             GitHub API rate limit or network restriction encountered. Showing clearly marked{' '}
             <strong>Sample Demo Data</strong> until live GitHub access resumes.
           </div>
         )}
 
-        {/* Hero Row */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#09090B] dark:text-[#F4EFE8] leading-tight">
-              Welcome back, {user?.displayName?.split(' ')[0] || 'Developer'}!
+        {/* Header Workspace Summary */}
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-2 max-w-2xl">
+            <h1 className="text-xl font-medium text-[#F5F5F5]">
+              Welcome back, {user?.displayName?.split(' ')[0] || 'Developer'}
             </h1>
-            <p className="text-sm sm:text-base font-medium text-[#64748B] dark:text-slate-300">
-              Based on your GitHub activity across <span className="text-[#FFB347] font-semibold">{detectedStackSummary}</span>, here are repositories and issues that match your current skills.
+            <p className="text-xs text-[#999999] leading-relaxed">
+              Based on your GitHub activity across{' '}
+              <span className="text-[#F5F5F5] font-medium">{detectedStackSummary}</span>, your workspace is synced with matched repositories and open issues.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Link to="/repositories" className="inline-block">
-                <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] font-bold text-sm px-6 py-3 shadow-[0_12px_28px_-8px_rgba(240,125,36,0.5)] hover:opacity-95 transition">
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <Link to="/repositories">
+                <Button size="sm" icon={<ArrowRight className="w-3.5 h-3.5" />}>
                   Explore Repositories
-                  <ArrowRight className="w-4 h-4" />
-                </span>
+                </Button>
               </Link>
-              <Link to="/ai-assistant" className="inline-block">
-                <span className="inline-flex items-center gap-2 rounded-full border border-[#FFB347]/35 bg-[#FFB347]/10 text-[#120C08] dark:text-[#F4EFE8] font-semibold text-sm px-5 py-3 hover:bg-[#FFB347]/20 transition">
-                  AI Assistant
-                </span>
+              <Link to="/ai-assistant">
+                <Button size="sm" variant="secondary" icon={<Terminal className="w-3.5 h-3.5" />}>
+                  Open AI Workflow
+                </Button>
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-3 flex justify-center">
-            <CompassIllustration compact />
-          </div>
-
-          <div className="lg:col-span-4">
-            <TiltCard intensity={4}>
-              <div className="glass-card rounded-3xl p-5 flex items-center justify-between gap-4">
-                <div className="space-y-1.5 min-w-0">
-                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[#09090B] dark:text-[#F4EFE8]">
-                    <Github className="w-4 h-4 text-[#FFB347]" />
-                    @{ghUser?.login || profile?.githubUsername || user?.githubUsername || 'github'}
-                  </div>
-                  <p className="text-2xl font-extrabold capitalize text-[#09090B] dark:text-white">
-                    {profile?.developerLevel || profile?.experienceLevel || 'Intermediate'}
-                  </p>
-                  <p className="text-xs font-semibold text-[#64748B] dark:text-slate-300">
-                    {publicRepoCount} public repos · Developer Level
-                  </p>
-                </div>
-
-                <div className="flex flex-col items-center shrink-0">
-                  <div className="relative w-20 h-20 flex items-center justify-center">
-                    <svg viewBox="0 0 80 80" className="w-full h-full -rotate-90">
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="32"
-                        fill="none"
-                        stroke="rgba(240,125,36,0.18)"
-                        strokeWidth="8"
-                      />
-                      <circle
-                        cx="40"
-                        cy="40"
-                        r="32"
-                        fill="none"
-                        stroke="url(#heroRingGrad)"
-                        strokeWidth="8"
-                        strokeLinecap="round"
-                        strokeDasharray={201}
-                        strokeDashoffset={201 - ((avgSkillCompatibility ?? 0) / 100) * 201}
-                      />
-                      <defs>
-                        <linearGradient id="heroRingGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stopColor="#F07D24" />
-                          <stop offset="100%" stopColor="#FFB347" />
-                        </linearGradient>
-                      </defs>
-                    </svg>
-                    <span className="absolute text-base font-extrabold text-[#09090B] dark:text-white">
-                      {avgSkillCompatibility !== null ? `${avgSkillCompatibility}%` : '—'}
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-bold text-[#64748B] dark:text-slate-300 mt-1">
-                    Skill Match
-                  </span>
-                </div>
+          <div className="rounded-lg border border-[#292929] bg-[#151515] px-4 py-3.5 flex items-center gap-5 shrink-0">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 text-xs text-[#999999]">
+                <Github className="w-3.5 h-3.5 text-[#CCCCCC]" />
+                @{ghUser?.login || profile?.githubUsername || user?.githubUsername || 'github'}
               </div>
-            </TiltCard>
+              <p className="text-base font-medium capitalize text-[#F5F5F5]">
+                {profile?.developerLevel || profile?.experienceLevel || 'Intermediate'}
+              </p>
+              <p className="text-[11px] text-[#737373]">
+                {publicRepoCount} public repos
+              </p>
+            </div>
+            <div className="h-10 w-px bg-[#292929]" />
+            <div className="text-right">
+              <span className="text-[11px] uppercase tracking-wider text-[#999999] block">
+                Skill Fit
+              </span>
+              <span className="text-xl font-medium font-mono text-[#F5F5F5]">
+                {avgSkillCompatibility !== null ? `${avgSkillCompatibility}%` : '—'}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Row 2: 4 KPI Stats Cards */}
+        {/* 4 KPI Stats Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
           <StatsCard
             label="Public Repositories"
             value={publicRepoCount}
-            icon={<FolderGit2 className="w-5 h-5" />}
-            accent="purple"
-            ringPercent={Math.min(100, Math.max(10, publicRepoCount * 4))}
+            icon={<FolderGit2 className="w-4 h-4" />}
+            accent="silver"
             hint={ghUser ? `@${ghUser.login} · ${ghUser.followers} followers` : 'Link GitHub in Profile'}
           />
           <StatsCard
             label="Readiness Score"
             value={avgReadiness ?? 0}
             displayValue={avgReadiness !== null ? `${avgReadiness}%` : '—'}
-            icon={<Sparkles className="w-5 h-5" />}
-            accent="cyan"
-            ringPercent={avgReadiness ?? 0}
+            icon={<Sparkles className="w-4 h-4" />}
+            accent="green"
             hint={avgReadiness !== null ? 'Verified issue readiness' : 'Analyze profile to compute'}
           />
           <StatsCard
             label="Pull Requests"
             value={realPrCount}
-            icon={<GitPullRequest className="w-5 h-5" />}
-            accent="blue"
-            ringPercent={
-              contributions.length > 0
-                ? Math.round((submittedOrMergedCount / contributions.length) * 100)
-                : realPrCount > 0
-                  ? 75
-                  : 0
-            }
+            icon={<GitPullRequest className="w-4 h-4" />}
+            accent="white"
             hint={
               typeof ghContrib?.pullRequestsCreated === 'number'
-                ? `${ghContrib.pullRequestsCreated} GitHub PRs · ${mergedCount} merged tracked`
+                ? `${ghContrib.pullRequestsCreated} GitHub PRs · ${mergedCount} merged`
                 : `${mergedCount} merged · ${contributions.length} tracked`
             }
           />
           <StatsCard
             label="Saved Items"
             value={savedIssues.length + savedRepositories.length}
-            icon={<Bookmark className="w-5 h-5" />}
-            accent="green"
-            ringPercent={Math.min(100, (savedIssues.length + savedRepositories.length) * 15)}
+            icon={<Bookmark className="w-4 h-4" />}
+            accent="muted"
             hint={`${savedRepositories.length} repos · ${savedIssues.length} issues`}
           />
         </div>
 
-        {/* Row 3: Two-Column Insights & Recommended Repositories */}
+        {/* Insights & Recommended Repositories */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           <div className="lg:col-span-6 space-y-5 flex flex-col justify-between">
-            <div className="glass-card rounded-3xl p-5 space-y-4">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-extrabold text-[#09090B] dark:text-white flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#FFB347]" />
-                  Your Personalized Insights
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+              <div className="flex items-center justify-between pb-2 border-b border-[#292929]">
+                <h2 className="text-sm font-medium text-[#F5F5F5]">
+                  Language Stack Activity
                 </h2>
                 <Link
                   to="/profile"
-                  className="text-xs font-bold text-[#F07D24] dark:text-[#FFB347] hover:underline flex items-center gap-1"
+                  className="text-xs font-medium text-[#999999] hover:text-[#F5F5F5] flex items-center gap-1"
                 >
                   View Details <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
-              <div className="flex items-center gap-4">
-                <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#F07D24] to-[#FFB347] text-[#120C08] flex items-center justify-center text-lg font-extrabold shadow-lg shadow-[#F07D24]/30 shrink-0">
-                  {avgSkillCompatibility !== null ? `${avgSkillCompatibility}%` : '—'}
-                </div>
-                <div className="space-y-0.5">
-                  <p className="text-sm font-bold text-[#09090B] dark:text-white">
-                    Your skill compatibility with recommended projects
-                  </p>
-                  <p className="text-xs font-medium text-[#09090B] dark:text-slate-300">
-                    {avgSkillCompatibility !== null
-                      ? `Tailored for ${profile?.developerLevel || profile?.experienceLevel || 'your'} level across ${detectedStackSummary}.`
-                      : `Connect & refresh your GitHub intelligence to compute live fit across ${detectedStackSummary}.`}
-                  </p>
-                </div>
-              </div>
-              <div className="h-56">
+              <div className="h-52">
                 <ActivityChart
                   variant="bar"
                   data={languageChartData}
-                  title="Language Stack Activity"
+                  title="Detected Languages (KB)"
                 />
               </div>
             </div>
 
             {/* Top Recommended Issues preview */}
-            <div className="glass-card rounded-3xl p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-extrabold text-[#09090B] dark:text-white">
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#292929]">
+                <h2 className="text-sm font-medium text-[#F5F5F5]">
                   Top Recommended Issues
                 </h2>
                 <Link
                   to="/issues"
-                  className="text-xs font-bold text-[#F07D24] dark:text-[#FFB347] hover:underline flex items-center gap-1"
+                  className="text-xs font-medium text-[#999999] hover:text-[#F5F5F5] flex items-center gap-1"
                 >
                   View All <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
               </div>
               {issues.length === 0 && !loading ? (
-                <div className="rounded-2xl reading-surface p-4 text-xs font-medium text-[#09090B] dark:text-slate-300">
-                  No personalized issues loaded yet. Click &ldquo;Refresh My Developer Profile&rdquo; or open Find Issues to search GitHub.
+                <div className="rounded-lg bg-[#151515] border border-[#292929] p-4 text-xs text-[#999999]">
+                  No personalized issues loaded yet. Click &ldquo;Refresh Profile&rdquo; or open Find Issues to search GitHub.
                 </div>
               ) : (
                 issues.slice(0, 2).map((issue) => {
@@ -362,28 +297,31 @@ export function DashboardPage() {
                   return (
                     <div
                       key={issue.id}
-                      className="rounded-2xl reading-surface border border-white/10 p-3.5 flex items-center justify-between gap-3"
+                      className="rounded-lg bg-[#151515] border border-[#292929] p-3.5 flex items-center justify-between gap-3"
                     >
                       <div className="min-w-0 space-y-1">
-                        <span className="inline-block rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2.5 py-0.5 text-xs font-bold">
+                        <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 px-2 py-0.5 text-[11px] font-medium">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
                           {badgeText}
                         </span>
-                        <p className="text-sm font-bold text-[#09090B] dark:text-white truncate">
+                        <p className="text-xs font-medium text-[#F5F5F5] truncate">
                           {issue.title}
                         </p>
-                        <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-slate-300 truncate">
-                          <span>{issue.repositoryFullName}</span>
+                        <div className="flex items-center gap-2 text-[11px] text-[#999999] truncate">
+                          <span className="font-mono">{issue.repositoryFullName}</span>
                           <a
                             href={issue.htmlUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-[#FFB347] hover:underline"
+                            className="inline-flex items-center gap-1 text-[#CCCCCC] hover:text-[#F5F5F5]"
                           >
                             GitHub <ExternalLink className="w-3 h-3" />
                           </a>
                         </div>
                       </div>
-                      <button
+                      <Button
+                        size="sm"
+                        variant="secondary"
                         onClick={() => {
                           recordViewedIssue({
                             id: issue.id,
@@ -394,10 +332,9 @@ export function DashboardPage() {
                           });
                           setSelectedIssue(issue);
                         }}
-                        className="shrink-0 rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] text-xs font-bold px-4 py-2 shadow-sm hover:opacity-95 transition flex items-center gap-1 cursor-pointer"
                       >
-                        View Issue <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                      </button>
+                        Inspect
+                      </Button>
                     </div>
                   );
                 })
@@ -405,17 +342,17 @@ export function DashboardPage() {
             </div>
           </div>
 
-          {/* Right Column: Recommended Repositories + Let AI Guide You Banner */}
+          {/* Right Column: Recommended Repositories + Workflow Action Card */}
           <div className="lg:col-span-6 space-y-5 flex flex-col justify-between">
-            <div className="glass-card rounded-3xl p-5 space-y-3.5">
-              <div className="flex items-center justify-between">
-                <h2 className="text-base font-extrabold text-[#09090B] dark:text-white flex items-center gap-2">
-                  <Github className="w-4 h-4 text-[#FFB347]" aria-hidden="true" />
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3.5">
+              <div className="flex items-center justify-between pb-2 border-b border-[#292929]">
+                <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <Github className="w-4 h-4 text-[#999999]" aria-hidden="true" />
                   Recommended Repositories
                 </h2>
                 <Link
                   to="/repositories"
-                  className="text-xs font-bold text-[#F07D24] dark:text-[#FFB347] hover:underline flex items-center gap-1"
+                  className="text-xs font-medium text-[#999999] hover:text-[#F5F5F5] flex items-center gap-1"
                 >
                   View All <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </Link>
@@ -429,12 +366,12 @@ export function DashboardPage() {
                   <CardSkeleton />
                 </div>
               ) : repositories.length === 0 ? (
-                <div className="rounded-2xl reading-surface p-5 text-xs font-medium text-[#09090B] dark:text-slate-300">
+                <div className="rounded-lg bg-[#151515] border border-[#292929] p-4 text-xs text-[#999999]">
                   No repository recommendations available yet. Analyze your GitHub profile or explore repositories directly.
                 </div>
               ) : (
-                <div className="space-y-3">
-                  {repositories.slice(0, 3).map((repo, idx) => {
+                <div className="space-y-2.5">
+                  {repositories.slice(0, 3).map((repo) => {
                     const [owner, name] = repo.fullName.split('/');
                     const rawScore = repo.matchScore;
                     const matchPct =
@@ -444,54 +381,50 @@ export function DashboardPage() {
                     return (
                       <div
                         key={repo.id}
-                        className="rounded-2xl reading-surface border border-white/10 p-3.5 flex items-center justify-between gap-3"
+                        className="rounded-lg bg-[#151515] border border-[#292929] p-3.5 flex items-center justify-between gap-3"
                       >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-14 h-14 shrink-0">
-                            <ArtThumbnail3D variant={idx} label={repo.language || 'OSS'} />
-                          </div>
-                          <div className="min-w-0 space-y-0.5">
-                            <div className="flex items-center gap-2">
-                              <h3 className="text-sm font-extrabold text-[#09090B] dark:text-white truncate">
-                                {repo.fullName}
-                              </h3>
-                              {matchPct !== null && (
-                                <span className="text-xs font-bold text-[#FFB347]">
-                                  {matchPct}%
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs font-medium text-[#64748B] dark:text-slate-300 line-clamp-1">
-                              {repo.description || 'Open-source repository matched to your stack.'}
-                            </p>
-                            <div className="flex items-center gap-3 text-xs font-semibold text-[#64748B] dark:text-slate-300">
-                              <span className="inline-flex items-center gap-0.5">
-                                <Star className="w-3 h-3 text-amber-500 fill-amber-400" aria-hidden="true" />
-                                {repo.stargazersCount.toLocaleString()}
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="flex items-center gap-2">
+                            <h3 className="text-xs font-medium text-[#F5F5F5] truncate">
+                              {repo.fullName}
+                            </h3>
+                            {matchPct !== null && (
+                              <span className="text-[11px] font-mono text-[#CCCCCC]">
+                                {matchPct}%
                               </span>
-                              <span>· {repo.language || 'Multi'}</span>
-                              <a
-                                href={repo.htmlUrl}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex items-center gap-0.5 text-[#FFB347] hover:underline"
-                              >
-                                GitHub <ExternalLink className="w-3 h-3" />
-                              </a>
-                            </div>
+                            )}
+                          </div>
+                          <p className="text-xs text-[#999999] line-clamp-1">
+                            {repo.description || 'Open-source repository matched to your stack.'}
+                          </p>
+                          <div className="flex items-center gap-3 text-[11px] text-[#737373]">
+                            <span className="inline-flex items-center gap-1">
+                              <Star className="w-3 h-3" aria-hidden="true" />
+                              {repo.stargazersCount.toLocaleString()}
+                            </span>
+                            <span>{repo.language || 'Multi'}</span>
+                            <a
+                              href={repo.htmlUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-0.5 text-[#CCCCCC] hover:text-[#F5F5F5]"
+                            >
+                              GitHub <ExternalLink className="w-3 h-3" />
+                            </a>
                           </div>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <button
+                          <Button
+                            size="sm"
+                            variant="secondary"
                             onClick={() =>
                               navigate(`/repositories/${encodeURIComponent(`${owner}__${name}`)}`, {
                                 state: { repo },
                               })
                             }
-                            className="rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] text-xs font-bold px-4 py-2 shadow-sm hover:opacity-95 transition flex items-center gap-1 cursor-pointer"
                           >
-                            Explore <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                          </button>
+                            Explore
+                          </Button>
                           <button
                             onClick={async () => {
                               try {
@@ -509,7 +442,7 @@ export function DashboardPage() {
                                 toast.error(extractErrorMessage(err));
                               }
                             }}
-                            className="p-2 rounded-full hover:bg-[#F07D24]/15 text-[#09090B] dark:text-slate-200 cursor-pointer"
+                            className="p-2 rounded-lg border border-[#292929] bg-[#111111] hover:bg-[#1C1C1C] text-[#CCCCCC] cursor-pointer"
                             aria-label={`Save ${repo.fullName}`}
                           >
                             <Bookmark className="w-3.5 h-3.5" aria-hidden="true" />
@@ -522,77 +455,68 @@ export function DashboardPage() {
               )}
             </div>
 
-            {/* Warm Obsidian-Amber "Let AI Guide You" Banner */}
-            <div className="rounded-3xl p-6 bg-gradient-to-r from-[#23170F] via-[#3A2210] to-[#F07D24]/90 text-[#F4EFE8] border border-[#FFB347]/30 shadow-[0_24px_54px_-16px_rgba(240,125,36,0.35)] flex items-center justify-between gap-4 relative overflow-hidden">
-              <div className="space-y-3 relative z-10 max-w-sm">
-                <p className="text-lg font-extrabold flex items-center gap-2 text-[#F4EFE8]">
-                  <Sparkles className="w-4 h-4 text-[#FFB347]" aria-hidden="true" />
-                  AI Contribution Mentor
+            {/* AI Workflow Card */}
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-medium flex items-center gap-2 text-[#F5F5F5]">
+                  <Terminal className="w-4 h-4 text-[#999999]" aria-hidden="true" />
+                  AI Contribution Workflow
                 </p>
-                <p className="text-xs text-[#F4EFE8]/90 leading-relaxed">
-                  Paste any GitHub issue URL to get a step-by-step fix plan, or paste any repository URL to explore its architecture and contribution ideas.
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  <Link
-                    to="/ai-assistant?mode=solve-issue"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FFB347] text-[#120C08] font-bold text-xs px-4 py-2.5 shadow-md hover:opacity-95 transition"
-                  >
-                    Solve an Issue
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                  <Link
-                    to="/ai-assistant?mode=understand-repo"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/15 text-[#F4EFE8] border border-white/25 font-bold text-xs px-4 py-2.5 hover:bg-white/25 transition"
-                  >
-                    Understand Repo
-                  </Link>
-                </div>
+                <span className="text-[11px] font-mono text-[#737373]">RAG + Router</span>
               </div>
-              <img
-                src="/images/ai-robot-3d.jpg"
-                alt="AI contribution assistant"
-                className="w-24 h-24 rounded-2xl object-cover shrink-0 shadow-xl border border-[#FFB347]/40 hidden sm:block"
-              />
+              <p className="text-xs text-[#999999] leading-relaxed">
+                Launch the node-based workflow editor to resolve an issue step-by-step or inspect repository architecture.
+              </p>
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Link to="/ai-assistant?mode=solve-issue">
+                  <Button size="sm" icon={<ArrowRight className="w-3.5 h-3.5" />}>
+                    Solve an Issue
+                  </Button>
+                </Link>
+                <Link to="/ai-assistant?mode=understand-repo">
+                  <Button size="sm" variant="secondary">
+                    Understand Repo
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Row 4: Full Developer Intelligence & Skills */}
+        {/* Full Developer Intelligence & Skills */}
         <DeveloperIntelligenceSummary />
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <div className="lg:col-span-5">
             <SkillsCard user={user} profile={profile} />
           </div>
 
-          {/* Active Learning Roadmap + Saved Repositories + Recently Viewed */}
           <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Active Learning Roadmap */}
-            <div className="glass-card rounded-3xl p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-sm font-bold flex items-center gap-2">
-                  <BookOpen className="w-4 h-4 text-[#FFB347]" />
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+              <div className="flex items-center justify-between pb-2 border-b border-[#292929]">
+                <h3 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#999999]" />
                   Active Learning Roadmap
                 </h3>
                 <Link
                   to="/learning"
-                  className="text-xs font-semibold text-[#F07D24] dark:text-[#FFB347] hover:underline flex items-center gap-1"
+                  className="text-xs font-medium text-[#999999] hover:text-[#F5F5F5] flex items-center gap-1"
                 >
-                  Open <ArrowRight className="w-3.5 h-3.5" />
+                  Open <ArrowRight className="w-3 h-3" />
                 </Link>
               </div>
               {activeRoadmap ? (
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#FFB347]">Goal: {activeRoadmap.goal}</span>
-                    <span className="text-[#64748B] dark:text-slate-300">
+                    <span className="font-medium text-[#F5F5F5]">Goal: {activeRoadmap.goal}</span>
+                    <span className="text-[#999999]">
                       {completedStagesCount}/{activeRoadmap.stages.length} stages
                     </span>
                   </div>
                   <div className="space-y-1.5">
                     {activeRoadmap.stages.map((st) => (
-                      <div key={st.stageNumber} className="p-2 rounded-xl reading-surface flex items-center justify-between text-xs">
-                        <span className="truncate font-medium">L{st.stageNumber}: {st.title}</span>
-                        <span className={st.completed ? 'text-emerald-400 font-bold' : 'text-amber-400'}>
+                      <div key={st.stageNumber} className="p-2 rounded-md bg-[#151515] border border-[#292929] flex items-center justify-between text-xs">
+                        <span className="truncate text-[#CCCCCC]">L{st.stageNumber}: {st.title}</span>
+                        <span className={st.completed ? 'text-emerald-400 font-medium' : 'text-[#999999]'}>
                           {st.completed ? 'Done' : 'Active'}
                         </span>
                       </div>
@@ -602,13 +526,13 @@ export function DashboardPage() {
               ) : (
                 <div className="space-y-2">
                   {learningItems.slice(0, 3).map((item) => (
-                    <div key={item.documentId} className="p-2.5 rounded-xl reading-surface text-xs">
-                      <span className="font-semibold">{item.skillName}</span>
-                      <span className="ml-2 text-[10px] uppercase text-[#FFB347] font-bold">{item.level}</span>
+                    <div key={item.documentId} className="p-2.5 rounded-md bg-[#151515] border border-[#292929] text-xs flex items-center justify-between">
+                      <span className="font-medium text-[#F5F5F5]">{item.skillName}</span>
+                      <span className="text-[10px] uppercase text-[#999999]">{item.level}</span>
                     </div>
                   ))}
                   {learningItems.length === 0 && (
-                    <p className="text-xs text-[#64748B] dark:text-slate-400">
+                    <p className="text-xs text-[#737373]">
                       Set your learning goal in Learning Roadmap to generate a 4-level project path.
                     </p>
                   )}
@@ -616,20 +540,19 @@ export function DashboardPage() {
               )}
             </div>
 
-            {/* Saved Repositories & Recently Viewed Issues */}
-            <div className="glass-card rounded-3xl p-5 space-y-4">
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
               <div className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold flex items-center gap-2">
-                    <Bookmark className="w-4 h-4 text-[#FFB347]" />
+                <div className="flex items-center justify-between pb-1 border-b border-[#292929]">
+                  <h3 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                    <Bookmark className="w-3.5 h-3.5 text-[#999999]" />
                     Saved Repositories ({savedRepositories.length})
                   </h3>
-                  <Link to="/saved" className="text-xs font-semibold text-[#F07D24] dark:text-[#FFB347] hover:underline">
+                  <Link to="/saved" className="text-xs font-medium text-[#999999] hover:text-[#F5F5F5]">
                     Manage
                   </Link>
                 </div>
                 {savedRepositories.length === 0 ? (
-                  <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  <p className="text-xs text-[#737373]">
                     Bookmark repositories from Explore Repositories to track them here.
                   </p>
                 ) : (
@@ -640,7 +563,7 @@ export function DashboardPage() {
                         href={sr.repositoryUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="block p-2 rounded-xl reading-surface text-xs font-semibold hover:border-[#FFB347]/40 transition truncate"
+                        className="block p-2 rounded-md bg-[#151515] border border-[#292929] text-xs font-medium text-[#CCCCCC] hover:text-[#F5F5F5] hover:border-[#3A3A3A] transition truncate"
                       >
                         {sr.fullName}
                       </a>
@@ -649,13 +572,13 @@ export function DashboardPage() {
                 )}
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-white/10">
-                <h3 className="text-sm font-bold flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#D9BC85]" />
+              <div className="space-y-2 pt-2 border-t border-[#292929]">
+                <h3 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                  <Clock className="w-3.5 h-3.5 text-[#999999]" />
                   Recently Viewed Issues ({recentlyViewedIssues.length})
                 </h3>
                 {recentlyViewedIssues.length === 0 ? (
-                  <p className="text-xs text-[#64748B] dark:text-slate-400">
+                  <p className="text-xs text-[#737373]">
                     Issues you inspect appear here for quick follow-up.
                   </p>
                 ) : (
@@ -666,9 +589,9 @@ export function DashboardPage() {
                         href={ri.htmlUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="block p-2 rounded-xl reading-surface text-xs truncate hover:border-[#FFB347]/40 transition"
+                        className="block p-2 rounded-md bg-[#151515] border border-[#292929] text-xs text-[#CCCCCC] truncate hover:text-[#F5F5F5] hover:border-[#3A3A3A] transition"
                       >
-                        #{ri.number} {ri.title} <span className="text-[#64748B]">· {ri.repositoryFullName}</span>
+                        #{ri.number} {ri.title} <span className="text-[#737373]">· {ri.repositoryFullName}</span>
                       </a>
                     ))}
                   </div>
@@ -678,13 +601,13 @@ export function DashboardPage() {
           </div>
         </div>
 
-        {/* Row 5: Recommended Issues */}
-        <section className="space-y-4">
+        {/* Recommended Issues */}
+        <section className="space-y-3">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-lg font-extrabold">Recommended Issues</h2>
-              <p className="text-xs text-[#64748B] dark:text-slate-400">
-                Explainable compatibility scores (0–100) with developer readiness and evidence.
+              <h2 className="text-sm font-medium text-[#F5F5F5]">Recommended Issues</h2>
+              <p className="text-xs text-[#999999]">
+                Compatibility scores (0–100) with developer readiness and verified evidence.
               </p>
             </div>
             <Link to="/issues">
@@ -695,12 +618,12 @@ export function DashboardPage() {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <CardSkeleton />
               <CardSkeleton />
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               {issues.slice(0, 4).map((issue) => (
                 <IssueCard
                   key={issue.id}

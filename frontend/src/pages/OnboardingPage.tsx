@@ -86,17 +86,17 @@ export function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F3FF] dark:bg-[#11132B] py-10 px-4">
-      <div className="max-w-3xl mx-auto glass-card rounded-3xl p-6 sm:p-10 space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="min-h-screen bg-[#050505] bg-dot-grid text-[#F5F5F5] py-10 px-4">
+      <div className="max-w-3xl mx-auto rounded-xl border border-[#292929] bg-[#111111] p-6 sm:p-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#292929] pb-5">
           <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#8B5CF6]">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#999999]">
               Developer Onboarding
             </span>
-            <h1 className="text-2xl sm:text-3xl font-extrabold mt-1">
-              Personalize Your Contribution Compass
+            <h1 className="text-xl font-medium text-[#F5F5F5] mt-1">
+              Configure Your Contribution Stack
             </h1>
-            <p className="text-sm text-[#64748B] dark:text-slate-400 mt-1">
+            <p className="text-xs text-[#999999] mt-1">
               Connect GitHub or select your stack. Optional fields can be skipped anytime.
             </p>
           </div>
@@ -105,10 +105,9 @@ export function OnboardingPage() {
           </Button>
         </div>
 
-        <form onSubmit={handleSave} className="space-y-7">
-          {/* GitHub Username + Auto-Analyze */}
-          <div className="p-5 rounded-2xl bg-purple-50/80 dark:bg-white/5 border border-purple-200/70 dark:border-purple-500/25 space-y-3">
-            <label className="text-xs font-bold uppercase tracking-wider text-[#6D5DFB] dark:text-[#22D3EE]">
+        <form onSubmit={handleSave} className="space-y-6">
+          <div className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-3">
+            <label className="text-xs font-medium text-[#999999]">
               GitHub Connection (Optional)
             </label>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -131,15 +130,14 @@ export function OnboardingPage() {
             </div>
           </div>
 
-          {/* Chip Selectors */}
           {[
             { label: 'Programming Languages', options: PROGRAMMING_LANGUAGES, state: languages, setter: setLanguages },
             { label: 'Frameworks & Libraries', options: FRAMEWORKS_LIST, state: frameworks, setter: setFrameworks },
             { label: 'Databases (Optional)', options: DATABASES_LIST, state: databases, setter: setDatabases },
             { label: 'Technical Interests', options: INTEREST_TOPICS, state: interests, setter: setInterests },
           ].map((group) => (
-            <div key={group.label} className="space-y-2.5">
-              <p className="text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400">
+            <div key={group.label} className="space-y-2">
+              <p className="text-xs font-medium text-[#999999]">
                 {group.label}
               </p>
               <div className="flex flex-wrap gap-2">
@@ -150,10 +148,10 @@ export function OnboardingPage() {
                       type="button"
                       key={opt}
                       onClick={() => toggleItem(group.state, group.setter, opt)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+                      className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
                         selected
-                          ? 'bg-[#6D5DFB] text-white border-[#6D5DFB] shadow-sm'
-                          : 'bg-white dark:bg-[#17152D] text-[#64748B] dark:text-slate-300 border-purple-200 dark:border-purple-500/30 hover:border-[#8B5CF6]'
+                          ? 'bg-[#F5F5F5] text-[#050505] border-[#F5F5F5]'
+                          : 'bg-[#151515] text-[#999999] border-[#292929] hover:border-[#4A4A4A] hover:text-[#F5F5F5]'
                       }`}
                     >
                       {opt}
@@ -164,16 +162,15 @@ export function OnboardingPage() {
             </div>
           ))}
 
-          {/* Experience & Difficulty */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-2">
+              <label className="block text-xs font-medium text-[#999999] mb-2">
                 Experience Level
               </label>
               <select
                 value={experienceLevel}
                 onChange={(e) => setExperienceLevel(e.target.value as ExperienceLevel)}
-                className="w-full rounded-xl bg-white dark:bg-[#17152D] border border-purple-200 dark:border-purple-500/30 px-3.5 py-2.5 text-sm outline-none"
+                className="w-full rounded-lg bg-[#0B0B0B] border border-[#292929] px-3 py-2 text-xs text-[#F5F5F5] outline-none focus:border-[#737373]"
               >
                 <option value="beginner">Beginner (First OSS PRs)</option>
                 <option value="intermediate">Intermediate (Comfortable with Git & APIs)</option>
@@ -182,13 +179,13 @@ export function OnboardingPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#64748B] dark:text-slate-400 mb-2">
+              <label className="block text-xs font-medium text-[#999999] mb-2">
                 Preferred Contribution Difficulty
               </label>
               <select
                 value={preferredDifficulty}
                 onChange={(e) => setPreferredDifficulty(e.target.value as DifficultyLevel)}
-                className="w-full rounded-xl bg-white dark:bg-[#17152D] border border-purple-200 dark:border-purple-500/30 px-3.5 py-2.5 text-sm outline-none"
+                className="w-full rounded-lg bg-[#0B0B0B] border border-[#292929] px-3 py-2 text-xs text-[#F5F5F5] outline-none focus:border-[#737373]"
               >
                 <option value="beginner">Beginner-friendly &amp; Scoped</option>
                 <option value="intermediate">Intermediate Features &amp; Fixes</option>
@@ -197,7 +194,7 @@ export function OnboardingPage() {
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="flex justify-end gap-3 pt-2 border-t border-[#292929]">
             <Button type="submit" size="lg" loading={saving}>
               Save Profile &amp; Go to Dashboard
             </Button>

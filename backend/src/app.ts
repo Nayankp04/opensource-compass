@@ -45,7 +45,7 @@ async function handleHealthCheck(req: Request, res: Response) {
 
   const aiHealthy =
     env.NODE_ENV === 'production'
-      ? aiStatus.activeProvider === 'groq' && aiStatus.groqConfigured
+      ? aiStatus.hasConfiguredProvider
       : true;
 
   const isHealthy = firestoreHealthy && aiHealthy;
@@ -70,9 +70,15 @@ async function handleHealthCheck(req: Request, res: Response) {
         githubToken: isGitHubTokenConfigured ? 'configured' : 'unauthenticated-public-rate-limit',
         aiProvider: aiStatus.activeProvider,
         groqConfigured: aiStatus.groqConfigured,
+        openRouterConfigured: aiStatus.openRouterConfigured,
+        geminiConfigured: aiStatus.geminiConfigured,
+        fallbackEnabled: aiStatus.fallbackEnabled,
+        freeModelsOnly: aiStatus.freeModelsOnly,
         groqModel: aiStatus.model,
         embeddingMode: aiStatus.embeddingMode,
       },
+      aiProviders: aiStatus.configuredProviders,
+      aiFailover: aiOrchestrator.getProviderStatus().failover,
       database: {
         configured: dbDiag.configured,
         adminInitialized: dbDiag.adminInitialized,

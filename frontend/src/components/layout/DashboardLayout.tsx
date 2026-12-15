@@ -1,46 +1,38 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import {
-  Bell,
   ChevronDown,
   Compass,
-  FlaskConical,
+  HelpCircle,
   LogOut,
   Menu,
-  Moon,
   Search,
   Settings,
-  Sparkles,
-  Sun,
+  Share2,
   UserCheck,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../hooks/useAuth';
-import { useTheme } from '../../context/ThemeContext';
-import { Button } from '../common/Button';
 import { Sidebar } from './Sidebar';
 
 export function DashboardLayout({
   title,
   subtitle,
-  darkWorkspace = false,
+  fullBleed = false,
   children,
 }: {
   title?: string;
   subtitle?: string;
   darkWorkspace?: boolean;
+  fullBleed?: boolean;
   children: React.ReactNode;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [showNotifications, setShowNotifications] = useState(false);
-  const [showProfileMenu, setShowProfileMenu] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'workflow' | 'edit' | 'help' | 'profile' | null>(null);
 
-  const prefersReduced = useReducedMotion();
-  const { user, isDemoMode, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   const handleGlobalSearch = (e: React.FormEvent) => {
@@ -49,211 +41,253 @@ export function DashboardLayout({
     navigate(`/issues?q=${encodeURIComponent(searchQuery.trim())}`);
   };
 
+  const handleShare = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      toast.success('Workspace URL copied');
+    } catch {
+      toast.success('Ready to share');
+    }
+  };
+
   return (
-    <div className="min-h-screen flex relative overflow-x-hidden bg-[#120C08] text-[#F4EFE8]">
-      {/* Warm Atmospheric Glows matching landing page */}
-      {!darkWorkspace && (
-        <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
-          <div className="absolute -top-40 right-[12%] w-[560px] h-[440px] rounded-full bg-[#D9BC85]/20 blur-[130px]" />
-          <div className="absolute -bottom-36 left-[10%] w-[520px] h-[440px] rounded-full bg-[#F07D24]/22 blur-[140px]" />
-        </div>
-      )}
+    <div className="min-h-screen flex bg-[#050505] text-[#F5F5F5]">
+      <Sidebar
+        collapsed={collapsed}
+        onToggleCollapse={() => setCollapsed((c) => !c)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
 
-      <div className="relative z-20">
-        <Sidebar
-          collapsed={collapsed}
-          onToggleCollapse={() => setCollapsed((c) => !c)}
-          mobileOpen={mobileOpen}
-          onCloseMobile={() => setMobileOpen(false)}
-        />
-      </div>
-
-      <div className="flex-1 flex flex-col min-w-0 relative z-10">
-        {/* Persistent Translucent Glass Header */}
-        <header className="sticky top-0 z-30 h-16 px-4 sm:px-6 flex items-center justify-between gap-4 glass-nav">
-          <div className="flex items-center gap-3 min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 bg-[#080808]">
+        {/* Top Bar matching reference developer workflow editor */}
+        <header className="sticky top-0 z-30 h-12 px-3 sm:px-4 bg-[#0B0B0B] border-b border-[#292929] flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden p-2 rounded-xl hover:bg-[#F4EFE8]/10 text-[#F4EFE8]"
+              className="lg:hidden p-1.5 rounded hover:bg-[#151515] text-[#F5F5F5]"
               aria-label="Open sidebar"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4" />
             </button>
+
             <Link to="/dashboard" className="lg:hidden flex items-center gap-1.5">
-              <Compass className="w-5 h-5 text-[#FFB347]" />
+              <Compass className="w-4 h-4 text-[#F5F5F5]" />
             </Link>
-            <div className="truncate">
-              <p className="text-sm sm:text-base font-display font-bold truncate text-[#F4EFE8]">
-                {title || `Hello, ${user?.displayName?.split(' ')[0] || 'Developer'}!`}
-              </p>
-              {subtitle && (
-                <p className="text-[11px] text-[#C7B9AC] truncate hidden sm:block">
-                  {subtitle}
-                </p>
+
+            {/* Menu buttons: Workflow | Edit | Help */}
+            <div className="hidden sm:flex items-center gap-1 relative">
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'workflow' ? null : 'workflow')}
+                className="px-2.5 py-1 rounded text-xs text-[#CCCCCC] hover:text-[#F5F5F5] hover:bg-[#151515] transition-colors cursor-pointer"
+              >
+                Workflow
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'edit' ? null : 'edit')}
+                className="px-2.5 py-1 rounded text-xs text-[#CCCCCC] hover:text-[#F5F5F5] hover:bg-[#151515] transition-colors cursor-pointer"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                onClick={() => setOpenMenu(openMenu === 'help' ? null : 'help')}
+                className="px-2.5 py-1 rounded text-xs text-[#CCCCCC] hover:text-[#F5F5F5] hover:bg-[#151515] transition-colors cursor-pointer"
+              >
+                Help
+              </button>
+
+              {openMenu === 'workflow' && (
+                <div
+                  onMouseLeave={() => setOpenMenu(null)}
+                  className="absolute left-0 top-9 w-52 rounded-lg bg-[#111111] border border-[#292929] p-1 z-50 text-xs"
+                >
+                  <button
+                    onClick={() => {
+                      setOpenMenu(null);
+                      navigate('/ai-assistant');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#F5F5F5] cursor-pointer"
+                  >
+                    Open AI Workflow Canvas
+                  </button>
+                  <button
+                    onClick={() => {
+                      setOpenMenu(null);
+                      navigate('/repositories');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#CCCCCC] cursor-pointer"
+                  >
+                    Explore Repositories
+                  </button>
+                  <button
+                    onClick={() => {
+                      setOpenMenu(null);
+                      navigate('/issues');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#CCCCCC] cursor-pointer"
+                  >
+                    Find Matching Issues
+                  </button>
+                </div>
               )}
+
+              {openMenu === 'edit' && (
+                <div
+                  onMouseLeave={() => setOpenMenu(null)}
+                  className="absolute left-16 top-9 w-48 rounded-lg bg-[#111111] border border-[#292929] p-1 z-50 text-xs"
+                >
+                  <button
+                    onClick={() => {
+                      setOpenMenu(null);
+                      navigate('/profile');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#CCCCCC] cursor-pointer"
+                  >
+                    Skill Preferences
+                  </button>
+                  <button
+                    onClick={() => {
+                      setOpenMenu(null);
+                      navigate('/settings');
+                    }}
+                    className="w-full text-left px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#CCCCCC] cursor-pointer"
+                  >
+                    AI &amp; Integration Settings
+                  </button>
+                </div>
+              )}
+
+              {openMenu === 'help' && (
+                <div
+                  onMouseLeave={() => setOpenMenu(null)}
+                  className="absolute left-28 top-9 w-60 rounded-lg bg-[#111111] border border-[#292929] p-2.5 z-50 text-xs text-[#999999] space-y-1.5"
+                >
+                  <p className="font-medium text-[#F5F5F5] flex items-center gap-1.5">
+                    <HelpCircle className="w-3.5 h-3.5" /> Workspace Controls
+                  </p>
+                  <p>Drag node headers to position components, pan/zoom the canvas, and link ports on the AI Workflow screen.</p>
+                </div>
+              )}
+            </div>
+
+            <span className="hidden md:inline-block h-4 w-px bg-[#292929] mx-1" />
+
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-xs font-medium text-[#F5F5F5] truncate">
+                {title || 'Workspace'}
+              </span>
+              <span className="hidden xl:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#151515] border border-[#292929] text-[10px] text-[#999999]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                Saved
+              </span>
             </div>
           </div>
 
-          {/* Rounded-full Translucent Search Pill */}
-          <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center flex-1 max-w-md">
-            <div className="relative w-full">
-              <Search className="w-4 h-4 text-[#D9BC85] absolute left-4 top-1/2 -translate-y-1/2" />
+          {/* Search & Actions */}
+          <div className="flex items-center gap-2">
+            <form onSubmit={handleGlobalSearch} className="hidden md:flex items-center relative w-56 lg:w-64">
+              <Search className="w-3.5 h-3.5 text-[#666666] absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search repositories, issues, or ask AI..."
-                className="w-full pl-10 pr-12 py-2.5 text-xs sm:text-sm text-[#F4EFE8] rounded-full bg-[#1C140E]/85 border border-[#F4EFE8]/15 shadow-[0_6px_22px_-6px_rgba(0,0,0,0.5)] outline-none focus:border-[#FFB347] transition"
+                placeholder="Search GitHub issues..."
+                className="w-full pl-8 pr-2.5 py-1 rounded-md bg-[#111111] border border-[#292929] text-xs text-[#F5F5F5] placeholder:text-[#666666] outline-none focus:border-[#525252]"
               />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-[#C7B9AC]">
-                ⌘ K
-              </span>
-            </div>
-          </form>
-
-          <div className="flex items-center gap-2">
-            {isDemoMode && (
-              <span
-                title="Running in local demo mode because Firebase/AI keys are optional"
-                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white/80 dark:bg-amber-500/15 text-[#6D28D9] dark:text-amber-300 border border-white dark:border-amber-500/30 shadow-xs"
-              >
-                <Sparkles className="w-3 h-3" /> Demo Mode
-              </span>
-            )}
+            </form>
 
             <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full bg-white/75 dark:bg-white/10 border border-white/90 dark:border-white/10 hover:scale-105 transition shadow-xs"
-              aria-label="Toggle theme"
+              type="button"
+              onClick={handleShare}
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F5F5F5] text-[#050505] hover:bg-white text-xs font-medium transition-colors cursor-pointer"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-[#64748B]" />}
+              <Share2 className="w-3 h-3" />
+              Share
             </button>
-
-            <div className="relative">
-              <button
-                onClick={() => {
-                  setShowNotifications((s) => !s);
-                  setShowProfileMenu(false);
-                }}
-                className="p-2 rounded-full bg-white/75 dark:bg-white/10 border border-white/90 dark:border-white/10 hover:scale-105 transition shadow-xs relative"
-                aria-label="Notifications"
-              >
-                <Bell className="w-4 h-4 text-[#09090B] dark:text-slate-200" />
-                <span className="w-2.5 h-2.5 rounded-full bg-rose-500 border border-white absolute top-1 right-1" />
-              </button>
-
-              <AnimatePresence>
-                {showNotifications && (
-                  <motion.div
-                    initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
-                    transition={{ duration: 0.16 }}
-                    className="absolute right-0 mt-2 w-76 rounded-3xl glass-card p-4 z-50 text-xs space-y-2.5"
-                  >
-                    <div className="font-bold text-sm text-[#17152D] dark:text-white">
-                      Notifications
-                    </div>
-                    <div className="p-3 rounded-2xl reading-surface">
-                      <p className="font-semibold">Personalized Matching Active</p>
-                      <p className="text-[#64748B] dark:text-slate-400 mt-0.5">
-                        Open any repository or issue to inspect readiness scores and historical PR evidence.
-                      </p>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
 
             {user ? (
               <div className="relative">
                 <button
-                  onClick={() => {
-                    setShowProfileMenu((s) => !s);
-                    setShowNotifications(false);
-                  }}
-                  className="flex items-center gap-2 pl-1 pr-2.5 py-1 rounded-full bg-white/80 dark:bg-white/10 border border-white/90 dark:border-white/10 shadow-xs hover:shadow-md transition"
+                  type="button"
+                  onClick={() => setOpenMenu(openMenu === 'profile' ? null : 'profile')}
+                  className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#151515] border border-[#292929] hover:border-[#3E3E3E] text-xs cursor-pointer"
                 >
                   <img
                     src={user.avatar || 'https://avatars.githubusercontent.com/u/583231?v=4'}
-                    alt={user.displayName || 'Developer avatar'}
-                    className="w-7 h-7 rounded-full object-cover border border-[#8B5CF6]/50"
+                    alt={user.displayName}
+                    className="w-4 h-4 rounded-sm object-cover"
                   />
-                  <span className="hidden sm:inline text-xs font-semibold max-w-[100px] truncate">
-                    {user.displayName?.split(' ')[0] || 'Developer'}
+                  <span className="hidden sm:inline text-[#F5F5F5] max-w-[100px] truncate">
+                    @{user.githubUsername || user.displayName}
                   </span>
-                  <ChevronDown className="w-3.5 h-3.5 text-[#64748B]" />
+                  <ChevronDown className="w-3 h-3 text-[#777777]" />
                 </button>
 
-                <AnimatePresence>
-                  {showProfileMenu && (
-                    <motion.div
-                      initial={prefersReduced ? { opacity: 1 } : { opacity: 0, y: 6, scale: 0.97 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 4, scale: 0.97 }}
-                      transition={{ duration: 0.16 }}
-                      className="absolute right-0 mt-2 w-52 rounded-3xl glass-card p-2 z-50 text-xs space-y-1"
+                {openMenu === 'profile' && (
+                  <div
+                    onMouseLeave={() => setOpenMenu(null)}
+                    className="absolute right-0 top-9 w-48 rounded-lg bg-[#111111] border border-[#292929] p-1 z-50 text-xs"
+                  >
+                    <Link
+                      to="/profile"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#F5F5F5]"
                     >
-                      <button
-                        onClick={() => {
-                          setShowProfileMenu(false);
-                          navigate('/profile');
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-white/80 dark:hover:bg-white/10 text-left font-medium"
-                      >
-                        <UserCheck className="w-3.5 h-3.5 text-[#8B5CF6]" /> My Profile
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowProfileMenu(false);
-                          navigate('/research-evaluation');
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-white/80 dark:hover:bg-white/10 text-left font-medium"
-                      >
-                        <FlaskConical className="w-3.5 h-3.5 text-[#22D3EE]" /> Research Evaluation
-                      </button>
-                      <button
-                        onClick={() => {
-                          setShowProfileMenu(false);
-                          navigate('/settings');
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-white/80 dark:hover:bg-white/10 text-left font-medium"
-                      >
-                        <Settings className="w-3.5 h-3.5 text-[#64748B]" /> Settings
-                      </button>
-                      <div className="border-t border-purple-200/60 dark:border-white/10 my-1" />
-                      <button
-                        onClick={async () => {
-                          setShowProfileMenu(false);
-                          await logout();
-                          navigate('/');
-                          toast.success('Signed out');
-                        }}
-                        className="w-full flex items-center gap-2 px-3 py-2 rounded-2xl hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-left font-medium"
-                      >
-                        <LogOut className="w-3.5 h-3.5" /> Sign Out
-                      </button>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                      <UserCheck className="w-3.5 h-3.5 text-[#999999]" /> Profile
+                    </Link>
+                    <Link
+                      to="/settings"
+                      onClick={() => setOpenMenu(null)}
+                      className="flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-[#CCCCCC]"
+                    >
+                      <Settings className="w-3.5 h-3.5 text-[#999999]" /> Settings
+                    </Link>
+                    <button
+                      onClick={async () => {
+                        setOpenMenu(null);
+                        await logout();
+                        navigate('/login');
+                      }}
+                      className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded hover:bg-[#1B1B1B] text-red-400 cursor-pointer"
+                    >
+                      <LogOut className="w-3.5 h-3.5" /> Sign out
+                    </button>
+                  </div>
+                )}
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/login">
-                  <Button variant="ghost" size="sm">
-                    Log in
-                  </Button>
-                </Link>
-                <Link to="/register">
-                  <Button size="sm">Sign up</Button>
-                </Link>
-              </div>
+              <Link
+                to="/login"
+                className="px-3 py-1 rounded-md bg-[#F5F5F5] text-[#050505] text-xs font-medium hover:bg-white"
+              >
+                Sign in
+              </Link>
             )}
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-[1520px] w-full mx-auto">
-          {children}
-        </main>
+        {/* Main Workspace Content */}
+        {fullBleed ? (
+          <main className="flex-1 flex flex-col min-h-0">{children}</main>
+        ) : (
+          <main className="flex-1 bg-[#080808] px-4 sm:px-6 lg:px-8 py-6">
+            <div className="max-w-7xl mx-auto space-y-6">
+              {(title || subtitle) && (
+                <div className="pb-4 border-b border-[#292929]">
+                  {title && (
+                    <h1 className="text-lg font-medium text-[#F5F5F5] tracking-tight">{title}</h1>
+                  )}
+                  {subtitle && (
+                    <p className="text-xs text-[#999999] mt-1">{subtitle}</p>
+                  )}
+                </div>
+              )}
+              {children}
+            </div>
+          </main>
+        )}
       </div>
     </div>
   );

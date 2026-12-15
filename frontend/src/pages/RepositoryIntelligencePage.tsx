@@ -51,25 +51,25 @@ export function RepositoryIntelligencePage() {
       title="Repository Intelligence"
       subtitle="Deep repository health, maintenance, testing setup, and contributor-friendliness report separating observed facts from assessments."
     >
-      <div className="space-y-6">
-        <form onSubmit={handleAnalyze} className="glass-card rounded-3xl p-5 space-y-3">
+      <div className="space-y-5">
+        <form onSubmit={handleAnalyze} className="rounded-lg border border-[#292929] bg-[#111111] p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-extrabold flex items-center gap-2">
-              <Microscope className="w-4 h-4 text-[#FFB347]" />
+            <h2 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+              <Microscope className="w-4 h-4 text-[#999999]" />
               Inspect Repository Health &amp; Structure
             </h2>
-            <span className="text-[11px] text-[#64748B] dark:text-slate-400">
-              Transparent rubric based strictly on repository files, CI workflows, README, and open issues
+            <span className="text-[11px] text-[#737373]">
+              Rubric grounded strictly in repository files, CI workflows, README, and open issues
             </span>
           </div>
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               value={repoUrl}
               onChange={(e) => setRepoUrl(e.target.value)}
               placeholder="Paste GitHub repository URL (e.g. https://github.com/vitejs/vite)"
-              className="flex-1 px-4 py-2.5 rounded-2xl reading-surface text-sm outline-none focus:border-[#FFB347]"
+              className="flex-1 px-3.5 py-2 rounded-lg bg-[#0B0B0B] border border-[#292929] text-xs text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
             />
-            <Button type="submit" loading={loading}>
+            <Button type="submit" size="sm" loading={loading}>
               Generate Health Report
             </Button>
           </div>
@@ -77,19 +77,18 @@ export function RepositoryIntelligencePage() {
 
         {report && (
           <div className="space-y-5">
-            {/* Header Summary */}
-            <div className="glass-card rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <a
                   href={report.repository.htmlUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-lg font-extrabold text-[#FFB347] hover:underline flex items-center gap-1.5"
+                  className="text-base font-medium text-[#F5F5F5] hover:underline flex items-center gap-1.5"
                 >
                   {report.repository.fullName}
-                  <ExternalLink className="w-4 h-4" />
+                  <ExternalLink className="w-3.5 h-3.5 text-[#999999]" />
                 </a>
-                <p className="text-xs text-[#64748B] dark:text-slate-300">
+                <p className="text-xs text-[#999999]">
                   {report.repository.description || 'No description provided.'}
                 </p>
               </div>
@@ -107,45 +106,43 @@ export function RepositoryIntelligencePage() {
               </div>
             </div>
 
-            {/* Observed Facts vs Estimated Assessments */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-              {/* Column 1: Observed GitHub Facts */}
-              <div className="glass-card rounded-3xl p-5 space-y-4">
-                <h3 className="text-sm font-extrabold text-emerald-400 flex items-center gap-2">
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+                <h3 className="text-xs font-medium text-emerald-400 flex items-center gap-2 pb-2 border-b border-[#292929]">
                   <FolderGit2 className="w-4 h-4" />
                   Observed GitHub Facts
                 </h3>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">Language</p>
-                    <p className="font-bold">{report.repository.language || 'Mixed'}</p>
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">Language</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">{report.repository.language || 'Mixed'}</p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">License</p>
-                    <p className="font-bold">{report.repository.license || 'None detected'}</p>
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">License</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">{report.repository.license || 'None detected'}</p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">Last Push</p>
-                    <p className="font-bold">{report.observedFacts.daysSinceLastPush}d ago</p>
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">Last Push</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">{report.observedFacts.daysSinceLastPush}d ago</p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">README</p>
-                    <p className="font-bold">
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">README</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">
                       {report.observedFacts.hasReadme
                         ? `Present (${report.observedFacts.readmeLengthChars} chars)`
                         : 'Missing'}
                     </p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">CONTRIBUTING</p>
-                    <p className="font-bold">
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">CONTRIBUTING</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">
                       {report.observedFacts.hasContributingGuide ? 'Present' : 'Not detected'}
                     </p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">Tests / CI</p>
-                    <p className="font-bold">
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">Tests / CI</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">
                       {report.observedFacts.hasTestsDirectoryOrFiles ? 'Tests Yes' : 'Tests No'} ·{' '}
                       {report.observedFacts.hasCiWorkflows ? 'CI Yes' : 'CI No'}
                     </p>
@@ -153,17 +150,17 @@ export function RepositoryIntelligencePage() {
                 </div>
 
                 <div>
-                  <p className="text-[11px] font-bold uppercase text-[#64748B] mb-1">
+                  <p className="text-[11px] font-medium uppercase tracking-wider text-[#999999] mb-1.5">
                     Top-Level Folders &amp; Manifest
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {report.observedFacts.manifestDetected && (
-                      <span className="px-2 py-0.5 rounded-md bg-[#F07D24]/15 text-[#FFB347] text-[11px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#F5F5F5] text-[11px] font-mono">
                         {report.observedFacts.manifestDetected}
                       </span>
                     )}
                     {report.observedFacts.topLevelFolders.slice(0, 12).map((item) => (
-                      <span key={item} className="px-2 py-0.5 rounded-md reading-surface text-[11px] font-mono">
+                      <span key={item} className="px-2 py-0.5 rounded bg-[#151515] border border-[#292929] text-[#CCCCCC] text-[11px] font-mono">
                         {item}
                       </span>
                     ))}
@@ -171,81 +168,79 @@ export function RepositoryIntelligencePage() {
                 </div>
 
                 {report.observedFacts.ciWorkflowFiles.length > 0 && (
-                  <p className="text-xs text-[#64748B] dark:text-slate-300">
-                    <strong>CI Workflows:</strong> {report.observedFacts.ciWorkflowFiles.join(', ')}
+                  <p className="text-xs text-[#999999]">
+                    <strong className="text-[#CCCCCC]">CI Workflows:</strong> {report.observedFacts.ciWorkflowFiles.join(', ')}
                   </p>
                 )}
 
                 {report.observedFacts.topDependencies.length > 0 && (
                   <div>
-                    <p className="text-[11px] font-bold uppercase text-[#64748B] mb-1">
+                    <p className="text-[11px] font-medium uppercase tracking-wider text-[#999999] mb-1">
                       Sample Manifest Dependencies
                     </p>
-                    <p className="text-xs font-mono text-[#64748B] dark:text-slate-300">
+                    <p className="text-xs font-mono text-[#CCCCCC]">
                       {report.observedFacts.topDependencies.slice(0, 18).join(', ')}
                     </p>
                   </div>
                 )}
               </div>
 
-              {/* Column 2: Estimated Assessments & Transparent Rubric */}
-              <div className="glass-card rounded-3xl p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-extrabold text-[#FFB347] flex items-center gap-2">
-                    <Activity className="w-4 h-4" />
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+                <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#292929]">
+                  <h3 className="text-xs font-medium text-[#F5F5F5] flex items-center gap-2">
+                    <Activity className="w-4 h-4 text-[#999999]" />
                     Estimated Assessments (Transparent Rubric)
                   </h3>
-                  <span className="text-xs font-extrabold text-[#FFB347]">
+                  <span className="text-xs font-mono text-[#F5F5F5]">
                     {report.estimatedAssessments.transparentRubric.totalPoints}/
                     {report.estimatedAssessments.transparentRubric.maxPoints} pts
                   </span>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2.5 text-xs">
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">Complexity</p>
-                    <p className="font-bold capitalize">{report.estimatedAssessments.complexity}</p>
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">Complexity</p>
+                    <p className="font-medium capitalize text-[#F5F5F5] mt-0.5">{report.estimatedAssessments.complexity}</p>
                   </div>
-                  <div className="p-2.5 rounded-xl reading-surface">
-                    <p className="text-[#64748B]">Contributor Friendliness</p>
-                    <p className="font-bold">{report.estimatedAssessments.contributorFriendliness}</p>
+                  <div className="p-2.5 rounded-md bg-[#151515] border border-[#292929]">
+                    <p className="text-[#999999] text-[11px]">Contributor Friendliness</p>
+                    <p className="font-medium text-[#F5F5F5] mt-0.5">{report.estimatedAssessments.contributorFriendliness}</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   {report.estimatedAssessments.transparentRubric.criteria.map((row) => (
-                    <div key={row.label} className="p-2.5 rounded-xl reading-surface text-xs space-y-1">
-                      <div className="flex justify-between font-bold">
+                    <div key={row.label} className="p-2.5 rounded-md bg-[#151515] border border-[#292929] text-xs space-y-1">
+                      <div className="flex justify-between font-medium text-[#F5F5F5]">
                         <span>{row.label}</span>
-                        <span className="text-[#FFB347]">
+                        <span className="font-mono text-[#CCCCCC]">
                           {row.points}/{row.maxPoints}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#64748B] dark:text-slate-300">{row.basis}</p>
+                      <p className="text-[11px] text-[#999999]">{row.basis}</p>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Strengths, Weaknesses, Maintenance & Documentation Gaps */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="glass-card rounded-3xl p-5 space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase text-emerald-400 flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4" /> Strengths
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-2.5">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Strengths
                 </h4>
-                <ul className="list-disc list-inside text-xs space-y-1">
+                <ul className="list-disc list-inside text-xs text-[#CCCCCC] space-y-1">
                   {report.estimatedAssessments.strengths.map((s, i) => (
                     <li key={i}>{s}</li>
                   ))}
                 </ul>
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase text-amber-400 flex items-center gap-1.5">
-                  <AlertTriangle className="w-4 h-4" /> Weaknesses &amp; Maintenance Concerns
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-2.5">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5" /> Weaknesses &amp; Maintenance Concerns
                 </h4>
-                <ul className="list-disc list-inside text-xs space-y-1">
+                <ul className="list-disc list-inside text-xs text-[#CCCCCC] space-y-1">
                   {[
                     ...report.estimatedAssessments.weaknesses,
                     ...report.estimatedAssessments.maintenanceConcerns,
@@ -255,11 +250,11 @@ export function RepositoryIntelligencePage() {
                 </ul>
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase text-cyan-400 flex items-center gap-1.5">
-                  <BookOpen className="w-4 h-4" /> Areas Needing Documentation
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-2.5">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-[#F5F5F5] flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-[#999999]" /> Areas Needing Documentation
                 </h4>
-                <ul className="list-disc list-inside text-xs space-y-1">
+                <ul className="list-disc list-inside text-xs text-[#CCCCCC] space-y-1">
                   {report.estimatedAssessments.documentationGaps.length > 0 ? (
                     report.estimatedAssessments.documentationGaps.map((d, i) => (
                       <li key={i}>{d}</li>
@@ -270,28 +265,28 @@ export function RepositoryIntelligencePage() {
                 </ul>
               </div>
 
-              <div className="glass-card rounded-3xl p-5 space-y-2.5">
-                <h4 className="text-xs font-extrabold uppercase text-[#FFB347] flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4" /> Contribution Opportunities
+              <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-2.5">
+                <h4 className="text-xs font-medium uppercase tracking-wider text-[#F5F5F5] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#999999]" /> Contribution Opportunities
                 </h4>
                 <div className="space-y-2">
                   {report.estimatedAssessments.contributionOpportunities.map((op, i) => (
-                    <div key={i} className="p-2.5 rounded-xl reading-surface text-xs space-y-0.5">
-                      <div className="flex items-center justify-between font-bold">
+                    <div key={i} className="p-2.5 rounded-md bg-[#151515] border border-[#292929] text-xs space-y-0.5">
+                      <div className="flex items-center justify-between font-medium text-[#F5F5F5]">
                         <span>{op.title}</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#F07D24]/20 text-[#FFB347] capitalize">
+                        <span className="text-[10px] px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC] capitalize">
                           {op.difficulty}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#64748B] dark:text-slate-300">{op.reason}</p>
+                      <p className="text-[11px] text-[#999999]">{op.reason}</p>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="glass-card rounded-2xl p-4 text-xs flex items-center gap-2 text-[#64748B] dark:text-slate-300">
-              <ShieldAlert className="w-4 h-4 text-[#FFB347] shrink-0" />
+            <div className="rounded-lg border border-[#292929] bg-[#111111] p-4 text-xs flex items-center gap-2 text-[#999999]">
+              <ShieldAlert className="w-4 h-4 text-[#CCCCCC] shrink-0" />
               Observed counts and file presence reflect live GitHub repository state at inspection time; scores use the transparent rubric shown above.
             </div>
           </div>

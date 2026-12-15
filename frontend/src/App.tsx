@@ -16,11 +16,11 @@ export default function App() {
               position="top-right"
               toastOptions={{
                 style: {
-                  background: '#17152D',
-                  color: '#F8FAFC',
-                  border: '1px solid rgba(139, 92, 246, 0.35)',
-                  borderRadius: '12px',
-                  fontSize: '13px',
+                  background: '#111111',
+                  color: '#F5F5F5',
+                  border: '1px solid #292929',
+                  borderRadius: '8px',
+                  fontSize: '12px',
                 },
               }}
             />

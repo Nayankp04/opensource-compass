@@ -765,7 +765,7 @@ export async function runLiveGroqAndGitHubEvaluation(
   const results: LiveLlmScenarioResult[] = [];
   const errors: string[] = [];
 
-  if (aiStatus.activeProvider !== 'groq' || !groqIntelligenceService.isConfigured()) {
+  if (aiStatus.activeProvider === 'mock' || !aiStatus.hasConfiguredProvider) {
     return {
       runId: `live_${crypto.randomUUID().slice(0, 8)}`,
       executedAt: new Date().toISOString(),

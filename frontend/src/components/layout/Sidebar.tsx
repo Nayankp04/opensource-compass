@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Bookmark,
@@ -11,16 +12,13 @@ import {
   GitPullRequest,
   LayoutDashboard,
   LogOut,
-  Moon,
   Search,
   Settings,
-  Sun,
   UserCheck,
   X,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../hooks/useAuth';
-import { useTheme } from '../../context/ThemeContext';
 
 interface SidebarProps {
   collapsed: boolean;
@@ -70,39 +68,43 @@ export function Sidebar({
   onCloseMobile,
 }: SidebarProps) {
   const { user, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
+  const [toolFilter, setToolFilter] = useState('');
 
   const handleLogout = async () => {
     await logout();
     onCloseMobile();
     navigate('/login');
-    toast.success('Signed out and GitHub OAuth grant revoked');
+    toast.success('Signed out');
   };
 
+  const filteredGroups = useMemo(() => {
+    const q = toolFilter.trim().toLowerCase();
+    if (!q) return NAV_GROUPS;
+    return NAV_GROUPS.map((g) => ({
+      ...g,
+      items: g.items.filter((item) => item.label.toLowerCase().includes(q)),
+    })).filter((g) => g.items.length > 0);
+  }, [toolFilter]);
+
   const sidebarContent = (
-    <div className="flex flex-col h-full lg:rounded-[28px] bg-[#18100B]/82 backdrop-blur-2xl text-[#F4EFE8] border border-[#F4EFE8]/14 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.8)] select-none">
-      {/* Brand Header */}
-      <div className="h-18 px-4 flex items-center justify-between">
-        <NavLink to="/" onClick={onCloseMobile} className="flex items-center gap-2.5 overflow-hidden">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#F07D24] to-[#FFB347] shadow-md shadow-[#F07D24]/30 flex items-center justify-center shrink-0">
-            <Compass className="w-5 h-5 text-[#120C08]" />
+    <div className="flex flex-col h-full bg-[#111111] border-r border-[#292929] text-[#F5F5F5] select-none">
+      {/* Header */}
+      <div className="h-12 px-3.5 border-b border-[#292929] flex items-center justify-between gap-2">
+        <NavLink to="/" onClick={onCloseMobile} className="flex items-center gap-2 overflow-hidden">
+          <div className="w-6 h-6 rounded bg-[#1B1B1B] border border-[#292929] flex items-center justify-center shrink-0">
+            <Compass className="w-3.5 h-3.5 text-[#F5F5F5]" />
           </div>
           {!collapsed && (
-            <div className="leading-tight">
-              <span className="block font-display font-bold text-sm tracking-tight text-[#F4EFE8] whitespace-nowrap">
-                OpenSource
-              </span>
-              <span className="block font-bold text-[11px] tracking-widest uppercase text-[#FFB347] whitespace-nowrap">
-                Compass
-              </span>
-            </div>
+            <span className="font-medium text-xs tracking-tight text-[#F5F5F5] truncate">
+              OpenSource Compass
+            </span>
           )}
         </NavLink>
 
         <button
           onClick={onToggleCollapse}
-          className="hidden lg:flex p-1.5 rounded-xl text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8] transition"
+          className="hidden lg:flex p-1 rounded text-[#999999] hover:text-[#F5F5F5] hover:bg-[#1B1B1B] transition-colors cursor-pointer"
           aria-label="Toggle sidebar"
         >
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -110,19 +112,34 @@ export function Sidebar({
 
         <button
           onClick={onCloseMobile}
-          className="lg:hidden p-1.5 rounded-xl text-[#C7B9AC]"
+          className="lg:hidden p-1 rounded text-[#999999] hover:text-[#F5F5F5]"
           aria-label="Close navigation"
         >
-          <X className="w-5 h-5" />
+          <X className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Navigation Groups */}
-      <nav className="flex-1 px-3 py-2 space-y-5 overflow-y-auto">
-        {NAV_GROUPS.map((group) => (
-          <div key={group.heading} className="space-y-1">
+      {/* Search Tools */}
+      {!collapsed && (
+        <div className="p-3 border-b border-[#292929]">
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-[#666666] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <input
+              value={toolFilter}
+              onChange={(e) => setToolFilter(e.target.value)}
+              placeholder="Search tools..."
+              className="w-full pl-8 pr-2.5 py-1.5 rounded-md bg-[#080808] border border-[#292929] text-xs text-[#F5F5F5] placeholder:text-[#666666] outline-none focus:border-[#525252]"
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Navigation */}
+      <nav className="flex-1 px-2.5 py-3 space-y-4 overflow-y-auto">
+        {filteredGroups.map((group) => (
+          <div key={group.heading} className="space-y-0.5">
             {!collapsed && (
-              <p className="px-3 text-[10px] font-bold uppercase tracking-widest text-[#D9BC85]/70 mb-1.5">
+              <p className="px-2.5 text-[10px] font-medium uppercase tracking-wider text-[#666666] mb-1">
                 {group.heading}
               </p>
             )}
@@ -133,24 +150,17 @@ export function Sidebar({
                   key={item.to}
                   to={item.to}
                   onClick={onCloseMobile}
+                  title={collapsed ? item.label : undefined}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-2xl text-[13px] transition-all duration-150 ${
+                    `flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs transition-colors ${
                       isActive
-                        ? 'sidebar-active-pill font-bold'
-                        : 'font-semibold text-[#C7B9AC] hover:bg-[#F4EFE8]/10 hover:text-[#F4EFE8]'
+                        ? 'bg-[#1C1C1C] text-[#F5F5F5] border border-[#323232] font-medium'
+                        : 'text-[#999999] border border-transparent hover:bg-[#171717] hover:text-[#F5F5F5]'
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      <Icon
-                        className={`w-4 h-4 shrink-0 ${
-                          isActive ? 'text-[#120C08]' : 'text-[#D9BC85]'
-                        }`}
-                      />
-                      {!collapsed && <span className="truncate">{item.label}</span>}
-                    </>
-                  )}
+                  <Icon className="w-3.5 h-3.5 shrink-0" />
+                  {!collapsed && <span className="truncate">{item.label}</span>}
                 </NavLink>
               );
             })}
@@ -158,66 +168,40 @@ export function Sidebar({
         ))}
       </nav>
 
-      {/* Bottom Theme Toggle Pill, User Profile & Logout */}
-      <div className="p-3.5 space-y-2.5 border-t border-[#F4EFE8]/10">
+      {/* Bottom Profile & Sign out */}
+      <div className="p-2.5 border-t border-[#292929] space-y-1">
         {!collapsed && user && (
           <NavLink
             to="/profile"
             onClick={onCloseMobile}
-            className="flex items-center justify-between gap-2.5 p-2.5 rounded-2xl bg-[#F4EFE8]/5 border border-[#F4EFE8]/12 hover:border-[#FFB347]/40 transition"
+            className="flex items-center justify-between gap-2 p-2 rounded-md hover:bg-[#171717] transition-colors"
           >
-            <div className="flex items-center gap-2.5 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <img
                 src={user.avatar || 'https://avatars.githubusercontent.com/u/583231?v=4'}
                 alt={user.displayName}
-                className="w-8 h-8 rounded-full object-cover border border-[#FFB347]/50 shrink-0"
+                className="w-6 h-6 rounded object-cover border border-[#292929] shrink-0"
               />
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#F4EFE8] truncate">
+                <p className="text-xs font-medium text-[#F5F5F5] truncate">
                   {user.displayName}
                 </p>
-                <p className="text-[11px] font-medium text-[#D9BC85] truncate">
+                <p className="text-[11px] text-[#777777] truncate">
                   @{user.githubUsername}
                 </p>
               </div>
             </div>
-            <ChevronRight className="w-3.5 h-3.5 text-[#C7B9AC] shrink-0" />
+            <ChevronRight className="w-3.5 h-3.5 text-[#666666] shrink-0" />
           </NavLink>
-        )}
-        {!collapsed && (
-          <div className="flex items-center justify-between px-2 py-1.5 rounded-full bg-[#120C08]/70 border border-[#F4EFE8]/12">
-            <button
-              onClick={() => theme !== 'light' && toggleTheme()}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                theme === 'light'
-                  ? 'bg-[#D9BC85] text-[#120C08] shadow-xs'
-                  : 'text-[#B8ABA0]'
-              }`}
-              aria-label="Warm tone"
-            >
-              <Sun className="w-3.5 h-3.5" /> Warm
-            </button>
-            <button
-              onClick={() => theme !== 'dark' && toggleTheme()}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer ${
-                theme === 'dark'
-                  ? 'bg-gradient-to-r from-[#F07D24] to-[#FFB347] text-[#120C08] shadow-xs'
-                  : 'text-[#B8ABA0]'
-              }`}
-              aria-label="Obsidian dark mode"
-            >
-              <Moon className="w-3.5 h-3.5" /> Obsidian
-            </button>
-          </div>
         )}
 
         {user && (
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3.5 py-2 rounded-2xl text-xs font-semibold text-rose-400 hover:bg-rose-500/15 transition cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-xs text-[#999999] hover:text-red-400 hover:bg-[#171717] transition-colors cursor-pointer"
           >
-            <LogOut className="w-4 h-4 shrink-0" />
-            {!collapsed && <span>Logout</span>}
+            <LogOut className="w-3.5 h-3.5 shrink-0" />
+            {!collapsed && <span>Sign out</span>}
           </button>
         )}
       </div>
@@ -227,17 +211,17 @@ export function Sidebar({
   return (
     <>
       <aside
-        className={`hidden lg:block shrink-0 transition-all duration-300 ${
-          collapsed ? 'w-24' : 'w-68'
+        className={`hidden lg:block shrink-0 transition-all duration-200 ${
+          collapsed ? 'w-14' : 'w-60'
         }`}
       >
-        <div className="sticky top-0 h-screen lg:p-3">{sidebarContent}</div>
+        <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-[#17152D]/60 backdrop-blur-sm" onClick={onCloseMobile} />
-          <div className="relative z-10 w-68 max-w-[82vw] h-full">{sidebarContent}</div>
+          <div className="fixed inset-0 bg-black/75" onClick={onCloseMobile} />
+          <div className="relative z-10 w-60 max-w-[82vw] h-full">{sidebarContent}</div>
         </div>
       )}
     </>

@@ -86,17 +86,17 @@ export function IssueDetails({
       subtitle={issue.repositoryFullName}
       maxWidth="max-w-3xl"
     >
-      <div className="space-y-5">
+      <div className="space-y-4">
         {match && (
-          <div className="p-4 rounded-2xl bg-purple-50/80 dark:bg-white/5 border border-purple-200/70 dark:border-purple-500/25 space-y-4">
-            <div className="flex items-center gap-4">
-              <MatchScore score={match.overallScore} size={64} />
+          <div className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-4">
+            <div className="flex items-start gap-3">
+              <MatchScore score={match.overallScore} />
               <div>
-                <h4 className="font-bold text-sm">{match.recommendation}</h4>
-                <p className="text-xs text-[#17152D] dark:text-slate-200 mt-1">
+                <h4 className="font-medium text-xs text-[#F5F5F5]">{match.recommendation}</h4>
+                <p className="text-xs text-[#CCCCCC] mt-1 leading-relaxed">
                   {match.explanation}
                 </p>
-                <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-1">
+                <p className="text-[11px] text-[#737373] mt-1">
                   {match.disclaimer}
                 </p>
               </div>
@@ -106,7 +106,7 @@ export function IssueDetails({
               {match.matchingSkills.map((s) => (
                 <span
                   key={`m-${s}`}
-                  className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-semibold"
+                  className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px]"
                 >
                   ✓ Matching: {s}
                 </span>
@@ -114,23 +114,23 @@ export function IssueDetails({
               {match.missingSkills.map((s) => (
                 <span
                   key={`miss-${s}`}
-                  className="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 font-semibold"
+                  className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-amber-300 text-[11px]"
                 >
                   + Missing: {s}
                 </span>
               ))}
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {factorRows.map((row) => (
                 <div key={row.label} className="space-y-1">
-                  <div className="flex justify-between text-xs font-medium">
+                  <div className="flex justify-between text-[11px] text-[#CCCCCC]">
                     <span>{row.label}</span>
-                    <span>{row.value}/100</span>
+                    <span className="font-mono">{row.value}/100</span>
                   </div>
-                  <div className="h-2 rounded-full bg-purple-200/70 dark:bg-white/10 overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-[#0B0B0B] overflow-hidden">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#22D3EE]"
+                      className="h-full rounded-full bg-[#CCCCCC]"
                       style={{ width: `${row.value}%` }}
                     />
                   </div>
@@ -139,11 +139,11 @@ export function IssueDetails({
             </div>
 
             {match.supportingEvidence?.length > 0 && (
-              <div className="space-y-1 text-xs pt-2 border-t border-purple-200/50 dark:border-white/10">
-                <p className="font-bold uppercase text-[11px] text-[#64748B]">
+              <div className="space-y-1 text-xs pt-2 border-t border-[#292929]">
+                <p className="font-medium uppercase text-[10px] tracking-wider text-[#999999]">
                   Supporting Evidence
                 </p>
-                <ul className="list-disc list-inside space-y-0.5 text-[#64748B] dark:text-slate-300">
+                <ul className="list-disc list-inside space-y-0.5 text-[#999999]">
                   {match.supportingEvidence.map((ev, idx) => (
                     <li key={idx}>{ev}</li>
                   ))}
@@ -155,12 +155,11 @@ export function IssueDetails({
 
         {match?.readiness && <ReadinessPanel readiness={match.readiness} />}
 
-        {/* Historical Issue Intelligence */}
-        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-[#11132B] border border-purple-100 dark:border-white/10 space-y-3">
+        <div className="p-4 rounded-lg bg-[#151515] border border-[#292929] space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-[#8B5CF6]" />
-              <h4 className="text-xs font-bold uppercase tracking-wider">
+              <History className="w-4 h-4 text-[#999999]" />
+              <h4 className="text-xs font-medium uppercase tracking-wider text-[#F5F5F5]">
                 Historical Issue &amp; PR Intelligence
               </h4>
             </div>
@@ -178,7 +177,7 @@ export function IssueDetails({
             <div className="space-y-2 text-xs">
               {history.evidenceAvailable ? (
                 <>
-                  <p className="text-[#64748B] dark:text-slate-300">
+                  <p className="text-[#CCCCCC]">
                     Analyzed <strong>{history.closedIssuesAnalyzed}</strong> closed issues,{' '}
                     <strong>{history.issueDiscussionsAnalyzed}</strong> discussion comments, and{' '}
                     <strong>{history.mergedPullRequestsAnalyzed}</strong> merged PRs
@@ -188,7 +187,7 @@ export function IssueDetails({
                     .
                   </p>
                   {history.resolutionPatterns.length > 0 && (
-                    <ul className="list-disc list-inside space-y-0.5 text-[#64748B] dark:text-slate-300">
+                    <ul className="list-disc list-inside space-y-0.5 text-[#999999]">
                       {history.resolutionPatterns.map((p, idx) => (
                         <li key={idx}>{p}</li>
                       ))}
@@ -199,7 +198,7 @@ export function IssueDetails({
                       {history.recurringModifiedPaths.map((p) => (
                         <span
                           key={p}
-                          className="px-2 py-0.5 rounded-md bg-purple-500/12 text-[#6D5DFB] dark:text-[#22D3EE] font-mono text-[11px]"
+                          className="px-2 py-0.5 rounded bg-[#0B0B0B] border border-[#292929] text-[#CCCCCC] font-mono text-[11px]"
                         >
                           {p}
                         </span>
@@ -208,7 +207,7 @@ export function IssueDetails({
                   )}
                 </>
               ) : (
-                <p className="text-amber-700 dark:text-amber-300">
+                <p className="text-amber-300">
                   {history.missingEvidence.join(' ') || 'No historical evidence available.'}
                 </p>
               )}
@@ -217,10 +216,10 @@ export function IssueDetails({
         </div>
 
         <div>
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#64748B] mb-2">
+          <h4 className="text-[11px] font-medium uppercase tracking-wider text-[#999999] mb-2">
             Issue Description
           </h4>
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-[#11132B] text-sm whitespace-pre-wrap max-h-56 overflow-y-auto border border-purple-100 dark:border-white/10">
+          <div className="p-3.5 rounded-lg bg-[#0B0B0B] text-xs text-[#CCCCCC] whitespace-pre-wrap max-h-56 overflow-y-auto border border-[#292929] leading-relaxed">
             {issue.body || 'No description body provided.'}
           </div>
         </div>

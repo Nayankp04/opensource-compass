@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LogOut, Moon, Save, Shield, Sun } from 'lucide-react';
+import { LogOut, Save, Shield } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { DashboardLayout } from '../components/layout/DashboardLayout';
 import { Button } from '../components/common/Button';
 import { Input } from '../components/common/Input';
 import { useAuth } from '../hooks/useAuth';
 import { useProfile } from '../hooks/useProfile';
-import { useTheme } from '../context/ThemeContext';
 import { profileService } from '../services/profileService';
 import { aiService } from '../services/aiService';
 import { authService } from '../services/authService';
@@ -17,7 +16,6 @@ import { AIStatusConfig } from '../types/ai';
 export function SettingsPage() {
   const { user, logout } = useAuth();
   const { profile, refreshProfile } = useProfile();
-  const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
   const [displayName, setDisplayName] = useState(user?.displayName || '');
@@ -59,14 +57,16 @@ export function SettingsPage() {
   return (
     <DashboardLayout
       title="Settings"
-      subtitle="Manage your profile, GitHub handle, theme, and inspect active backend integrations."
+      subtitle="Manage your profile, GitHub handle, workspace preferences, and inspect active backend integrations."
     >
-      <div className="max-w-3xl space-y-6">
+      <div className="max-w-3xl space-y-5">
         <form
           onSubmit={handleSave}
-          className="glass-card gradient-border-subtle rounded-3xl p-6 space-y-4"
+          className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4"
         >
-          <h2 className="text-base font-bold">Profile &amp; GitHub Connection</h2>
+          <h2 className="text-sm font-medium text-[#F5F5F5] pb-2 border-b border-[#292929]">
+            Profile &amp; GitHub Connection
+          </h2>
           <Input
             label="Display Name"
             value={displayName}
@@ -84,41 +84,35 @@ export function SettingsPage() {
             placeholder="octocat"
           />
           <div className="flex justify-end">
-            <Button type="submit" loading={saving} icon={<Save className="w-4 h-4" />}>
+            <Button type="submit" size="sm" loading={saving} icon={<Save className="w-3.5 h-3.5" />}>
               Save Profile Settings
             </Button>
           </div>
         </form>
 
-        {/* Appearance & Notifications */}
-        <div className="glass-card gradient-border-subtle rounded-3xl p-6 space-y-4">
-          <h2 className="text-base font-bold">Appearance &amp; Preferences</h2>
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-4">
+          <h2 className="text-sm font-medium text-[#F5F5F5] pb-2 border-b border-[#292929]">
+            Workspace Preferences
+          </h2>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between text-xs">
             <div>
-              <p className="text-sm font-semibold">Color Theme</p>
-              <p className="text-xs text-[#64748B] dark:text-slate-400">
-                Switch between light SaaS theme and dark AI workspace theme.
-              </p>
+              <p className="font-medium text-[#F5F5F5]">Workspace Theme</p>
+              <p className="text-[#999999]">Pure Black Minimalist Workflow Editor (#050505)</p>
             </div>
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              onClick={toggleTheme}
-              icon={theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            >
-              {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-            </Button>
+            <span className="px-2.5 py-1 rounded-md bg-[#151515] border border-[#292929] text-[#CCCCCC]">
+              Monochrome Dark
+            </span>
           </div>
 
-          <div className="space-y-2 pt-2 border-t border-purple-100 dark:border-white/10 text-sm">
+          <div className="space-y-2.5 pt-2 border-t border-[#292929] text-xs text-[#CCCCCC]">
             <label className="flex items-center justify-between cursor-pointer">
               <span>Notify on new high-match issues</span>
               <input
                 type="checkbox"
                 checked={notifyMatches}
                 onChange={(e) => setNotifyMatches(e.target.checked)}
+                className="rounded accent-[#F5F5F5]"
               />
             </label>
             <label className="flex items-center justify-between cursor-pointer">
@@ -127,61 +121,89 @@ export function SettingsPage() {
                 type="checkbox"
                 checked={notifyPrUpdates}
                 onChange={(e) => setNotifyPrUpdates(e.target.checked)}
+                className="rounded accent-[#F5F5F5]"
               />
             </label>
           </div>
         </div>
 
-        {/* Backend Integration Status (Read-only, zero secrets exposed) */}
-        <div className="glass-card gradient-border-subtle rounded-3xl p-6 space-y-3">
-          <h2 className="text-base font-bold flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#22D3EE]" />
+        <div className="rounded-lg border border-[#292929] bg-[#111111] p-5 space-y-3">
+          <h2 className="text-sm font-medium text-[#F5F5F5] flex items-center gap-2 pb-2 border-b border-[#292929]">
+            <Shield className="w-4 h-4 text-[#999999]" />
             Backend Integration Status
           </h2>
-          <p className="text-xs text-[#64748B] dark:text-slate-400">
-            API keys and tokens are stored strictly on the backend in environment variables and are
-            never exposed to the frontend.
+          <p className="text-xs text-[#999999]">
+            API keys and tokens are stored strictly on the backend in environment variables and are never exposed to the frontend.
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-2">
-            <div className="p-3 rounded-xl bg-purple-50 dark:bg-white/5">
-              <p className="text-[#64748B]">Active AI Provider</p>
-              <p className="font-bold mt-0.5 capitalize">
-                {aiStatus?.activeProvider === 'groq'
-  ? `GroqCloud (${aiStatus.model})`
-  : aiStatus?.activeProvider === 'mock'
-    ? 'Test Mock Mode'
-    : 'GroqCloud Unconfigured (set GROQ_API_KEY)'}
-{aiStatus?.usage && aiStatus.usage.totalRequests > 0
-  ? ` · ${aiStatus.usage.totalTokens.toLocaleString()} tokens ($${aiStatus.usage.estimatedCostUsd.toFixed(4)})`
-  : ''}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+            <div className="p-3.5 rounded-lg bg-[#151515] border border-[#292929] space-y-1.5">
+              <p className="text-[#999999] text-[11px]">AI Service Status</p>
+              <p className="font-medium text-[#F5F5F5]">
+                {aiStatus?.hasConfiguredProvider || aiStatus?.activeProvider === 'groq'
+                  ? 'Active (Free-Tier Multi-Provider Routing)'
+                  : aiStatus?.activeProvider === 'mock'
+                    ? 'Test Mock Mode'
+                    : 'Unconfigured (set GROQ_API_KEY / OPENROUTER_API_KEY / GEMINI_API_KEY)'}
               </p>
+              <p className="text-[11px] text-[#CCCCCC]">
+                Current Provider:{' '}
+                <strong className="uppercase text-[#F5F5F5]">
+                  {aiStatus?.failover?.activeProviderUsed || aiStatus?.activeProvider || '—'}
+                </strong>{' '}
+                · Model: <span className="font-mono">{aiStatus?.failover?.activeModelUsed || aiStatus?.model || '—'}</span>
+              </p>
+              <p className="text-[11px] text-[#999999]">
+                Fallback: <strong>{aiStatus?.fallbackEnabled === false ? 'Disabled' : 'Enabled'}</strong> ·
+                Free-Only Policy: <strong>{aiStatus?.freeModelsOnly === false ? 'Off' : 'Enforced'}</strong>
+                {aiStatus?.usage && aiStatus.usage.totalRequests > 0
+                  ? ` · ${aiStatus.usage.totalTokens.toLocaleString()} tokens`
+                  : ''}
+              </p>
+              {aiStatus?.configuredProviders && (
+                <div className="flex flex-wrap gap-1 pt-1">
+                  {aiStatus.configuredProviders
+                    .filter((p) => p.configured)
+                    .map((p) => (
+                      <span
+                        key={p.id}
+                        className={`px-2 py-0.5 rounded text-[10px] font-medium border ${
+                          p.inCooldown
+                            ? 'bg-amber-500/10 border-amber-500/25 text-amber-300'
+                            : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                        }`}
+                      >
+                        {p.displayName} ({p.model || 'blocked'})
+                      </span>
+                    ))}
+                </div>
+              )}
             </div>
-            <div className="p-3 rounded-xl bg-purple-50 dark:bg-white/5">
-              <p className="text-[#64748B]">RAG Retrieval Mode</p>
-              <p className="font-bold mt-0.5 capitalize">{aiStatus?.embeddingMode || 'lexical'}</p>
+            <div className="p-3.5 rounded-lg bg-[#151515] border border-[#292929]">
+              <p className="text-[#999999] text-[11px]">RAG Retrieval Mode</p>
+              <p className="font-medium text-[#F5F5F5] mt-1 capitalize">{aiStatus?.embeddingMode || 'lexical'}</p>
             </div>
-            <div className="p-3 rounded-xl bg-purple-50 dark:bg-white/5">
-              <p className="text-[#64748B]">Persistence</p>
-              <p className="font-bold mt-0.5">{healthIntegrations?.firestore || 'checking...'}</p>
+            <div className="p-3.5 rounded-lg bg-[#151515] border border-[#292929]">
+              <p className="text-[#999999] text-[11px]">Persistence</p>
+              <p className="font-medium text-[#F5F5F5] mt-1">{String(healthIntegrations?.firestore || 'checking...')}</p>
             </div>
-            <div className="p-3 rounded-xl bg-purple-50 dark:bg-white/5">
-              <p className="text-[#64748B]">GitHub API Token</p>
-              <p className="font-bold mt-0.5">{healthIntegrations?.githubToken || 'checking...'}</p>
+            <div className="p-3.5 rounded-lg bg-[#151515] border border-[#292929]">
+              <p className="text-[#999999] text-[11px]">GitHub API Token</p>
+              <p className="font-medium text-[#F5F5F5] mt-1">{String(healthIntegrations?.githubToken || 'checking...')}</p>
             </div>
           </div>
         </div>
 
-        {/* Logout */}
         <div className="flex justify-end">
           <Button
             variant="danger"
+            size="sm"
             onClick={async () => {
               await logout();
               navigate('/');
               toast.success('Signed out');
             }}
-            icon={<LogOut className="w-4 h-4" />}
+            icon={<LogOut className="w-3.5 h-3.5" />}
           >
             Sign Out
           </Button>

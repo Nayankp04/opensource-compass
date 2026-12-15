@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bug, FlaskConical, GitPullRequest, Send, Sparkles, Wand2 } from 'lucide-react';
+import { Bug, FlaskConical, GitPullRequest, Send, Terminal, Wand2 } from 'lucide-react';
 import { Button } from '../common/Button';
 import { ChatMessage, ChatMessageItem } from './ChatMessage';
 
@@ -34,23 +34,17 @@ export function AIChat({
   };
 
   return (
-    <div className="glass-card gradient-border-subtle rounded-3xl flex flex-col h-full p-4 space-y-3">
-      <div className="flex items-center justify-between gap-2">
+    <div className="rounded-lg border border-[#292929] bg-[#111111] flex flex-col h-full p-3.5 space-y-3">
+      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#292929]">
         <div className="flex items-center gap-2.5">
-          {/* Animated AI Assistant Visual */}
-          <div className="relative w-8 h-8 rounded-xl bg-gradient-to-br from-[#8B5CF6] via-[#6D28D9] to-[#22D3EE] flex items-center justify-center shadow-md shadow-[#8B5CF6]/30">
-            <span
-              className={`absolute inset-0 rounded-xl bg-[#22D3EE]/35 blur-sm ${
-                loading ? 'animate-ping' : 'animate-pulse-glow'
-              }`}
-            />
-            <Sparkles className="w-4 h-4 text-white relative z-10" />
+          <div className="w-7 h-7 rounded-md border border-[#292929] bg-[#151515] flex items-center justify-center">
+            <Terminal className="w-3.5 h-3.5 text-[#F5F5F5]" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-[#17152D] dark:text-white">
+            <h3 className="text-xs font-medium text-[#F5F5F5]">
               AI Coding Mentor
             </h3>
-            <p className="text-[10px] text-[#64748B] dark:text-slate-400">
+            <p className="text-[11px] text-[#999999]">
               {loading ? 'Retrieving RAG context & reasoning...' : 'Grounded in indexed repository chunks'}
             </p>
           </div>
@@ -91,7 +85,7 @@ export function AIChat({
         </Button>
         <Button
           size="sm"
-          variant="cyan"
+          variant="primary"
           onClick={onGeneratePr}
           disabled={loading}
           icon={<GitPullRequest className="w-3 h-3" />}
@@ -101,13 +95,13 @@ export function AIChat({
       </div>
 
       {showDebugBox && (
-        <div className="p-3 rounded-2xl reading-surface border-rose-400/50 space-y-2">
+        <div className="p-3 rounded-lg bg-[#0B0B0B] border border-rose-500/40 space-y-2">
           <textarea
             rows={3}
             value={debugInput}
             onChange={(e) => setDebugInput(e.target.value)}
             placeholder="Paste stack trace or error message here..."
-            className="w-full bg-transparent text-xs outline-none resize-none"
+            className="w-full bg-transparent text-xs text-[#F5F5F5] placeholder-[#737373] outline-none resize-none"
           />
           <div className="flex justify-end">
             <Button
@@ -124,13 +118,13 @@ export function AIChat({
         </div>
       )}
 
-      {/* Clean Readable Chat History Stream */}
-      <div className="flex-1 overflow-y-auto space-y-3 min-h-[280px] max-h-[400px] p-2.5 rounded-2xl bg-[#17152D] border border-purple-500/20">
+      {/* Chat Stream */}
+      <div className="flex-1 overflow-y-auto space-y-3 min-h-[260px] max-h-[380px] p-2.5 rounded-lg bg-[#080808] border border-[#292929]">
         {messages.map((m) => (
           <ChatMessage key={m.id} message={m} />
         ))}
         {loading && (
-          <div className="text-xs text-[#22D3EE] animate-pulse px-2">
+          <div className="text-xs text-[#999999] animate-pulse px-2">
             Analyzing repository context...
           </div>
         )}
@@ -141,7 +135,7 @@ export function AIChat({
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="Ask about functions, implementation plan, or tests..."
-          className="flex-1 px-3 py-2 rounded-xl reading-surface text-xs outline-none focus:border-[#8B5CF6]"
+          className="flex-1 px-3 py-2 rounded-lg bg-[#0B0B0B] border border-[#292929] text-xs text-[#F5F5F5] placeholder-[#737373] outline-none focus:border-[#737373]"
         />
         <Button type="submit" size="sm" loading={loading} icon={<Send className="w-3.5 h-3.5" />}>
           Send

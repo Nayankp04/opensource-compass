@@ -232,7 +232,7 @@ export const repositoryRecommendationService = {
 
     const aiStatus = getAIStatusConfig();
     const enrichCount =
-      aiStatus.activeProvider === 'groq' && groqIntelligenceService.isConfigured()
+      aiStatus.activeProvider !== 'mock' && aiStatus.hasConfiguredProvider
         ? Math.min(params.enrichTopNWithGroq ?? 3, scored.length)
         : 0;
 

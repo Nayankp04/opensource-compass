@@ -36,23 +36,23 @@ export function CodeEditor({
   };
 
   return (
-    <div className="rounded-2xl bg-[#17152D] border border-purple-500/25 flex flex-col h-full overflow-hidden">
+    <div className="rounded-lg bg-[#111111] border border-[#292929] flex flex-col h-full overflow-hidden">
       {/* Header tabs */}
-      <div className="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="px-3.5 py-2.5 border-b border-[#292929] bg-[#151515] flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-1">
           {[
-            { id: 'original', label: 'Original Source' },
+            { id: 'original', label: 'Original' },
             { id: 'suggested', label: 'AI Suggested' },
-            { id: 'approved', label: 'Developer Approved' },
+            { id: 'approved', label: 'Approved' },
             { id: 'compare', label: 'Compare' },
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`px-3 py-1 rounded-lg text-xs font-semibold transition ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium transition cursor-pointer ${
                 activeTab === tab.id
-                  ? 'bg-[#8B5CF6] text-white'
-                  : 'text-slate-300 hover:bg-white/10'
+                  ? 'bg-[#F5F5F5] text-[#050505]'
+                  : 'text-[#999999] hover:text-[#F5F5F5] hover:bg-[#1C1C1C]'
               }`}
             >
               {tab.label}
@@ -64,11 +64,11 @@ export function CodeEditor({
           {suggestedCode && (
             <Button
               size="sm"
-              variant="cyan"
+              variant="primary"
               onClick={onApproveSuggestion}
               icon={<CheckCircle2 className="w-3.5 h-3.5" />}
             >
-              Approve Suggestion
+              Approve
             </Button>
           )}
           <Button
@@ -77,27 +77,27 @@ export function CodeEditor({
             onClick={handleCopy}
             icon={copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
           >
-            {copied ? 'Copied' : 'Copy Code'}
+            {copied ? 'Copied' : 'Copy'}
           </Button>
         </div>
       </div>
 
-      <div className="px-4 py-1.5 bg-[#11132B] text-[11px] text-slate-400 border-b border-white/5 flex items-center justify-between">
-        <span>File: {filePath || 'scratch.ts'}</span>
-        <span>Manual review required before pushing to GitHub</span>
+      <div className="px-3.5 py-1.5 bg-[#0B0B0B] text-[11px] text-[#999999] border-b border-[#292929] flex items-center justify-between">
+        <span className="font-mono">File: {filePath || 'scratch.ts'}</span>
+        <span>Review changes before pushing</span>
       </div>
 
       {activeTab === 'compare' ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 flex-1 min-h-[380px] divide-y md:divide-y-0 md:divide-x divide-white/10">
-          <div className="p-3 overflow-auto">
-            <p className="text-[11px] font-bold text-slate-400 mb-2 flex items-center gap-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 flex-1 min-h-[340px] divide-y md:divide-y-0 md:divide-x divide-[#292929]">
+          <div className="p-3 overflow-auto bg-[#080808]">
+            <p className="text-[11px] font-medium text-[#999999] mb-2 flex items-center gap-1">
               <GitCompare className="w-3.5 h-3.5" /> Original Source
             </p>
-            <pre className="text-xs text-slate-200 whitespace-pre-wrap">{originalCode || '// Empty'}</pre>
+            <pre className="text-xs font-mono text-[#CCCCCC] whitespace-pre-wrap">{originalCode || '// Empty'}</pre>
           </div>
-          <div className="p-3 overflow-auto bg-purple-950/20">
-            <p className="text-[11px] font-bold text-[#22D3EE] mb-2">AI Suggested Changes</p>
-            <pre className="text-xs text-cyan-100 whitespace-pre-wrap">
+          <div className="p-3 overflow-auto bg-[#0B0B0B]">
+            <p className="text-[11px] font-medium text-[#F5F5F5] mb-2">AI Suggested Changes</p>
+            <pre className="text-xs font-mono text-[#F5F5F5] whitespace-pre-wrap">
               {suggestedCode || '// Run "Suggest Code" in the AI panel to preview changes.'}
             </pre>
           </div>
@@ -110,8 +110,8 @@ export function CodeEditor({
           }}
           readOnly={activeTab !== 'original'}
           spellCheck={false}
-          placeholder="// Select a file from the left explorer or paste code here..."
-          className="code-font flex-1 w-full min-h-[380px] bg-[#11132B] text-slate-100 p-4 text-xs leading-relaxed outline-none resize-none"
+          placeholder="// Select a file or paste code here..."
+          className="code-font flex-1 w-full min-h-[340px] bg-[#080808] text-[#F5F5F5] p-3.5 text-xs leading-relaxed outline-none resize-none"
         />
       )}
     </div>

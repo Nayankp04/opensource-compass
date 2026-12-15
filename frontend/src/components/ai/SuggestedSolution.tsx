@@ -7,9 +7,9 @@ export function SuggestedSolution({
 }) {
   if (!content) return null;
   return (
-    <div className="rounded-2xl bg-[#17152D] border border-purple-500/25 p-4 space-y-2">
-      <h4 className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6]">{title}</h4>
-      <pre className="text-xs text-slate-200 whitespace-pre-wrap overflow-x-auto">{content}</pre>
+    <div className="rounded-lg bg-[#151515] border border-[#292929] p-4 space-y-2">
+      <h4 className="text-xs font-medium uppercase tracking-wider text-[#F5F5F5]">{title}</h4>
+      <pre className="text-xs font-mono text-[#CCCCCC] whitespace-pre-wrap overflow-x-auto">{content}</pre>
     </div>
   );
 }

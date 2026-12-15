@@ -252,7 +252,7 @@ export const issueDiscoveryService = {
       .slice(0, limit);
 
     const aiStatus = getAIStatusConfig();
-    if (aiStatus.activeProvider === 'groq' && groqIntelligenceService.isConfigured() && ranked.length > 0) {
+    if (aiStatus.activeProvider !== 'mock' && aiStatus.hasConfiguredProvider && ranked.length > 0) {
       await Promise.all(
         ranked.slice(0, 2).map(async (item) => {
           try {

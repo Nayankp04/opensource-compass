@@ -4,20 +4,20 @@ import { Button } from '../components/common/Button';
 
 export function NotFoundPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#120C08] text-[#F4EFE8]">
-      <div className="w-16 h-16 rounded-2xl glass-amber-vivid flex items-center justify-center mb-4">
-        <Compass className="w-8 h-8 text-[#FFB347]" />
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-[#050505] bg-dot-grid text-[#F5F5F5]">
+      <div className="w-12 h-12 rounded-xl border border-[#292929] bg-[#111111] flex items-center justify-center mb-4">
+        <Compass className="w-6 h-6 text-[#F5F5F5]" />
       </div>
-      <h1 className="font-display text-4xl font-extrabold">404</h1>
-      <p className="text-sm text-[#C7B9AC] mt-2 max-w-md">
+      <h1 className="text-3xl font-medium font-mono text-[#F5F5F5]">404</h1>
+      <p className="text-xs text-[#999999] mt-2 max-w-sm leading-relaxed">
         This route drifted off the compass. Return to the home page or open your workspace.
       </p>
-      <div className="flex gap-3 mt-6">
+      <div className="flex gap-2.5 mt-6">
         <Link to="/">
-          <Button variant="secondary">Home</Button>
+          <Button variant="secondary" size="sm">Home</Button>
         </Link>
         <Link to="/dashboard">
-          <Button>Dashboard</Button>
+          <Button size="sm">Dashboard</Button>
         </Link>
       </div>
     </div>

@@ -26,7 +26,6 @@ export function AuthCallbackPage() {
       return;
     }
 
-    // Remove session token from URL fragment immediately
     window.history.replaceState(null, '', window.location.pathname);
 
     completeOAuthToken(token)
@@ -41,30 +40,30 @@ export function AuthCallbackPage() {
   }, [completeOAuthToken, navigate, searchParams]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#120C08] text-[#F4EFE8] px-4">
-      <div className="glass-card rounded-3xl max-w-md w-full p-8 text-center space-y-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#050505] bg-dot-grid text-[#F5F5F5] px-4">
+      <div className="rounded-xl border border-[#292929] bg-[#111111] max-w-md w-full p-7 text-center space-y-4">
         {error ? (
           <>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/20 text-rose-400">
-              <AlertCircle className="h-6 w-6" />
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
+              <AlertCircle className="h-5 w-5" />
             </div>
-            <h1 className="font-display text-xl font-bold text-[#F4EFE8]">GitHub Sign-In Failed</h1>
-            <p className="text-sm text-[#C7B9AC]">{error}</p>
+            <h1 className="text-base font-medium text-[#F5F5F5]">GitHub Sign-In Failed</h1>
+            <p className="text-xs text-[#999999]">{error}</p>
             <Link
               to="/login"
-              className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347] px-5 py-2.5 text-sm font-bold text-[#120C08] transition-colors"
+              className="inline-flex items-center justify-center rounded-lg bg-[#F5F5F5] hover:bg-white px-4 py-2 text-xs font-medium text-[#050505] transition-colors"
             >
               Return to Sign In
             </Link>
           </>
         ) : (
           <>
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFB347]/15 text-[#FFB347] animate-pulse">
-              <Compass className="h-6 w-6 animate-spin" />
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-lg border border-[#292929] bg-[#151515] text-[#F5F5F5]">
+              <Compass className="h-5 w-5 animate-spin" />
             </div>
-            <h1 className="font-display text-xl font-bold text-[#F4EFE8]">Completing GitHub Sign-In...</h1>
-            <p className="text-sm text-[#C7B9AC]">
-              Verifying your GitHub identity and initializing developer intelligence.
+            <h1 className="text-base font-medium text-[#F5F5F5]">Completing GitHub Sign-In...</h1>
+            <p className="text-xs text-[#999999]">
+              Verifying your GitHub identity and initializing your workspace.
             </p>
           </>
         )}

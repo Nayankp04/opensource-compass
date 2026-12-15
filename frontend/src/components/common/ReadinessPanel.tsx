@@ -3,12 +3,12 @@ import { DeveloperReadinessAssessment } from '../../types/issue';
 
 export function getReadinessBadgeClasses(status: DeveloperReadinessAssessment['status']): string {
   if (status === 'Ready Now') {
-    return 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30';
+    return 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30';
   }
   if (status === 'Ready with Guidance') {
-    return 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border-cyan-500/30';
+    return 'bg-[#1B1B1B] text-[#E5E5E5] border-[#383838]';
   }
-  return 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30';
+  return 'bg-amber-500/10 text-amber-400 border-amber-500/30';
 }
 
 export function ReadinessPanel({
@@ -33,16 +33,16 @@ export function ReadinessPanel({
   ];
 
   return (
-    <div className="p-4 rounded-2xl reading-surface space-y-3">
+    <div className="p-4 rounded-lg bg-[#111111] border border-[#292929] space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Icon className="w-4 h-4 text-[#FFB347]" />
-          <h4 className="text-xs font-bold uppercase tracking-wider text-[#F4EFE8]">
+          <Icon className="w-4 h-4 text-[#999999]" />
+          <h4 className="text-xs font-medium text-[#F5F5F5]">
             Developer Readiness Assessment
           </h4>
         </div>
         <span
-          className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${getReadinessBadgeClasses(
+          className={`px-2 py-0.5 rounded text-[11px] font-medium border ${getReadinessBadgeClasses(
             readiness.status
           )}`}
         >
@@ -51,7 +51,7 @@ export function ReadinessPanel({
       </div>
 
       {readiness.missingEvidenceNote && (
-        <p className="text-[11px] text-amber-200 bg-[#F07D24]/15 border border-[#FFB347]/25 px-2.5 py-1.5 rounded-lg">
+        <p className="text-[11px] text-[#CCCCCC] bg-[#151515] border border-[#292929] px-2.5 py-1.5 rounded">
           {readiness.missingEvidenceNote}
         </p>
       )}
@@ -59,13 +59,13 @@ export function ReadinessPanel({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
         {dimensions.map((d) => (
           <div key={d.label} className="space-y-1">
-            <div className="flex justify-between text-[11px] font-medium text-[#C7B9AC]">
+            <div className="flex justify-between text-[11px] text-[#999999]">
               <span>{d.label}</span>
-              <span className="font-bold text-[#F4EFE8]">{d.value}%</span>
+              <span className="font-medium text-[#F5F5F5]">{d.value}%</span>
             </div>
-            <div className="h-1.5 rounded-full bg-[#F4EFE8]/10 overflow-hidden">
+            <div className="h-1 rounded bg-[#222222] overflow-hidden">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#F07D24] to-[#FFB347]"
+                className="h-full bg-[#CCCCCC]"
                 style={{ width: `${d.value}%` }}
               />
             </div>
@@ -74,23 +74,10 @@ export function ReadinessPanel({
       </div>
 
       {!compact && readiness.strengths.length > 0 && (
-        <div className="space-y-1 text-xs">
-          <p className="font-semibold text-emerald-700 dark:text-emerald-300">Strengths</p>
-          <ul className="list-disc list-inside space-y-0.5 text-[#64748B] dark:text-slate-300">
+        <div className="space-y-1 text-xs pt-1 border-t border-[#292929]">
+          <p className="font-medium text-emerald-400">Strengths</p>
+          <ul className="list-disc list-inside space-y-0.5 text-[#999999]">
             {readiness.strengths.map((s, idx) => (
-              <li key={idx}>{s}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      {readiness.preparationSuggestions.length > 0 && (
-        <div className="space-y-1 text-xs">
-          <p className="font-semibold text-amber-700 dark:text-amber-300">
-            Preparation Suggestions
-          </p>
-          <ul className="list-disc list-inside space-y-0.5 text-[#64748B] dark:text-slate-300">
-            {readiness.preparationSuggestions.map((s, idx) => (
               <li key={idx}>{s}</li>
             ))}
           </ul>
